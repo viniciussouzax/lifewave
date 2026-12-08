@@ -28,10 +28,11 @@ const denso = (s: (typeof slides)[number]) =>
   <h1 class="sr-only">Apresentação LifeWave em slides</h1>
 
   <div class="palco" id="palco">
-    <div class="stage" id="stage" role="region" aria-roledescription="apresentação" aria-label="Apresentação LifeWave">
+    <div id="stage" role="region" aria-roledescription="apresentação" aria-label="Apresentação LifeWave">
       {slides.map((s, i) => (
+        <div class="quadro" data-i={i}>
         <section
-          class={`sl sl-${s.l}${s.lado ? ' lado' : ''}${denso(s) ? ' denso' : ''}${i === 0 ? ' is-active' : ''}`}
+          class={`sl sl-${s.l}${s.lado ? ' lado' : ''}${denso(s) ? ' denso' : ''}`}
           data-i={i}
           aria-roledescription="slide"
           aria-label={`Slide ${i + 1} de ${total}: ${s.t}`}
@@ -138,15 +139,10 @@ const denso = (s: (typeof slides)[number]) =>
             </>
           )}
         </section>
+        </div>
       ))}
     </div>
 
-    <button class="seta seta-ant" type="button" data-nav="-1" aria-label="Slide anterior">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    </button>
-    <button class="seta seta-prox" type="button" data-nav="1" aria-label="Próximo slide">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    </button>
   </div>
 
   <nav class="barra" id="barra" aria-label="Controles da apresentação">
@@ -169,7 +165,7 @@ const denso = (s: (typeof slides)[number]) =>
   <script is:inline src="/proximo-passo/prism.js"></script>
   <script is:inline define:vars={{ total }}>
     (function () {
-      var secs = Array.prototype.slice.call(document.querySelectorAll('.sl'));
+      var secs = Array.prototype.slice.call(document.querySelectorAll('.quadro'));
       var cur = 0;
       var fill = document.getElementById('prog-fill');
       var prog = document.getElementById('prog');
@@ -182,27 +178,47 @@ const denso = (s: (typeof slides)[number]) =>
         if (!s) return;
         Array.prototype.forEach.call(s.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = 'eager'; });
       }
-      function go(i, silent) {
-        i = Math.max(0, Math.min(total - 1, i));
-        secs[cur].classList.remove('is-active');
+      var quadros = Array.prototype.slice.call(document.querySelectorAll('.quadro'));
+      var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function mostrar(i, silent) {
         cur = i;
-        var s = secs[cur];
-        s.classList.add('is-active');
-        s.scrollTop = 0;
         warm(cur); warm(cur + 1); warm(cur - 1);
         cont.textContent = String(cur + 1);
         fill.style.width = ((cur + 1) / total * 100) + '%';
         prog.setAttribute('aria-valuenow', String(cur + 1));
         if (!silent) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {} }
       }
+      function go(i, instante) {
+        i = Math.max(0, Math.min(total - 1, i));
+        quadros[i].scrollIntoView({ behavior: (reduz || instante || Math.abs(i - cur) !== 1) ? 'auto' : 'smooth', block: 'start' });
+      }
       function fromHash() {
         var n = parseInt((location.hash || '').replace('#', ''), 10);
-        go(isNaN(n) ? 0 : n - 1, true);
+        var i = isNaN(n) ? 0 : n - 1;
+        mostrar(Math.max(0, Math.min(total - 1, i)), true);
+        go(i, true);
       }
+      var vis = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) mostrar(parseInt(e.target.getAttribute('data-i'), 10));
+        });
+      }, { root: palco, threshold: 0.55 });
+      quadros.forEach(function (q) { vis.observe(q); });
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (b) {
         b.addEventListener('click', function () { go(cur + parseInt(b.getAttribute('data-nav'), 10)); });
       });
+
+      var movel = window.matchMedia('(max-width: 720px) and (orientation: portrait)');
+      var ultimo = 0;
+      palco.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || movel.matches || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        var agora = Date.now();
+        if (agora - ultimo < 700 || Math.abs(e.deltaY) < 8) return;
+        ultimo = agora;
+        go(cur + (e.deltaY > 0 ? 1 : -1));
+      }, { passive: false });
 
       function tela() {
         var el = document.documentElement;
@@ -214,21 +230,12 @@ const denso = (s: (typeof slides)[number]) =>
       document.addEventListener('keydown', function (e) {
         if (e.altKey || e.ctrlKey || e.metaKey) return;
         var k = e.key;
-        if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
-        else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+        if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
+        else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
         else if (k === 'Home') { e.preventDefault(); go(0); }
         else if (k === 'End') { e.preventDefault(); go(total - 1); }
         else if (k === 'f' || k === 'F') { tela(); }
       });
-
-      var sx = 0, sy = 0, st = 0;
-      palco.addEventListener('touchstart', function (e) {
-        var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
-      }, { passive: true });
-      palco.addEventListener('touchend', function (e) {
-        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) go(cur + (dx < 0 ? 1 : -1));
-      }, { passive: true });
 
       var idle;
       function acordar() {
@@ -257,7 +264,6 @@ const denso = (s: (typeof slides)[number]) =>
     --soft: #eef5fb;
     --display: 'Jost', 'Geist', system-ui, sans-serif;
     --mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
-    display: flex; flex-direction: column;
     background: #1a73eb;
     overflow: hidden;
     color: var(--text);
@@ -266,38 +272,37 @@ const denso = (s: (typeof slides)[number]) =>
     -webkit-font-smoothing: antialiased;
   }
   #prism { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #1a73eb; }
-  .apr .palco, .apr .barra { position: relative; z-index: 1; }
+  .apr .barra { z-index: 3; }
 
   .apr .palco {
-    position: relative; flex: 1 1 0; min-height: 0;
+    position: fixed; inset: 0; z-index: 1;
+    overflow-y: scroll; overflow-x: hidden;
+    scroll-snap-type: y mandatory; overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+  .apr .palco::-webkit-scrollbar { display: none; }
+  .apr::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 90% at 34% 46%, rgba(236,246,255,0.9) 0%, rgba(236,246,255,0.62) 50%, rgba(236,246,255,0) 92%);
+  }
+  .apr .quadro {
+    height: 100vh; height: 100dvh; box-sizing: border-box;
+    padding-bottom: 3.75rem;
     display: grid; place-items: center;
     container-type: size;
+    scroll-snap-align: start; scroll-snap-stop: always;
   }
-  .apr .stage {
+  .apr .sl {
     position: relative;
     width: min(100cqw, 100cqh * 16 / 9);
     aspect-ratio: 16 / 9;
     container-type: size;
     overflow: hidden;
+    display: flex; flex-direction: column;
+    color: var(--text);
     --u: 1cqw;
     --t1: 5.4; --t2: 3.6; --b: 1.95; --s: 1.6; --av: 0.95; --ey: 1.05; --pad: 4.2;
   }
-
-  /* slides */
-  .apr .sl {
-    position: absolute; inset: 0;
-    display: none; flex-direction: column;
-    color: var(--text);
-    overflow: hidden;
-  }
-  .apr .palco::before {
-    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(ellipse 70% 90% at 34% 46%, rgba(236,246,255,0.9) 0%, rgba(236,246,255,0.62) 50%, rgba(236,246,255,0) 92%);
-  }
-  .apr .stage { z-index: 1; }
-  .apr .sl.is-active { display: flex; animation: apr-in 0.28s ease-out both; }
-  @keyframes apr-in { from { opacity: 0; transform: translateY(0.6cqh); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .apr .sl.is-active { animation: none; } }
 
   .apr .corpo {
     position: relative; z-index: 1;
@@ -452,7 +457,7 @@ const denso = (s: (typeof slides)[number]) =>
 
   /* controles */
   .apr .barra {
-    flex: 0 0 auto; display: flex; align-items: center; gap: 0.5rem;
+    position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.5rem;
     padding: 0.5rem max(1rem, env(safe-area-inset-left)) max(0.6rem, env(safe-area-inset-bottom));
     color: var(--ink);
     transition: opacity 0.25s ease;
@@ -464,33 +469,24 @@ const denso = (s: (typeof slides)[number]) =>
     transition: background 0.15s ease;
   }
   .apr .bt:hover { background: var(--soft); }
-  .apr .bt:focus-visible, .apr .seta:focus-visible, .apr .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .apr .bt:focus-visible, .apr .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .apr .prog { flex: 1 1 auto; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.6); overflow: hidden; }
   .apr .prog-fill { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 99px; transition: width 0.25s ease; }
   .apr .cont { flex: none; margin: 0; min-width: 4.5rem; text-align: center; font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
-
-  .apr .seta {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
-    width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%;
-    border: 0; background: #fff; color: var(--ink); cursor: pointer;
-    box-shadow: 0 10px 30px -10px rgba(8, 40, 100, 0.5);
-    opacity: 0; transition: opacity 0.2s ease;
-  }
-  .apr .seta-ant { left: 0.75rem; } .apr .seta-prox { right: 0.75rem; }
-  .apr .palco:hover .seta { opacity: 0.9; } .apr .seta:hover { opacity: 1 !important; }
-  @media (hover: none) { .apr .seta { display: none; } }
 
   .apr.em-tela-cheia.ocioso .barra { opacity: 0; pointer-events: none; }
   .apr.em-tela-cheia.ocioso { cursor: none; }
 
   /* celular em pé: slide vira coluna rolável, fonte maior em relação à largura */
   @media (max-width: 720px) and (orientation: portrait) {
-    .apr .stage {
-      width: 100cqw; height: 100cqh; aspect-ratio: auto; container-type: inline-size;
+    .apr .palco { scroll-snap-type: y mandatory; }
+    .apr .quadro { height: auto; min-height: 100vh; min-height: 100dvh; container-type: normal; display: block; padding-bottom: 3.75rem; }
+    .apr .sl {
+      width: 100%; height: auto; min-height: calc(100vh - 3.75rem); min-height: calc(100dvh - 3.75rem);
+      aspect-ratio: auto; container-type: inline-size; overflow: visible;
       --u: 2.6cqw;
       --t1: 3.9; --t2: 3.1; --b: 1.65; --s: 1.5; --av: 1.05; --ey: 1.15; --pad: 3.4;
     }
-    .apr .sl { overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .apr .corpo, .apr .sl.lado .corpo {
       display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
       flex: 1 0 auto; min-height: 0; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 3.4) calc(var(--u) * 3);
