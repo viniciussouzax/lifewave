@@ -198,12 +198,20 @@ const denso = (s: (typeof slides)[number]) =>
         mostrar(Math.max(0, Math.min(total - 1, i)), true);
         go(i, true);
       }
-      var vis = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) mostrar(parseInt(e.target.getAttribute('data-i'), 10));
-        });
-      }, { root: palco, threshold: 0.55 });
-      quadros.forEach(function (q) { vis.observe(q); });
+      var quente = false;
+      function atual() {
+        quente = false;
+        var linha = palco.getBoundingClientRect().top + palco.clientHeight * 0.5;
+        var lo = 0, hi = total - 1;
+        while (lo < hi) {
+          var mid = (lo + hi + 1) >> 1;
+          if (quadros[mid].getBoundingClientRect().top <= linha) lo = mid; else hi = mid - 1;
+        }
+        if (lo !== cur) mostrar(lo);
+      }
+      palco.addEventListener('scroll', function () {
+        if (!quente) { quente = true; requestAnimationFrame(atual); }
+      }, { passive: true });
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (b) {
         b.addEventListener('click', function () { go(cur + parseInt(b.getAttribute('data-nav'), 10)); });
