@@ -479,10 +479,10 @@ const denso = (s: (typeof slides)[number]) =>
 
   /* celular em pé: slide vira coluna rolável, fonte maior em relação à largura */
   @media (max-width: 720px) and (orientation: portrait) {
-    .apr .palco { scroll-snap-type: y mandatory; }
-    .apr .quadro { height: auto; min-height: 100vh; min-height: 100dvh; container-type: normal; display: block; padding-bottom: 3.75rem; }
+    .apr .palco { scroll-snap-type: y mandatory; bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px)); }
+    .apr .quadro { height: auto; min-height: calc(100vh - 3.75rem - env(safe-area-inset-bottom, 0px)); min-height: calc(100dvh - 3.75rem - env(safe-area-inset-bottom, 0px)); container-type: normal; display: flex; flex-direction: column; padding-bottom: 0; }
     .apr .sl {
-      width: 100%; height: auto; min-height: calc(100vh - 3.75rem); min-height: calc(100dvh - 3.75rem);
+      width: 100%; height: auto; flex: 1 0 auto;
       aspect-ratio: auto; container-type: inline-size; overflow: visible;
       --u: 2.6cqw;
       --t1: 3.9; --t2: 3.1; --b: 1.65; --s: 1.5; --av: 1.05; --ey: 1.15; --pad: 3.4;
