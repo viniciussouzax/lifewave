@@ -84,7 +84,7 @@ e da sala para o link individual do EverWebinar (`comOrigem`, em `apresentacao/d
 EverWebinar repassa a query até o `/next-step`. A inscrição também guarda o contato no navegador (`bp_contato`) para
 o formulário do `/next-step` vir preenchido; nunca vai por URL.
 
-**A sala depois da sessão (13/12/2026):** 90 min depois do início, `/sala-de-espera` troca a entrada por duas opções: **Ver a
+**A sala depois da sessão (13/12/2026):** 25 min depois do início (`duracaoMin` em `src/data/webinar.json`, a duração real do vídeo no EverWebinar), `/sala-de-espera` troca a entrada por duas opções: **Ver a
 gravação** (só se o link pessoal do EverWebinar abre; `/api/pessoa` confere, porque com a reprise desligada ele cai em
 `/expired/`) e **Escolher novo horário** (`/?remarcar=1#inscricao`, com os dados já preenchidos se o aparelho os tem).
 O código (`pid`) do link manda: uma inscrição guardada no aparelho com outro código, ou sem código, é ignorada.

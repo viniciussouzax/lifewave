@@ -9,6 +9,7 @@
  */
 import type { APIRoute } from 'astro';
 import { PID, pessoaDoPid } from '../../lib/postmaster';
+import { duracaoMin } from '../../data/webinar.json';
 
 export const prerender = false;
 
@@ -26,7 +27,7 @@ function dentroDoLimite(ip: string): boolean {
 const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
-const DURACAO_MS = 90 * 60_000;
+const DURACAO_MS = duracaoMin * 60_000;
 /**
  * O link da gravação, só se ela abre: com a reprise desligada no EverWebinar (ou vencida), o link pessoal cai em
  * `/expired/` ("Este webinar já terminou") e a página não pode oferecê-lo.

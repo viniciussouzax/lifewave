@@ -147,7 +147,7 @@ export default function SalaDeEspera({ rodape }: { rodape?: React.ReactNode }) {
   };
 
   // Logo depois do início, a página leva a pessoa para a sala sozinha (o botão é só reserva).
-  // Vale durante a apresentação (até 90 min); uma vez por aba e por sessão, para quem volta da
+  // Vale durante a apresentação (`DURACAO_MS`); uma vez por aba e por sessão, para quem volta da
   // sala não ser mandado de novo (e quem se inscreve em outra sessão, na mesma aba, entra nela).
   useEffect(() => {
     if (!sala || !inicio || !relogioPronto) return;
