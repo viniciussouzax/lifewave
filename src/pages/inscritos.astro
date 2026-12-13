@@ -1,0 +1,8 @@
+---
+// Lista de inscritos da apresentação (link secreto). Sem rastreamento: página interna.
+import PaginaLayout from '../layouts/PaginaLayout.astro';
+import Inscritos from '../components/apresentacao/inscritos';
+---
+<PaginaLayout title="Inscritos · Apresentação LifeWave" semReferencia>
+  <Inscritos client:only="react" />
+</PaginaLayout>

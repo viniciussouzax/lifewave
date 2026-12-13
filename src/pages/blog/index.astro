@@ -27,7 +27,7 @@ function isoDate(d: any): string | undefined {
 <BaseLayout title="Todos os artigos" description="Arquivo completo">
   <section class="">
     <div class="container-x pt-12 md:pt-16 pb-6">
-      <h1 class="font-display text-3xl md:text-4xl font-normal tracking-tight text-ink leading-[1.1] mb-3">
+      <h1 class="font-display text-3xl md:text-4xl font-normal tracking-tight text-ink leading-[1.1] md:leading-[1.05] mb-3">
         Todos os artigos
       </h1>
       <p class="mono text-ink-faint">{posts.length} {posts.length === 1 ? 'publicado' : 'publicados'}</p>
@@ -48,7 +48,7 @@ function isoDate(d: any): string | undefined {
               </div>
             )}
             <div class="flex-1 min-w-0">
-              <h2 class="font-display text-lg md:text-xl text-ink leading-snug group-hover:text-primary transition-colors">
+              <h2 class="font-display text-lg md:text-xl text-ink leading-snug md:leading-[1.35] group-hover:text-primary transition-colors">
                 {data.title}
               </h2>
               <div class="mono uppercase text-xs mt-2 flex items-center gap-2 flex-wrap">

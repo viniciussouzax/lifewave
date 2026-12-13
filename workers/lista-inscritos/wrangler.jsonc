@@ -1,0 +1,15 @@
+{
+  "name": "brazilian-conference-leads",
+  "main": "index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  // A fila das inscrições que ainda não chegaram ao Post Master (worker/index.js, reenviarFila).
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "brazilian-conference",
+      "database_id": "00e6b185-23e2-4022-a926-e32adb3e7407"
+    }
+  ]
+}

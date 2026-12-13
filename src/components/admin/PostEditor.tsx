@@ -318,7 +318,7 @@ export default function PostEditor({ filePath }: PostEditorProps) {
                             onChange={e => handleTitleChange(e.target.value)}
                             placeholder="Adicione um título"
                             aria-label="Título do artigo"
-                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-border focus:border-primary/80 focus:outline-none font-display font-normal text-3xl md:text-4xl text-ink leading-tight tracking-tight pb-3 transition-colors"
+                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-border focus:border-primary/80 focus:outline-none font-display font-normal text-3xl md:text-4xl text-ink leading-tight md:leading-[1.05] tracking-tight pb-3 transition-colors"
                         />
 
                         {/* Permalink — estilo WordPress: "Endereço: /slug-do-post  Editar" */}

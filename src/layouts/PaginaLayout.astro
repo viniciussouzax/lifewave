@@ -1,0 +1,65 @@
+---
+// Páginas em tela cheia, feitas em React (apresentação, sala de espera, Brazilian Conference): sem o
+// cabeçalho e o rodapé do blog. O conteúdo roda só no navegador, porque depende do endereço e do aparelho.
+import '../styles/paginas.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Endereço principal da página (canonical e og:url). Sem ele, a página não entra nos buscadores. */
+  canonical?: string;
+  siteName?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  favicon?: string;
+  /** Famílias do Google Fonts além da Jost, no formato da URL. */
+  fontes?: string[];
+  /** Página interna: o endereço (com a chave) não vai para outros sites. */
+  semReferencia?: boolean;
+}
+const {
+  title, description, canonical, siteName, ogTitle = title, ogDescription = description, ogImage, ogImageAlt,
+  favicon = '/favicon.png', fontes = [], semReferencia = false,
+} = Astro.props;
+const familias = ['Jost:wght@200;300;400;500;600', ...fontes].map((f) => `family=${f}`).join('&');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href={favicon} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {!canonical && <meta name="robots" content="noindex, nofollow" />}
+    {semReferencia && <meta name="referrer" content="no-referrer" />}
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={ogDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </>
+    )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${familias}&display=swap`} />
+  </head>
+  <body>
+    <div id="root"><slot /></div>
+    <slot name="fim" />
+  </body>
+</html>

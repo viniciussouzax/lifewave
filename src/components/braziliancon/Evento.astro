@@ -1,0 +1,20 @@
+---
+// A página do Brazilian Conference. Abre em brazilianconference.com, braziliancon.brandpartner.team e
+// brandpartner.team/braziliancon (e o mesmo em /ads): o endereço principal é o domínio do evento.
+import PaginaLayout from '../../layouts/PaginaLayout.astro';
+import Pagina from './Pagina';
+import '../../styles/escala-braziliancon.css';
+---
+<PaginaLayout
+  title="Brazilian Conference 2026 · Longevidade & Vitalidade"
+  description="Brazilian Conference: um dia sobre longevidade e vitalidade. Sábado, 07 de novembro, 8:30 AM às 2:30 PM, MUST University, Deerfield Beach, FL."
+  canonical="https://brazilianconference.com/"
+  siteName="Brazilian Conference"
+  ogDescription="Um dia sobre longevidade e vitalidade. Sábado, 07 de novembro, MUST University, Deerfield Beach (FL)."
+  ogImage="https://brandpartner.team/og/brazilian-conference.jpg"
+  ogImageAlt="Brazilian Conference 2026 · Longevidade & Vitalidade · 07 de novembro, MUST University, Deerfield Beach"
+  favicon="/favicon-braziliancon.svg"
+  fontes={['Great+Vibes', 'JetBrains+Mono:wght@400;600']}
+>
+  <Pagina client:only="react" />
+</PaginaLayout>

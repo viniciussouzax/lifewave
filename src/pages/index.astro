@@ -1,0 +1,37 @@
+---
+// Home: a inscrição da apresentação.
+import PaginaLayout from '../layouts/PaginaLayout.astro';
+import Pagina from '../components/apresentacao/Pagina';
+import '../styles/escala-apresentacao.css';
+---
+<PaginaLayout
+  title="Apresentação online e gratuita — LifeWave | Lifewave Team Brand Partner"
+  description="Uma nova conversa sobre saúde, longevidade e o potencial do corpo humano: peptídeos, regeneração celular e fotobiomodulação. Escolha o seu horário e participe da apresentação online e gratuita."
+  canonical="https://brandpartner.team/"
+  siteName="Lifewave Team Brand Partner"
+  ogTitle="Apresentação online e gratuita — LifeWave"
+  ogDescription="Peptídeos, regeneração celular e fotobiomodulação em uma apresentação ao vivo. Escolha o seu horário."
+  ogImage="https://brandpartner.team/og/apresentacao.jpg"
+  ogImageAlt="Apresentação online e gratuita: Descubra o poder da fototerapia"
+  fontes={['Great+Vibes', 'JetBrains+Mono:wght@400;600']}
+>
+  <Pagina client:only="react" />
+  {/* Vídeo do VideoAsk no canto da tela. */}
+  <Fragment slot="fim">
+    <script is:inline>
+      window.VIDEOASK_EMBED_CONFIG = {
+        kind: 'widget',
+        url: 'https://www.videoask.com/f7no4va00?justvideo',
+        options: {
+          widgetType: 'VideoThumbnailExtraLarge',
+          text: '',
+          backgroundColor: '#FFFFFF',
+          position: 'bottom-left',
+          dismissible: false,
+          videoPosition: 'center top',
+        },
+      };
+    </script>
+    <script is:inline src="https://www.videoask.com/embed/embed.js"></script>
+  </Fragment>
+</PaginaLayout>
