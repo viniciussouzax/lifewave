@@ -1,0 +1,8 @@
+---
+import PaginaLayout from '../layouts/PaginaLayout.astro';
+import PaginaSala from '../components/apresentacao/PaginaSala';
+import '../styles/escala-apresentacao.css';
+---
+<PaginaLayout title="Sala de espera — Apresentação LifeWave" fontes={['JetBrains+Mono:wght@400;600']}>
+  <PaginaSala client:only="react" />
+</PaginaLayout>

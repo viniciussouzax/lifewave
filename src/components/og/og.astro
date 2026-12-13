@@ -1,0 +1,8 @@
+---
+// Só no dev (astro.config.mjs): as artes 1200x630 que scripts/gerar-og.mjs fotografa.
+import PaginaLayout from '../../layouts/PaginaLayout.astro';
+import Og from './og';
+---
+<PaginaLayout title="Imagens de compartilhamento">
+  <Og client:only="react" />
+</PaginaLayout>

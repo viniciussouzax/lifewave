@@ -135,7 +135,7 @@ function toAbsoluteUrl(path: string, base: string): string {
   }
 }
 // Sem imagem própria (página sem capa), o link compartilhado mostra a ARTE COM A HEADLINE DA PÁGINA
-// (public/og/paginas/<endereço>.jpg, 1200x630, de scripts/gerar-og.mjs no repositório das páginas:
+// (public/og/paginas/<endereço>.jpg, 1200x630, de scripts/gerar-og.mjs:
 // /categoria/bem-estar/ → categoria-bem-estar.jpg); sem arte dela, a da home (siteConfig.ogImage).
 // Pedido do dono (18/10/2026): nenhum link sem imagem.
 const paginaAtual = Astro.url.pathname.split('/').filter(Boolean).join('-');

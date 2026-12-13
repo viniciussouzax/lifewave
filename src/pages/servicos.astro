@@ -15,7 +15,7 @@ const description = `Conheça os serviços da ${company}${region ? ` em ${region
   <section class="">
     <div class="container-x pt-16 md:pt-20 pb-10 md:pb-12">
       <p class="mono uppercase text-ink-faint mb-5">{labels.eyebrow}</p>
-      <h1 class="font-display text-3xl md:text-4xl font-normal tracking-tight text-ink leading-[1.1] mb-6 max-w-3xl">
+      <h1 class="font-display text-3xl md:text-4xl font-normal tracking-tight text-ink leading-[1.1] md:leading-[1.05] mb-6 max-w-3xl">
         {labels.title}
       </h1>
       <p class="text-xl text-ink-muted leading-relaxed max-w-2xl">
@@ -50,7 +50,7 @@ const description = `Conheça os serviços da ${company}${region ? ` em ${region
                 )}
               </div>
               <div class="p-5">
-                <h2 class="font-display text-lg md:text-xl text-ink leading-tight tracking-tight">{svc.title}</h2>
+                <h2 class="font-display text-lg md:text-xl text-ink leading-tight md:leading-[1.35] tracking-tight">{svc.title}</h2>
                 {svc.shortDescription && <p class="text-sm text-ink-muted mt-1.5 leading-relaxed line-clamp-2">{svc.shortDescription}</p>}
                 <span class="mono uppercase text-xs mt-4 inline-flex items-center gap-2 font-semibold" style={`color: ${accent}`}>
                   ver detalhes

@@ -3,7 +3,7 @@
 > Catálogo de tudo que foi customizado a partir do template base, com **arquivos**,
 > **decisões de design** e **como reaplicar**. Serve como spec para outra IA/dev
 > reproduzir a mesma personalização num template limpo.
-> Fonte da verdade sempre é o código; este doc é o mapa. Última atualização: 2026-09-03.
+> Fonte da verdade sempre é o código; este doc é o mapa. Última atualização: 2026-12-13.
 >
 > **Convenção de escrita:** não usar travessão (—) no conteúdo público do site.
 
@@ -12,9 +12,8 @@
 ## 0. Visão geral
 
 Site de um **Brand Partner LifeWave**: funil de captação para apresentação online
-(WebinarJam) + blog/artigos de apoio + catálogo de produtos. Stack inalterada
-(Astro 5 static + Vercel, React só no admin, Tailwind 3, Bun). Nada de estrutura
-técnica mudou — só incrementos visuais/funcionais.
+(EverWebinar) + blog/artigos de apoio + catálogo de produtos + página do Brazilian Conference.
+Um projeto só: Astro 5 static + Vercel, React 19 (admin, apresentação e evento), Tailwind 4, npm.
 
 ---
 
@@ -37,8 +36,8 @@ NÃO por classe. O combo é escolhido em `siteConfig.theme.font = "montserrat"`
 - `h1`, `h2` → **Montserrat** (`--font-display`), tamanhos `--fs-hero` / `--fs-section`.
 - `h3`, `h4` → **Geist** (`--font-body`) — títulos pequenos / UI.
 - corpo → Geist.
-- **Gotcha:** essas regras de `h1/h2/h3` são *unlayered* e vencem as classes
-  `text-*` do Tailwind (que ficam em `@layer`). Para mudar tamanho de título use a
+- **Gotcha:** essas regras de `h1/h2/h3` vencem as classes
+  `text-*` do Tailwind. Para mudar tamanho de título use a
   **tag semântica certa** (h1/h2/h3) — não force com `text-xl` etc.; se precisar
   mesmo, use `!important` (`!text-white` em fundo escuro, p.ex.).
 
@@ -51,20 +50,22 @@ Onde a marca é aplicada em runtime: `siteConfig.theme.primary` sobrescreve
 ---
 
 ## 2. Home / Landing da apresentação
-Arquivos: `public/index.html` (home) e `public/sala/index.html` (sala de espera) + `public/webinar-app/assets/`
-— **gerados**, não editar aqui. Desde 15/10/2026.
+Páginas: `src/pages/index.astro` (home), `sala-de-espera.astro`, `inscritos.astro` e `braziliancon/` (o evento:
+`index`, `ads` e `inscritos`). Todas usam `src/layouts/PaginaLayout.astro` (tela cheia, sem o cabeçalho e o rodapé do blog).
 
-**A página é feita com os componentes originais do Brazilian Conference** (React + shadcn + Tailwind 4),
-no repositório `viniciussouzax/brazilian-conference` (pasta `C:\Users\azuos\Desktop\system\shadcn`):
-- Fonte: `src/webinar/` (hero, card do formulário, contagem, sala, textos em `data.ts`), reaproveitando
-  `brazilian-conference/` (fundo Prism, telefone com país/DDI, tema, rastreamento).
-- Formulário = o card da conference (nome, telefone com bandeira/DDI, e-mail, botão com seta) + o
-  **horário num dropdown** (Select do shadcn), com os horários do EverWebinar no fuso do aparelho.
-- Para mudar texto/visual: editar lá e rodar `npm run build:webinar` (gera o build e copia para este
-  repositório: `public/index.html`, `public/sala/index.html`, `public/webinar-app/assets`). Depois commit aqui.
-- Dev: `npm run dev:webinar` lá (porta 5174) + `EVERWEBINAR_FAKE=1 bun run dev` aqui (porta 4321, para as rotas da API).
+- **Componentes (React + shadcn):** `src/components/apresentacao/` (hero, formulário, contagem, sala; textos em
+  `data.ts`), `src/components/braziliancon/` (seções do evento; textos em `data.ts`) e `src/components/ui/` (botão, campo,
+  telefone com país/DDI, fundo Prism). Mudar o texto ou o visual é editar aqui e publicar: não há cópia nem build separado.
+- **Estilos:** `src/styles/paginas.css` (tokens do shadcn e tema `.bc-theme`) vale só para estas páginas. O resto do site
+  usa `global.css`; o painel, `admin.css`. Não importe dois deles na mesma página.
+- **Imagens em `.tsx`:** importe com `?url` (sem isso o Astro devolve um objeto, e não o endereço).
+- **Endereços do evento:** `brazilianconference.com` e `braziliancon.brandpartner.team` abrem `/braziliancon/` (regra em
+  `astro.config.mjs`). Página de campanha nova: `src/pages/<nome>/index.astro` e o nome em `PAGINAS_DE_CAMPANHA`.
+- **Lista de inscritos:** Worker da Cloudflare em `workers/lista-inscritos/` (publicado à parte, com `npx wrangler deploy`).
+- **Imagens de compartilhamento:** com `npm run dev`, `node scripts/gerar-og.mjs public/og` fotografa a rota `/og` (só existe no dev).
+- **Dev:** `EVERWEBINAR_FAKE=1 npm run dev` (porta 4321).
 
-**O que continua neste repositório (Astro):**
+**API e regras da inscrição:**
 - Rotas da API: `/api/webinar/horarios` e `/api/webinar/inscricao` (`src/lib/everwebinar.ts`), chave em
   `EVERWEBINAR_API_KEY` (Vercel). `src/data/webinar.json`: `webinarId` (2 = português) e `camposOrigem`
   (em qual campo personalizado do webinar vai cada UTM: `{ "ref": "utm_source" }` manda o `utm_source`,
@@ -79,7 +80,7 @@ no repositório `viniciussouzax/brazilian-conference` (pasta `C:\Users\azuos\Des
 - `ApresentacaoLanding.astro` (landing antiga com o embed) ficou só para reverter.
 
 **A origem segue de página em página (16/11/2026):** a utm de quem trouxe vai do cadastro para `/sala?utm_source=…`
-e da sala para o link individual do EverWebinar (`comOrigem`, no repositório do webinar). O botão de oferta do
+e da sala para o link individual do EverWebinar (`comOrigem`, em `apresentacao/data.ts`). O botão de oferta do
 EverWebinar repassa a query até o `/next-step`. A inscrição também guarda o contato no navegador (`bp_contato`) para
 o formulário do `/next-step` vir preenchido; nunca vai por URL.
 
@@ -89,7 +90,7 @@ gravação** (só se o link pessoal do EverWebinar abre; `/api/pessoa` confere, 
 O código (`pid`) do link manda: uma inscrição guardada no aparelho com outro código, ou sem código, é ignorada.
 
 ### 2b. Próximo passo (CTA final do webinar) — `public/next-step/` (16/11/2026)
-Página estática (não gerada pelo build do webinar). Fluxo: **continente → país → objetivo** (Brand Partner,
+Página estática. Fluxo: **continente → país → objetivo** (Brand Partner,
 consumidor com assinatura, compra avulsa). Tudo configurável no bloco `CFG` no topo do script.
 - **Quem trouxe:** `utm_source`/`ref` da URL; sem eles, a origem guardada no navegador (`bp_origem`, 30 dias).
   `/api/next-step/indicacao` pergunta ao postmaster (`<webhook>/indicacao`) o nome do canal na LifeWave

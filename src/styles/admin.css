@@ -1,3 +1,8 @@
+/* Tailwind sem camadas nativas: a ordem e o peso das regras são os deste arquivo, de cima para baixo. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css';
+@config '../../tailwind.config.mjs';
+
 /* Fontes self-hosted (mesmo set do site público — sistema Epic).
    Substitui os @import do Google Fonts (render-blocking + vazamento de IP/LGPD). */
 @font-face {
@@ -46,46 +51,48 @@
   size-adjust: 134.59%;
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* O que o Tailwind 4 mudou nos padrões e este site usa como no 3: cor padrão das bordas, do texto de
+   exemplo dos campos e o cursor dos botões. */
+*, ::before, ::after, ::backdrop, ::file-selector-button { border-color: #e5e7eb; }
+input::placeholder, textarea::placeholder { color: #9ca3af; opacity: 1; }
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
-@layer base {
-  /* Painel admin: paleta neutra (preto / branco / cinza), sem tinta de marca.
-     Escala zinc — o chrome fica calmo pra não competir com o conteúdo. */
-  :root {
-    --c-bg:          250 250 250;   /* canvas near-white (zinc-50) */
-    --c-surface:     255 255 255;   /* cards, inputs — branco */
-    --c-elev:        244 244 245;   /* elevação sutil, fundo de code (zinc-100) */
-    --c-border:      228 228 231;   /* borders hairline (zinc-200) */
-    --c-rule:        212 212 216;   /* divisores (zinc-300) */
-    --c-ink:          24  24  27;   /* texto/heading (zinc-900) */
-    --c-ink-muted:    82  82  91;   /* body/descrições (zinc-600) */
-    --c-ink-faint:   113 113 122;   /* helper/labels (zinc-500) */
-    --c-primary:      24  24  27;   /* ações/CTA — near-black */
-    --c-primary-soft:228 228 231;   /* estados soft/active (zinc-200) */
-  }
-
-  html, body {
-    font-family: 'Geist', 'Geist Fallback', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.011em;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Geist', 'Geist Fallback', system-ui, sans-serif;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
-  code, pre, kbd, samp, .mono {
-    font-family: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', Menlo, monospace;
-    font-feature-settings: 'ss01';
-  }
-
-  input, select, textarea, button {
-    font-family: inherit;
-  }
+/* Painel admin: paleta neutra (preto / branco / cinza), sem tinta de marca.
+   Escala zinc — o chrome fica calmo pra não competir com o conteúdo. */
+:root {
+  --c-bg:          250 250 250;   /* canvas near-white (zinc-50) */
+  --c-surface:     255 255 255;   /* cards, inputs — branco */
+  --c-elev:        244 244 245;   /* elevação sutil, fundo de code (zinc-100) */
+  --c-border:      228 228 231;   /* borders hairline (zinc-200) */
+  --c-rule:        212 212 216;   /* divisores (zinc-300) */
+  --c-ink:          24  24  27;   /* texto/heading (zinc-900) */
+  --c-ink-muted:    82  82  91;   /* body/descrições (zinc-600) */
+  --c-ink-faint:   113 113 122;   /* helper/labels (zinc-500) */
+  --c-primary:      24  24  27;   /* ações/CTA — near-black */
+  --c-primary-soft:228 228 231;   /* estados soft/active (zinc-200) */
 }
+
+html, body {
+  font-family: 'Geist', 'Geist Fallback', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+code, pre, kbd, samp, .mono {
+  font-family: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-feature-settings: 'ss01';
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+@tailwind utilities;
