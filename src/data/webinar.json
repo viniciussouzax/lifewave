@@ -1,4 +1,5 @@
 {
+    "duracaoMin": 25,
     "webinarId": "2",
     "camposOrigem": { "ref": "utm_source" },
     "eyebrow": "Apresentação online e gratuita",

@@ -1,3 +1,5 @@
+import { duracaoMin } from "@/data/webinar.json";
+
 // Textos da página de inscrição da apresentação (home de brandpartner.team).
 // Visual e componentes são os do Brazilian Conference; só o conteúdo muda.
 export const webinar = {
@@ -44,8 +46,8 @@ export type Sala = {
   rotulo?: string;
 };
 
-/** Duração da apresentação: depois dela a sala oferece a gravação ou um novo horário. */
-export const DURACAO_MS = 90 * 60_000;
+/** Duração da apresentação no EverWebinar: depois dela a sala de lá fecha, e a nossa oferece a gravação ou um novo horário. */
+export const DURACAO_MS = duracaoMin * 60_000;
 
 /** Fuso do aparelho no formato que o EverWebinar entende: -180 min → "GMT-3". */
 export function fusoDoNavegador() {
