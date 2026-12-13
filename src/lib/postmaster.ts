@@ -169,7 +169,7 @@ export const PID = /^[A-Za-z0-9_-]{22}$/;
 
 export interface PessoaDoPid {
     primeiroNome: string; codigo: string | null; nomeIndicacao: string | null; inicio: number | null;
-    salaUrl: string | null; emailMascarado: string; telefoneMascarado: string;
+    salaUrl: string | null; replayUrl?: string | null; emailMascarado: string; telefoneMascarado: string;
 }
 /** Quem é o dono de um código de pessoa (`/pessoa` do postmaster); null = desconhecido ou fora do ar. */
 export async function pessoaDoPid(pid: string): Promise<PessoaDoPid | null> {
