@@ -1,13 +1,13 @@
 // Slides da apresentação "Lifewave" (rota /apresentacao-slides).
 // Ordem, títulos e textos seguem o PPT original (AleLightItUp version.pptx).
-// `ppt` = número do slide no PPT. Textos copiados do PPT sem reescrita.
+// `ppt` = número do slide no PPT. Textos do PPT, só com a ortografia corrigida.
 
 export const AVISOS = {
-  en: 'LIFEWAVE PRODUCTS, ARE NOT INTENDED TO DIAGNOSE, TREAT, CURE OR PREVENT ANY DISEASE OR MEDICAL CONDITION.',
+  en: 'LIFEWAVE PRODUCTS ARE NOT INTENDED TO DIAGNOSE, TREAT, CURE OR PREVENT ANY DISEASE OR MEDICAL CONDITION.',
   pt: 'OS PRODUTOS LIFEWAVE NÃO SE DESTINAM A DIAGNOSTICAR, TRATAR, CURAR OU PREVENIR QUALQUER DOENÇA OU CONDIÇÃO MÉDICA.',
   pt2: 'Os produtos LifeWave não se destinam a diagnosticar, tratar, curar ou prevenir qualquer doença ou condição médica.',
   renda:
-    'LifeWave não faz nenhuma promessa ou garantias com relação às suas receitas. O sucesso ou fracasso de cada Brand Partner (BP), como em qualquer outro negócio depende das suas habilidades e esforços pessoais. você não deve confiar nos resultados de outros BP como indicador dos seus possiveis recebimentos.',
+    'LifeWave não faz nenhuma promessa ou garantias com relação às suas receitas. O sucesso ou fracasso de cada Brand Partner (BP), como em qualquer outro negócio, depende das suas habilidades e esforços pessoais. Você não deve confiar nos resultados de outros BP como indicador dos seus possíveis recebimentos.',
 } as const;
 
 export type Aviso = keyof typeof AVISOS;
@@ -61,7 +61,7 @@ export const slides: Slide[] = [
   { ppt: 5, t: 'A tecnologia & a oportunidade', l: 'capa', h: 'A TECNOLOGIA & A OPORTUNIDADE', logo: true },
   {
     ppt: 6, t: 'Aviso legal', l: 'texto', h: 'AVISO LEGAL',
-    ps: ['Este evento tem fins educacionais e é apresentado por Brand Partners de LifeWave. Não se destina a fornecer aconselhamento médico a ninguém. O produto compartilhado não deve ser usado para diagnosticar, tratar, curar ou prevenir qualquer doença ou enfermidade. O conteúdo deste evento não foi avaliado pela FDA. Consulte seu médico ou profissional de saúde antes de fazer qualquer mudança importante em sua saúde ou estilo de vida'],
+    ps: ['Este evento tem fins educacionais e é apresentado por Brand Partners de LifeWave. Não se destina a fornecer aconselhamento médico a ninguém. O produto compartilhado não deve ser usado para diagnosticar, tratar, curar ou prevenir qualquer doença ou enfermidade. O conteúdo deste evento não foi avaliado pela FDA. Consulte seu médico ou profissional de saúde antes de fazer qualquer mudança importante em sua saúde ou estilo de vida.'],
   },
   { ppt: 7, t: 'É possível envelhecer com qualidade?', l: 'img', imgs: [I(17, 'É POSSÍVEL ENVELHECER COM QUALIDADE DIANTE DA NOSSA REALIDADE?')] },
   { ppt: 8, t: 'Autocura e regeneração', l: 'img', imgs: [I(18, 'Autocura e Regeneração. O corpo humano possui uma incrível capacidade de autocura e regeneração, impulsionada por sistemas como a resposta imunológica, a renovação celular e a ação das células-tronco.')] },
@@ -70,7 +70,7 @@ export const slides: Slide[] = [
   {
     ppt: 11, t: 'Declínio celular', l: 'lista', h: 'DECLÍNIO CELULAR',
     li: [
-      'Aos 20 anos, o nível de GHK-Cu - Peptídeo de Cobre responsável pela atividade das células tronco é muito elevado.',
+      'Aos 20 anos, o nível de GHK-Cu - Peptídeo de Cobre responsável pela atividade das células-tronco é muito elevado.',
       'Aos 30 anos, apenas metade das células-tronco estão ativas.',
       'Aos 60 anos, menos de 10% das células-tronco estão ativas.',
     ],
@@ -101,7 +101,7 @@ export const slides: Slide[] = [
   },
   {
     ppt: 20, t: 'Como usar?', l: 'lista', h: 'COMO USAR?',
-    li: ['Use por 12 horas e descanse por 12 horas para regenerar e rejuvenecer.', 'Descarte o adesivo usado.', 'Use um novo adesivo todos os dias.', 'Você pode usar mais de um ao mesmo tempo.', 'Beba bastante água.'],
+    li: ['Use por 12 horas e descanse por 12 horas para regenerar e rejuvenescer.', 'Descarte o adesivo usado.', 'Use um novo adesivo todos os dias.', 'Você pode usar mais de um ao mesmo tempo.', 'Beba bastante água.'],
     aviso: ['en', 'pt'],
   },
   { ppt: 21, t: 'thisisitinfo.pt (print)', l: 'img', imgs: [I(38, 'Site thisisitinfo no notebook e no celular', 'THISISITINFO.PT')] },
@@ -112,8 +112,8 @@ export const slides: Slide[] = [
   },
   { ppt: 23, t: 'Depoimentos', l: 'titulo', h: 'DEPOIMENTOS', imgs: [I(28, 'Caixa do X39')], lado: true, aviso: ['pt2'] },
   {
-    ppt: 24, t: 'Depoimento: semanas 0, 1 e 10 (aparelho CPAC)', l: 'img', sub: 'Aparelho CPAC: continous Positive Airway Pressure',
-    imgs: [I(43, 'Registro do aparelho na semana zero', 'semana zero'), I(42, 'Registro do aparelho na semana 1', 'semana  1'), I(41, 'Registro do aparelho na semana 10', 'semana 10')],
+    ppt: 24, t: 'Depoimento: semanas 0, 1 e 10 (aparelho CPAC)', l: 'img', sub: 'Aparelho CPAC: Continuous Positive Airway Pressure',
+    imgs: [I(43, 'Registro do aparelho na semana zero', 'semana zero'), I(42, 'Registro do aparelho na semana 1', 'semana 1'), I(41, 'Registro do aparelho na semana 10', 'semana 10')],
   },
   {
     ppt: 25, t: 'Depoimento: dia 0 a semana 10', l: 'img',
@@ -130,7 +130,7 @@ export const slides: Slide[] = [
   { ppt: 34, t: 'Depoimento (print)', l: 'img', imgs: [I(62, 'Depoimento')], aviso: ['pt2'] },
   {
     ppt: 35, t: 'Caso: hérnias de disco', l: 'texto',
-    ps: ['Os patches de células-tronco aumentam a produção de novas células-tronco, que entram na circulação e viajam para onde são necessárias. Aqui está uma imagem da cicatrização ocorrendo em quatro (4) hérnias de disco no pescoço de um indivíduo. O cirurgião disse: "É um milagre, eu só vi isso quatro vezes em milhares de pacientes'],
+    ps: ['Os patches de células-tronco aumentam a produção de novas células-tronco, que entram na circulação e viajam para onde são necessárias. Aqui está uma imagem da cicatrização ocorrendo em quatro (4) hérnias de disco no pescoço de um indivíduo. O cirurgião disse: "É um milagre, eu só vi isso quatro vezes em milhares de pacientes".'],
     imgs: [I(63, 'Exames do pescoço em novembro de 2018 e abril de 2020')], lado: true, aviso: ['pt2'],
   },
   { ppt: 36, t: 'Depoimento (vídeo)', l: 'video', video: { poster: 'image64.webp', arquivo: 'VAHX1-BzE6M.mp4' }, aviso: ['pt2'] },
@@ -165,19 +165,19 @@ export const slides: Slide[] = [
   {
     ppt: 47, t: 'Como viver a experiência com o X39 (link de quem convidou)', l: 'cards', h: 'COMO POSSO VIVER A EXPERIÊNCIA COM O X39?',
     sub: 'Acessar a Loja online através do link de quem te convidou e clicar em SHOP', nc: 3,
-    cards: [{ h: 'RETAIL', p: 'Consumo com preço de Varejo' }, { h: 'PREFERED CUSTOMER', p: 'Consumo com preço de Atacado' }, { h: 'PREFERED CUSTOMER PLUS', p: 'Consumo com preço de Atacado' }],
-    fecho: ['Você terá três opções:'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
+    cards: [{ h: 'RETAIL', p: 'Consumo com preço de Varejo' }, { h: 'PREFERRED CUSTOMER', p: 'Consumo com preço de Atacado' }, { h: 'PREFERRED CUSTOMER PLUS', p: 'Consumo com preço de Atacado' }],
+    ps: ['Você terá três opções:'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
   },
   { ppt: 48, t: 'Pensei em tantas pessoas', l: 'titulo', h: 'MAS EU PENSEI EM TANTAS PESSOAS DURANTE ESTA APRESENTAÇÃO!', imgs: [I(87, 'Mulher pensativa')], lado: true },
   {
     ppt: 49, t: 'Como viver a experiência com o X39 (minha loja)', l: 'cards', h: 'COMO POSSO VIVER A EXPERIÊNCIA COM O X39?',
     sub: 'Acessar a minha Loja online através do link LifeWave.com/anogueira e clicar em SHOP', nc: 3,
-    cards: [{ h: 'RETAIL', p: 'Consumo com preço de Varejo' }, { h: 'PREFERED CUSTOMER', p: 'Consumo com preço de Atacado' }, { h: 'PREFERED CUSTOMER PLUS', p: 'Consumo com preço de Atacado' }],
-    fecho: ['Você terá três opções:'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
+    cards: [{ h: 'RETAIL', p: 'Consumo com preço de Varejo' }, { h: 'PREFERRED CUSTOMER', p: 'Consumo com preço de Atacado' }, { h: 'PREFERRED CUSTOMER PLUS', p: 'Consumo com preço de Atacado' }],
+    ps: ['Você terá três opções:'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
   },
   {
     ppt: 50, t: 'Cliente Preferencial Plus', l: 'lista', h: 'CLIENTE PREFERENCIAL PLUS',
-    li: ['Plano de mensalidado com preço de atacado', 'Recebe amostras gratis todos os meses', 'Pode recomendar e receber créditos para descontar nas suas compras (limitado a 3 clientes)'],
+    li: ['Plano de mensalidade com preço de atacado', 'Recebe amostras grátis todos os meses', 'Pode recomendar e receber créditos para descontar nas suas compras (limitado a 3 clientes)'],
     imgs: [I(88, 'Amostras de fidelização do Cliente Preferencial Plus')], lado: true,
   },
   {
@@ -222,8 +222,8 @@ export const slides: Slide[] = [
   {
     ppt: 66, t: 'Plano de compensação: 10 formas de ganho', l: 'lista', eyebrow: '10 formas de ganho', h: 'PLANO DE COMPENSAÇÃO', nc: 2,
     li: [
-      'FAST START BONUS', 'CLIENTES PREMIUMS', 'VENDA VAREJO OU PREFERRED CUSTOMER', 'BÔNUS POR INTRODUÇÃO DO PRODUTO', 'MENTOR MATCHING BONUS',
-      'LEVEL EARNING BONUS', 'BONUS BINÁRIO DO TIME MAIS FRACO', 'BONUS DE INCENTIVO DE CARREIRA', 'BONUS DE LIDERANÇA ACIMA DE 600,000 GVU', 'VIAGENS DE INCENTIVO',
+      'FAST START BONUS', 'CLIENTES PREMIUM', 'VENDA VAREJO OU PREFERRED CUSTOMER', 'BÔNUS POR INTRODUÇÃO DO PRODUTO', 'MENTOR MATCHING BONUS',
+      'LEVEL EARNING BONUS', 'BÔNUS BINÁRIO DO TIME MAIS FRACO', 'BÔNUS DE INCENTIVO DE CARREIRA', 'BÔNUS DE LIDERANÇA ACIMA DE 600,000 GVU', 'VIAGENS DE INCENTIVO',
     ],
     aviso: ['renda', 'en', 'pt'],
   },
