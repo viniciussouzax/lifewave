@@ -12,7 +12,7 @@ export const webinar = {
   formText: "Preencha seus dados e escolha uma data e horário para participar da nossa próxima apresentação.",
   formFooter: "Apresentação online e gratuita",
   roomTitle: "Sua vaga está garantida",
-  whatsappConsent: "Ao se inscrever, você recebe o link e os lembretes da apresentação pelo WhatsApp. Para parar, é só responder SAIR.",
+  whatsappConsent: "Ao se inscrever, você recebe o link e os lembretes da apresentação pelo WhatsApp.",
   roomText: "Deixe esta página aberta: quando a apresentação começar, você entra na sala automaticamente.",
 };
 
