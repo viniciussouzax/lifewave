@@ -1,0 +1,10 @@
+/* Mesma regra da home: no computador (a partir de 1024px) a página aparece como no zoom do navegador
+   em 90%; no celular fica em 100%. Aqui não basta baixar a base do rem, como na home: esta página tem
+   muitos tamanhos em px (títulos, espaçamentos), que não acompanhariam. Por isso `zoom` no #root, e não
+   no html: o Popover do seletor de país sai num portal fora do #root e se posiciona pela tela, então
+   fica alinhado ao campo. */
+@media (min-width: 1024px) {
+  #root {
+    zoom: 0.9;
+  }
+}

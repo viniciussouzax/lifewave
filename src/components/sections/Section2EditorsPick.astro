@@ -45,7 +45,7 @@ const sidePosts = listPosts.slice(0, 4);
             {editorPick.data.category && (
               <p class="mono uppercase text-xs text-ink-faint mb-2">{editorPick.data.category}</p>
             )}
-            <h2 class="font-display font-normal text-xl md:text-2xl text-ink leading-snug tracking-tight">
+            <h2 class="font-display font-normal text-xl md:text-2xl text-ink leading-snug md:leading-[1.2] tracking-tight">
               <a href={`${BLOG_BASE}/${editorPick.slug}`} class="hover:text-primary transition-colors">
                 {editorPick.data.title}
               </a>

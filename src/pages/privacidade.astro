@@ -14,7 +14,7 @@ const sections: Array<{ title: string; text: string }> = Array.isArray(privacy?.
   <section class="">
     <div class="container-x pt-16 md:pt-20 pb-10">
       <p class="mono uppercase text-ink-faint mb-5">legal</p>
-      <h1 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-ink leading-[1.05] mb-3">
+      <h1 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-ink leading-[1.05] md:leading-[1] mb-3">
         {privacy?.title || 'Política de Privacidade'}
       </h1>
       {privacy?.lastUpdated && (
@@ -35,7 +35,7 @@ const sections: Array<{ title: string; text: string }> = Array.isArray(privacy?.
         <div class="space-y-10">
           {sections.map((s) => (
             <section>
-              <h2 class="font-display text-xl md:text-2xl font-bold text-ink leading-tight mb-3">
+              <h2 class="font-display text-xl md:text-2xl font-bold text-ink leading-tight md:leading-[1.2] mb-3">
                 {s.title}
               </h2>
               <p class="text-ink-muted leading-relaxed text-base whitespace-pre-line">

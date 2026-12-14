@@ -65,7 +65,15 @@ export default {
         'container': '1280px',
         'prose-lg': '68ch',
       },
+      // Escalas do Tailwind 3: o 4 deslocou estes nomes e o site foi desenhado com estes valores.
+      boxShadow: {
+        sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        DEFAULT: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+      },
+      blur: { sm: '4px', DEFAULT: '8px' },
+      ringWidth: { DEFAULT: '3px' },
       borderRadius: {
+        sm: '2px',
         DEFAULT: '8px',
         'md': '12px',
         'lg': '16px',

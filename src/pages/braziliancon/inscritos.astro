@@ -1,0 +1,8 @@
+---
+// Endereço antigo da lista de inscritos do evento: leva à lista do Post Master.
+import PaginaLayout from '../../layouts/PaginaLayout.astro';
+import Inscritos from '../../components/braziliancon/inscritos';
+---
+<PaginaLayout title="Inscritos · Brazilian Conference" favicon="/favicon-braziliancon.svg" semReferencia>
+  <Inscritos client:only="react" />
+</PaginaLayout>

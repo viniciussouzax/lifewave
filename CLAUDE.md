@@ -18,20 +18,20 @@ carteira de sites). Aqui mora o *site individual* + o CMS que edita ele.
   **static-first híbrido**: páginas de blog são pré-renderizadas (CDN), e o
   admin (`/admin/*`) + API (`/api/admin/*`) + redirects rodam **on-demand**
   via `src/middleware.ts`. Rotas dinâmicas marcam `export const prerender = false`.
-- **React 18** (`@astrojs/react`) — só nas ilhas do admin (editores `.tsx`).
-- **Tailwind 3** (`@astrojs/tailwind`, `applyBaseStyles: false`) — base styles
-  vêm de `src/styles/global.css`, não do preflight.
-- **Bun** — package manager e runtime de dev.
+- **React 19** (`@astrojs/react`): ilhas do admin e as páginas em tela cheia (home, sala de espera, Brazilian Conference).
+- **Tailwind 4** (`@tailwindcss/vite`): `global.css` (site) e `admin.css` (painel) usam `tailwind.config.mjs`;
+  `paginas.css` (shadcn) é das páginas em tela cheia. Uma página usa só um dos três.
+- **npm**: é o que a Vercel usa; o `package-lock.json` é o único lockfile.
 - `@tailwindcss/typography`, `marked` (markdown→html), `react-quill-new`
   (WYSIWYG do editor), `jszip` (backup/import), `fast-xml-parser` (WP importer),
   `lucide-react` (ícones do admin).
 
 ## Comandos essenciais
 
-- `bun install` — instala deps
-- `bun run dev` — sobe local em `http://localhost:4321` (admin em `/admin`)
-- `bun run build` — build de produção (lê `src/data/siteConfig.json` pra `site:`)
-- `bun run preview` — preview do build
+- `npm install` — instala deps
+- `npm run dev` — sobe local em `http://localhost:4321` (admin em `/admin`)
+- `npm run build` — build de produção (lê `src/data/siteConfig.json` pra `site:`)
+- `npm run preview` — preview do build
 
 > Pra inspecionar o dev server local, use `curl http://localhost:4321/...`
 > (WebFetch é bloqueado em loopback).
@@ -82,7 +82,7 @@ src/
 - **Dados editáveis vivem em `src/data/*.json`**, não hardcoded em componentes.
   Componentes leem via `readData()`. Pra tornar algo editável, mova pra JSON.
 - **Admin = ilhas React**; site público = Astro estático. Não misturar: nada de
-  React no frontend do blog (peso de bundle).
+  React no frontend do blog (peso de bundle). React público só nas páginas de `PaginaLayout.astro`.
 - **Persistência em prod passa por `repoAtomicCommit`** — não escrever no fs em
   runtime de produção (filesystem da Vercel é read-only/efêmero). Local dev
   escreve no fs direto.

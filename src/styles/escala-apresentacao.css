@@ -1,0 +1,16 @@
+/* Página um pouco mais compacta no computador: equivale a ver o site com o zoom do navegador em 90%.
+   Reduz a base do rem (textos, espaçamentos e larguras do Tailwind são em rem) só a partir de 1024px;
+   no celular fica em 100%. Não usamos `zoom` no CSS porque ele desalinha os dropdowns (Select e
+   seletor de país), que se posicionam pela tela. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 90%;
+  }
+}
+
+/* Selo "Ao vivo" (countdown.tsx › AoVivo): um anel vermelho que se expande e some, como um pulso. */
+@keyframes ao-vivo {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}

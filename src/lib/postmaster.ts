@@ -169,12 +169,18 @@ export const PID = /^[A-Za-z0-9_-]{22}$/;
 
 export interface PessoaDoPid {
     primeiroNome: string; codigo: string | null; nomeIndicacao: string | null; inicio: number | null;
-    salaUrl: string | null; emailMascarado: string; telefoneMascarado: string;
+    salaUrl: string | null; replayUrl?: string | null; emailMascarado: string; telefoneMascarado: string;
 }
 /** Quem é o dono de um código de pessoa (`/pessoa` do postmaster); null = desconhecido ou fora do ar. */
 export async function pessoaDoPid(pid: string): Promise<PessoaDoPid | null> {
     if (!PID.test(pid)) return null;
     return (await chamarPostmaster('pessoa', { pid }, 3000))?.pessoa ?? null;
+}
+
+/** O número (E.164) tem WhatsApp? (`/numero` do postmaster, só consulta); null = não deu para saber. */
+export async function numeroTemWhatsapp(telefone: string): Promise<boolean | null> {
+    const existe = (await chamarPostmaster('numero', { telefone }, 3000))?.existe;
+    return typeof existe === 'boolean' ? existe : null;
 }
 
 export type Marco = 'entrou_sala' | 'chegou_proximo_passo';
