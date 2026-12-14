@@ -26,6 +26,8 @@ export const menu = [
 
 export const API_HORARIOS = "/api/webinar/horarios";
 export const API_INSCRICAO = "/api/webinar/inscricao";
+/** O número tem WhatsApp? Só para o aviso embaixo do campo; nunca barra a inscrição. */
+export const API_NUMERO = "/api/webinar/numero";
 /** Cópia de cada inscrição, com a localização, na lista do banco do Brazilian Conference (Worker). */
 export const API_LISTA_INSCRITOS =
   import.meta.env.PUBLIC_LISTA_INSCRITOS_URL || "https://brazilian-conference-leads.viniciussouza-on.workers.dev/apresentacao";
