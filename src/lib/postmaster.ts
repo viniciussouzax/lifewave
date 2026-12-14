@@ -177,6 +177,12 @@ export async function pessoaDoPid(pid: string): Promise<PessoaDoPid | null> {
     return (await chamarPostmaster('pessoa', { pid }, 3000))?.pessoa ?? null;
 }
 
+/** O número (E.164) tem WhatsApp? (`/numero` do postmaster, só consulta); null = não deu para saber. */
+export async function numeroTemWhatsapp(telefone: string): Promise<boolean | null> {
+    const existe = (await chamarPostmaster('numero', { telefone }, 3000))?.existe;
+    return typeof existe === 'boolean' ? existe : null;
+}
+
 export type Marco = 'entrou_sala' | 'chegou_proximo_passo';
 /** Um marco da pessoa no funil (`/marco` do postmaster): a régua de lembretes usa. */
 export async function marcarNoPostmaster(pid: string, marco: Marco): Promise<boolean> {

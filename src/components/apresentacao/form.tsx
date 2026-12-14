@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { PhoneInput, isValidPhoneNumber, paisDoAparelho } from "@/components/ui/phone-input";
 import { track } from "@/lib/track";
 import { comprovanteRapido } from "@/lib/turnstileNavegador";
-import { API_INSCRICAO, API_LISTA_INSCRITOS, SALA_STORAGE, SALA_URL, comOrigem, dataDoHorario, guardarPid, fusoDoNavegador, nomeDoFuso, origemAtual, quandoComeca, webinar, type Horario } from "./data";
+import { API_INSCRICAO, API_LISTA_INSCRITOS, API_NUMERO, SALA_STORAGE, SALA_URL, comOrigem, dataDoHorario, guardarPid, fusoDoNavegador, nomeDoFuso, origemAtual, quandoComeca, webinar, type Horario } from "./data";
 
 interface LeadFormData {
   name: string;
@@ -98,6 +98,21 @@ const LeadCard = ({
     window.addEventListener("pageshow", voltou);
     return () => window.removeEventListener("pageshow", voltou);
   }, []);
+  // Número sem WhatsApp não recebe o link nem os lembretes: avisa embaixo do campo, sem barrar a inscrição.
+  const [semWhatsapp, setSemWhatsapp] = useState(false);
+  const telefone = formData.phone;
+  useEffect(() => {
+    setSemWhatsapp(false);
+    if (!telefone || !isValidPhoneNumber(telefone)) return;
+    const pedido = new AbortController();
+    const espera = setTimeout(() => {
+      fetch(API_NUMERO, { method: "POST", signal: pedido.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ telefone }) })
+        .then((r) => r.json())
+        .then((j) => { if (!pedido.signal.aborted) setSemWhatsapp(j.existe === false); })
+        .catch(() => { /* sem resposta: sem aviso */ });
+    }, 400);
+    return () => { clearTimeout(espera); pedido.abort(); };
+  }, [telefone]);
   const escolhido = horarios.find((h) => h.id === horario);
   const fusoLista = fusoDaLista(paisDetectado);
 
@@ -348,6 +363,9 @@ const LeadCard = ({
                 aria-invalid={!!errors.phone}
               />
               {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+              <p role="status" className="text-xs text-destructive empty:hidden">
+                {semWhatsapp && !errors.phone ? "Não encontramos este número no WhatsApp. Confira o DDD e os números para receber o link da sala." : null}
+              </p>
             </div>
 
             {errors.geral && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{errors.geral}</p>}
