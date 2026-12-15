@@ -10,19 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
-<style id="deckcss">
+<style>
 html, body { margin:0; height:100%; overflow:hidden; background:#1a73eb; }
-/* Fundo igual ao da homepage: campo animado (prism.js) + luz suave */
 #prism { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:#1a73eb; }
 #prism::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 55% 60% at 28% 42%, rgba(236,246,255,.82) 0%, rgba(236,246,255,.5) 45%, rgba(236,246,255,0) 75%); }
 #stage { position:fixed; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; }
-#deck { width:1920px; height:1080px; position:relative; transform-origin:center center; flex:none; }
-:where(#deck section *) { margin:0; padding:0; box-sizing:border-box; }
-#deck > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; overflow:hidden; border-radius:40px; }
-#deck > section.on { display:flex; }
-#deck aside { display:none !important; }
+#deck { transform-origin:center center; }
 
-/* deck.css original */
+:where(.deck section *) { margin:0; padding:0; box-sizing:border-box; }
+.deck { width:1920px; height:1080px; position:relative; flex:none; }
+.deck > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; overflow:hidden; border-radius:40px; }
+.deck > section.on { display:flex; }
 :root {
   --navy: #0B2A5C;
   --paper: #F4F7FC;
@@ -109,25 +107,22 @@ p { font-size: 32px; line-height: 1.4; }
 
 .guide-table { width: 100%; font-size: 28px; color: var(--navy); }
 
+.deck > section { background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.6); box-shadow:0 60px 120px -50px rgba(8,40,100,.6); }
+.deck > section.dark { background:rgba(11,42,92,.92); border-color:rgba(255,255,255,.12); }
+.deck > section.blue { background:rgba(23,102,214,.88); border-color:rgba(255,255,255,.25); }
+.deck h1 { text-transform:uppercase; letter-spacing:.03em; font-size:96px; line-height:1.05; }
+.deck h2 { letter-spacing:.01em; }
+.deck .card { background:#EEF4FD; }
+.deck .dark .card { background:#163C78; }
+.deck .card.hi { background:var(--blue); }
+.deck .pacto { background:#E3EDFC; }
+.deck .dark .pacto { background:#163C78; }
+.deck .blue .pacto { background:rgba(255,255,255,.16); border-left-color:#fff; }
+.deck .blue .pacto .plabel { color:#E3EDFC; }
+.deck .blue .pacto .ptext { color:#fff; }
+.deck .brand { position:absolute; top:84px; right:128px; width:200px; height:72px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; pointer-events:none; }
+.deck .dark > .brand, .deck .blue > .brand { background:#fff; }
 
-/* Tema da homepage sobre o deck */
-#deck > section { background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.6); box-shadow:0 60px 120px -50px rgba(8,40,100,.6); }
-#deck > section.dark { background:rgba(11,42,92,.92); border-color:rgba(255,255,255,.12); }
-#deck > section.blue { background:rgba(23,102,214,.88); border-color:rgba(255,255,255,.25); }
-#deck h1 { text-transform:uppercase; letter-spacing:.03em; font-size:96px; line-height:1.05; }
-#deck h2 { letter-spacing:.01em; }
-#deck .card { background:#EEF4FD; }
-#deck .dark .card { background:#163C78; }
-#deck .card.hi { background:var(--blue); }
-#deck .pacto { background:#E3EDFC; }
-#deck .dark .pacto { background:#163C78; }
-#deck .blue .pacto { background:rgba(255,255,255,.16); border-left-color:#fff; }
-#deck .blue .pacto .plabel { color:#E3EDFC; }
-#deck .blue .pacto .ptext { color:#fff; }
-.brand { position:absolute; top:84px; right:128px; width:200px; height:72px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; pointer-events:none; }
-.dark > .brand, .blue > .brand { background:#fff; }
-
-/* Navegação discreta: aparece ao mexer o mouse */
 #nav { position:fixed; right:18px; bottom:16px; z-index:5; display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(11,42,92,.28); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:500 12px/1 'Geist', Arial, sans-serif; color:rgba(255,255,255,.9); opacity:0; transition:opacity .4s; }
 #nav.show { opacity:1; }
 #nav button { width:30px; height:30px; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer; display:grid; place-items:center; padding:0; }
@@ -140,7 +135,7 @@ body.idle { cursor:none; }
 </head>
 <body>
 <div id="prism" aria-hidden="true"></div>
-<div id="stage"><div id="deck">
+<div id="stage"><div id="deck" class="deck">
 <section id="guia" lang="pt-BR">
 <p class="tag">Versão de teste · como ler</p>
 <h2>A call de vendas, para muitas pessoas ao mesmo tempo</h2>
@@ -151,7 +146,6 @@ body.idle { cursor:none; }
 </div>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">A troca que faz o webinar virar call</p><p class="ptext">Pergunta que a pessoa responderia vira hipótese e anotação no papel. Micro pacto vira pergunta dita em voz alta, com pausa. Objeção vira pergunta que o apresentador faz e responde. Silêncio vira pausa real no vídeo.</p></div>
-<aside>Slide de guia, não entra no webinar. Mostra a lógica: o método da call individual (Pré, 5 passos com micro pactos, Pós) mantido na ordem, com cada parte adaptada para quem assiste sem poder falar. Num Zoom coletivo ao vivo, os micro pactos podem ser respondidos no chat (“escreva SIM no chat”) e as notas de 0 a 10 também.</aside>
 </section>
 <section id="pre" lang="pt-BR">
 <p class="tag">Pré · antes do webinar</p>
@@ -162,10 +156,6 @@ body.idle { cursor:none; }
 <div class="card"><p class="ct">Confirmação, 24 h e 4 h antes</p><p class="cb">“Seu lugar está reservado amanhã às [hora]. Separe 60 minutos sem distração, com papel e caneta.”</p></div>
 <div class="card"><p class="ct">Priming, 1 h antes</p><p class="cb">“Até lá, pense: o que você gostaria que estivesse diferente daqui a um ano? Começamos por aí.”</p></div>
 </div>
-<aside>[PRÉ] É o “Pré” do seu mapa de call, transformado no pacote do webinar que você definiu em 17/08: convite de 30 s, vídeo de alinhamento de 60 s, lembrete de 30 s e “estamos no ar” de 30 s.
-Confirmação profissional: postura de agenda ocupada, sem implorar presença.
-Micro pacto antes da call: “separe 60 minutos sem distrações”. É o mesmo pedido do slide 4 do PPT (“pegue papel e caneta”), só que feito antes.
-Gatilho do gargalo: a resposta da inscrição vai para o campo do EverWebinar e depois para o pós (slide final). Na call individual isso seria o microdiagnóstico; aqui a pessoa faz o próprio diagnóstico.</aside>
 </section>
 <section id="capa" class="dark" lang="pt-BR">
 <p class="tag">LifeWave Independent Brand Partner</p>
@@ -176,9 +166,6 @@ Gatilho do gargalo: a resposta da inscrição vai para o campo do EverWebinar e 
 </div>
 <img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE">
 </div>
-<aside>[PASSO 1 · ABERTURA] Voz animada e segura. Câmera, boa luz, fundo limpo.
-“Que bom ter você aqui. Nos próximos minutos eu vou te mostrar uma tecnologia de fototerapia em adesivo, o X39, a empresa por trás dela e as formas de começar. Eu não vou te pedir nada agora. No final, você decide: usar, usar e compartilhar, ou não é para você neste momento. Os três caminhos estão certos.”
-Diferença para a call individual: aqui não dá para perguntar o nome nem falar da cidade da pessoa. O rapport vem da história do apresentador (slide 5) e da apreciação (slide 6).</aside>
 </section>
 <section id="aviso" class="dark" lang="pt-BR">
 <p class="tag">Passo 1 · transparência</p>
@@ -186,9 +173,6 @@ Diferença para a call individual: aqui não dá para perguntar o nome nem falar
 <p class="lead">Sou Brand Partner independente da LifeWave. Tenho interesse financeiro em apresentar estes produtos, e quero que você saiba disso desde o primeiro minuto.</p>
 <div class="spacer"></div>
 <p class="small muted">Os produtos LifeWave são de bem-estar geral. Não se destinam a diagnosticar, tratar, curar ou prevenir qualquer doença ou condição médica. Este conteúdo é educativo e não substitui orientação do seu médico. Material independente, não é uma publicação oficial da LifeWave.</p>
-<aside>[PASSO 1 · TRANSPARÊNCIA] Dizer em voz alta, olhando para a câmera, em tom calmo. O guia de compliance da LifeWave pede a divulgação falada nos primeiros 30 segundos do vídeo.
-Isso também é venda: “Eu poderia esconder isso, mas prefiro que você saiba desde já. Assim você me ouve sabendo de onde eu falo.” Admitir o interesse antes de a pessoa perguntar aumenta a confiança no resto.
-A Simone achava horrível começar pelo aviso. Por isso ele vem curto, humano e em primeira pessoa, e não como um paredão de texto jurídico.</aside>
 </section>
 <section id="apresentador" lang="pt-BR">
 <p class="tag">Passo 1 · marketing pessoal em 30 s</p>
@@ -201,9 +185,6 @@ A Simone achava horrível começar pelo aviso. Por isso ele vem curto, humano e 
 </div>
 <div class="spacer"></div>
 <p class="ph">[ ] Preencher com a história real de quem apresenta. Se ainda está começando no negócio, diga isso. Nada de ganho aqui.</p>
-<aside>[PASSO 1 · MARKETING PESSOAL] Na call individual: rapport (cidade, hobby), apreciação e o cartão de visitas de 30 s. No webinar não dá para falar da cidade da pessoa, então o rapport vem da história de quem apresenta. É ela que faz o público pensar “essa pessoa é como eu”.
-Quatro partes curtas: o passado, o que não gostava nele, como a LifeWave apareceu, como se sente hoje. Ensaiar até caber em 60 a 90 segundos.
-Sobre o X39, só experiência pessoal com palavras do guia (“leve, confortável, cabe na minha rotina”). Nada de doença, sintoma, sono ou “performance”.</aside>
 </section>
 <section id="apreciacao" class="blue" lang="pt-BR">
 <p class="tag">Passo 1 · apreciação sincera</p>
@@ -211,9 +192,6 @@ Sobre o X39, só experiência pessoal com palavras do guia (“leve, confortáve
 <h1>Se você reservou este tempo para você, já está à frente.</h1>
 <p class="lead" style="margin-top:48px">A maioria das pessoas só olha para a própria rotina quando ela já está pesando.</p>
 <div class="spacer"></div>
-<aside>[PASSO 1 · APRECIAÇÃO SINCERA] Na call: “parabéns pelo que você está construindo”. No webinar: validar a decisão de estar ali.
-“Antes de seguir, quero te dar os parabéns por uma coisa simples: você separou um tempo para pensar em você. Muita gente que mora fora, trabalha muito e cuida de todo mundo só faz isso quando a rotina já cobrou a conta. Você está fazendo antes.”
-Ajustar ao público da origem do tráfego (imigrante nos EUA, Europa, Brasil). O DNA dos Reels mostrou que o público se reconhece pela identidade (“imigrante”, “quem cuida de todo mundo”), não pelo nome do produto.</aside>
 </section>
 <section id="combinado" lang="pt-BR">
 <p class="tag">Transição 1 · o combinado</p>
@@ -225,10 +203,6 @@ Ajustar ao público da origem do tráfego (imigrante nos EUA, Europa, Brasil). O
 </div>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto · o primeiro sim</p><p class="ptext">Combinado? Então pegue papel e caneta. Você vai anotar três coisas sobre você nos próximos minutos.</p></div>
-<aside>[TRANSIÇÃO 1 · O COMBINADO] Na call: “não estou aqui para te vender, mas para te ajudar; quero entender se você se encaixa; você avalia se faz sentido”.
-Ajuste para o webinar: com um botão de compra na tela, “não estou aqui para vender” soa falso. “Não vim te convencer, vim te mostrar” mantém a mesma intenção e é verdade.
-Fala: “Então ficam três combinados. Primeiro: eu não vim te convencer de nada. Segundo: quero que você veja se isso faz sentido para a sua realidade. Terceiro: no final, quem decide é você. Combinado?” (pausa de 2 s, aceno de cabeça) “Ótimo. Pega um papel e uma caneta, porque você vai anotar três coisas sobre você.”
-O papel é a peça-chave: é ele que substitui a conversa. Tudo o que a pessoa anotar volta no fechamento (slide “Lembra do que você anotou?”).</aside>
 </section>
 <section id="situacao" lang="pt-BR">
 <p class="tag">Passo 2 · SPIN · situação</p>
@@ -243,10 +217,6 @@ O papel é a peça-chave: é ele que substitui a conversa. Tudo o que a pessoa a
 </div>
 <div class="spacer"></div>
 <p class="lead">Escreva só o número: <b>de 0 a 6</b>.</p>
-<aside>[PASSO 2 · SPIN · SITUAÇÃO] Base: slide 9 do PPT (“A realidade!”). Na call você coleta dados da pessoa; no webinar ela mesma coleta, no papel.
-Fala: “Primeira anotação. Olhe esta lista e conte quantas fazem parte da sua semana. Não precisa ser perfeito. Só o número.” (pausa de 3 s, com o slide parado)
-“Se você escreveu dois ou mais, você está exatamente onde a maioria das pessoas que eu atendo estava quando começou. Guarde esse número.”
-Espelho no lugar da escuta: na call você repetiria as palavras da pessoa. Aqui, “se você escreveu dois ou mais” faz o papel da escuta.</aside>
 </section>
 <section id="problema" class="dark" lang="pt-BR">
 <p class="tag">Passo 2 · SPIN · problema</p>
@@ -258,10 +228,6 @@ Espelho no lugar da escuta: na call você repetiria as palavras da pessoa. Aqui,
 </div>
 <div class="spacer"></div>
 <p class="lead">Escreva a letra. Pode ser mais de uma.</p>
-<aside>[PASSO 2 · SPIN · PROBLEMA] Na call: identificar o gargalo e fazer a pessoa dizer com as próprias palavras por que não chega lá sozinha. No webinar, a hipótese faz isso: “três coisas aparecem muito em quem chega aqui”.
-Fala: “Segunda anotação. Três coisas aparecem quase sempre em quem chega até aqui. A: cuidar de mim fica sempre para depois. B: sinto o corpo no piloto automático. C: minha renda depende só das minhas horas. Qual pesa mais para você? Escreva a letra.” (pausa de 3 s)
-Esta escolha separa os dois trilhos da venda sem perguntar nada: A e B são o caminho de quem quer usar; C é o de quem pode querer compartilhar (Brand Partner). No fechamento você fala com cada letra.
-Compliance: nada de sintoma ou doença nas opções. É sobre rotina e vida, não sobre tratar algo.</aside>
 </section>
 <section id="implicacao" class="blue" lang="pt-BR">
 <p class="tag">Passo 2 · SPIN · implicação</p>
@@ -269,11 +235,6 @@ Compliance: nada de sintoma ou doença nas opções. É sobre rotina e vida, nã
 <h1>E se nada mudar nos próximos cinco anos?</h1>
 <p class="lead" style="margin-top:48px">Olhe para o número e a letra que você anotou. Como estará a sua rotina em 2031, se ela seguir igual?</p>
 <div class="spacer"></div>
-<aside>[PASSO 2 · SPIN · IMPLICAÇÃO] Na call: medir o impacto e o custo da inação (“quanto custa esperar mais 6 meses?”). No webinar, a pessoa faz a conta sozinha.
-Voz calma e séria. Falar devagar.
-“Agora olhe para o que você anotou. O número e a letra. E me responde por dentro: se nada mudar nos próximos cinco anos, onde isso te leva? Quanto tempo a mais no piloto automático? Quantos anos a mais dependendo só das suas horas?” (pausa de 4 s, sem música)
-“Isso te incomoda de verdade hoje? Se a resposta for sim, este vídeo é para você. Se for não, fique até o fim mesmo assim: talvez você pense em alguém.”
-Cuidado: amplificar a dor sem medo e sem exagero. Não falar de doença, de envelhecer “doente” nem de morte. É sobre a rotina que a pessoa já reconheceu.</aside>
 </section>
 <section id="importante" lang="pt-BR">
 <p class="tag">Passo 2 · SPIN · necessidade</p>
@@ -288,11 +249,6 @@ Cuidado: amplificar a dor sem medo e sem exagero. Não falar de doença, de enve
 </div>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto de prioridade</p><p class="ptext">Pensando no que você escreveu: mudar isso é uma prioridade para você agora, ou dá para esperar mais um ano?</p></div>
-<aside>[PASSO 2 · SPIN · NECESSIDADE] Base: slide 76 do PPT (“O que é importante pra você?”), que estava no fim da apresentação. Na call ele é a projeção do futuro ideal e o “porquê”. Por isso sobe para cá e volta no fechamento.
-Fala: “Terceira e última anotação. Destas seis, qual é a mais importante para você hoje? Circule uma. Só uma.” (pausa de 3 s)
-“E me responde com sinceridade: mudar isso é uma prioridade agora, ou dá para esperar mais um ano?” (pausa)
-“Se é prioridade, guarde o que você escreveu. Vamos voltar nele no final.”
-É o Micro Pacto de Prioridade do seu mapa. Sem ele, o “vou pensar” volta no fim.</aside>
 </section>
 <section id="decisor" lang="pt-BR">
 <p class="tag">Passo 2 · diagnóstico político</p>
@@ -300,10 +256,6 @@ Fala: “Terceira e última anotação. Destas seis, qual é a mais importante p
 <p class="lead muted">Se essa pessoa existe, chame agora para assistir junto. São as decisões tomadas em dupla que não voltam atrás.</p>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Pede-se uma ação</p><p class="ptext">Pause o vídeo, chame quem decide com você, e volte. Eu espero.</p></div>
-<aside>[PASSO 2 · DIAGNÓSTICO POLÍTICO] Na call: “você decide sozinho ou existe alguém que influencia financeiramente?”, para evitar o “preciso falar com meu marido” no final.
-No webinar a pergunta não tem resposta, então ela vira um pedido: trazer a pessoa para a sala agora.
-Fala: “Uma pergunta que eu faço para todo mundo: você decide sozinho, ou tem alguém que decide com você? Marido, esposa, sócio. Se tem, faz um favor para vocês dois: pausa o vídeo e chama essa pessoa para assistir junto. Decisão boa é decisão conjunta.”
-No evergreen este é o único slide que pede para pausar. Num Zoom ao vivo, troque por: “se tem alguém que decide com você, me escreve no chat ‘vou chamar’”.</aside>
 </section>
 <section id="reframe" class="dark" lang="pt-BR">
 <p class="tag">Re-frame estratégico · clareza súbita</p>
@@ -311,10 +263,6 @@ No evergreen este é o único slide que pede para pausar. Num Zoom ao vivo, troq
 <h1>Não falta esforço. Falta dar o comando certo.</h1>
 <p class="lead muted" style="margin-top:48px">Você não precisa de mais uma tentativa. Precisa de um hábito simples que caiba na rotina que você já tem.</p>
 <div class="spacer"></div>
-<aside>[RE-FRAME] Base: slide 16 do PPT (“Dar o comando certo”). Na call: redefinir o problema para que a solução lógica seja a sua (“não falta mercado, falta sistema”).
-Fala: “Repara numa coisa. Você não está onde está por falta de esforço. Você trabalha, cuida dos outros, tenta. O que falta não é mais uma dieta, mais uma academia que você paga e não vai, mais uma promessa de segunda-feira. O que falta é um hábito simples, que caiba na rotina que você já tem.”
-“É disso que a gente vai falar agora.”
-Para quem anotou C (renda), o mesmo re-frame vale mais à frente: “não falta trabalho; falta um negócio que não dependa só das suas horas”.</aside>
 </section>
 <section id="pacto" class="blue" lang="pt-BR">
 <p class="tag">Transição 2 · pacto sim ou não</p>
@@ -322,10 +270,6 @@ Para quem anotou C (renda), o mesmo re-frame vale mais à frente: “não falta 
 <h1>No final, quero um sim ou um não seu.</h1>
 <p class="lead" style="margin-top:48px">Se for para você, ótimo. Se não for, o prazer é o mesmo. Só não quero um “vou pensar” sem saber no que pensar.</p>
 <div class="spacer"></div>
-<aside>[TRANSIÇÃO 2 · PACTO SIM OU NÃO] Na call: “ao final, posso contar com o seu sim ou com o seu não hoje?”. Objetivo: eliminar o “vou pensar”.
-Voz séria, terminando com um sorriso.
-“Antes de te mostrar como funciona, um último combinado. No final, eu quero um sim ou um não seu. Se fizer sentido, ótimo. Se não fizer, o prazer foi o mesmo e eu te agradeço pelo tempo. O que eu não quero é que você saia daqui com um ‘vou pensar’ sem saber exatamente no que pensar. Pode ser assim?” (pausa de 2 s)
-No evergreen o “não” também tem caminho: o slide das três saídas (VOU / AINDA NÃO / NÃO VOU). O pacto é cumprido quando a pessoa escolhe uma delas.</aside>
 </section>
 <section id="autoridade" lang="pt-BR">
 <p class="tag">Passo 3 · autoridade</p>
@@ -337,9 +281,6 @@ No evergreen o “não” também tem caminho: o slide das três saídas (VOU / 
 </div>
 <img src="/webinar/img/83c748a3993bbb0b070ba89abf92a452.webp" alt="Retrato de David Schmidt, fundador da LifeWave, de terno escuro" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
 </div>
-<aside>[PASSO 3 · AUTORIDADE INCONTESTE] Na call: antes de ouvir a solução, o cliente precisa respeitar quem está por trás. Argumentos curtos, “soco no queixo”.
-Base: slides 41 e 42 do PPT. Fala: “Antes de falar do adesivo, quero que você saiba quem está por trás dele. A LifeWave foi fundada por David Schmidt, engenheiro e pesquisador, que dedicou mais de vinte anos a tecnologias de bem-estar sem drogas e sem químicos. A empresa tem sede em Utah, nos Estados Unidos, e fábrica própria na Irlanda.”
-A CONFERIR antes de gravar: o PPT diz “230 patentes”, “mais de 80 países” e “Marinha dos EUA”. Ficaram de fora até alguém confirmar na página oficial; se confirmados, entram aqui, porque são argumentos fortes.</aside>
 </section>
 <section id="premios" lang="pt-BR">
 <p class="tag">Passo 3 · prova de solidez</p>
@@ -352,9 +293,6 @@ A CONFERIR antes de gravar: o PPT diz “230 patentes”, “mais de 80 países�
 </div>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 1 · credibilidade</p><p class="ptext">Para você, a seriedade da empresa conta na hora de decidir? Com o que você viu até aqui, você se sente seguro?</p></div>
-<aside>[PASSO 3 · PROVA + MICRO PACTO 1] Base: slides 43, 44 e 45 do PPT. Os prêmios foram conferidos contra os slides do Zoom de 23/11 (veredito da EMP-180); o #1 Momentum vem do slide 44 (businessforhome.org).
-Fala: “E não é só o que a empresa diz de si. Em 2021 ela entrou na Inc. 5000, a lista das empresas privadas que mais crescem nos Estados Unidos. Em 2024 recebeu o Bravo Growth Award. Em 2025, o Biotech Breakthrough Award. E hoje está em primeiro lugar no ranking de crescimento do Business For Home.”
-Micro pacto 1 (ler devagar): “Me responde: para você, a seriedade da empresa conta na hora de decidir? E com o que você viu até aqui, você se sente seguro?” (pausa de 2 s, aceno)</aside>
 </section>
 <section id="metodo" class="dark" lang="pt-BR">
 <p class="tag">Passo 3 · o método</p>
@@ -363,11 +301,6 @@ Micro pacto 1 (ler devagar): “Me responde: para você, a seriedade da empresa 
 <p class="lead" style="margin-top:32px">Segundo a LifeWave, o X39 usa fototerapia para elevar o peptídeo GHK-Cu, que o próprio corpo produz.</p>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 2 · lógica</p><p class="ptext">Se existisse um hábito simples, sem remédio e sem químico, que cabe na rotina que você já tem, faria sentido para você?</p></div>
-<aside>[PASSO 3 · FUNCIONAMENTO DO MÉTODO + MICRO PACTO 2] Na call: vender a estratégia antes da ferramenta; o cliente precisa concordar com a lógica.
-A analogia sol e vitamina D vem do DNA dos Reels (é a fala que mais engaja nas transcrições). A frase do GHK-Cu é o texto oficial da loja: “uses phototherapy to elevate the peptide GHK-Cu”.
-Fala: “Você já ouviu que a luz do sol ajuda o corpo a produzir vitamina D. Todo mundo sabe disso. A fototerapia parte da mesma ideia: usar a luz como um sinal para o corpo. O X39 é um adesivo de fototerapia. Segundo a própria LifeWave, ele eleva um peptídeo chamado GHK-Cu, que o seu corpo já produz. Não entra nada em você.”
-Micro pacto 2: “Se existisse um hábito simples assim, sem remédio, sem químico, que cabe na rotina que você já tem, faria sentido para você?” (pausa)
-Compliance: não dizer que a luz “cura”, “trata” ou “reduz” algo. Nada de células-tronco nem de regeneração (lista proibida do guia).</aside>
 </section>
 <section id="comofunciona" lang="pt-BR">
 <p class="tag">Passo 3 · o produto</p>
@@ -383,10 +316,6 @@ Compliance: não dizer que a luz “cura”, “trata” ou “reduz” algo. Na
 </div>
 <img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE">
 </div>
-<aside>[PASSO 3 · FUNCIONAMENTO DO PRODUTO] Na call: o produto é só o veículo até o resultado; características viram benefícios e as objeções morrem antes de nascer.
-Base: slide 15 do PPT (“Como o X39 funciona”), sem o “reflete a luz” (descrição de mecanismo que o guia pede para evitar em depoimento).
-Fala: “O X39 é isto: um adesivo de fototerapia, com tecnologia patenteada. Ele não é invasivo e não é transdérmico, ou seja, nada entra na sua pele. Não tem droga, não tem químico, não tem estimulante. É leve e discreto: você usa embaixo da roupa e ninguém vê.”
-Objeção que morre aqui: “isso tem efeito colateral?”. A resposta segura é “não entra nada em você; mesmo assim, se você tem alguma condição médica, converse com o seu médico antes”.</aside>
 </section>
 <section id="ilha" class="blue" lang="pt-BR">
 <p class="tag">Passo 3 · cenário futuro · a Ilha Sagrada</p>
@@ -395,12 +324,6 @@ Objeção que morre aqui: “isso tem efeito colateral?”. A resposta segura é
 <p class="lead" style="margin-top:48px">Um hábito de bem-estar que você não abandona, presente com quem você ama, cuidando de você sem parar a vida.</p>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 3 · desejo</p><p class="ptext">Você consegue se ver nesse cenário? É essa a rotina que você quer construir?</p></div>
-<aside>[PASSO 3 · CENÁRIO FUTURO + MICRO PACTO 3] Na call: sair do racional, vender o benefício do benefício com o comando “Imagine”.
-Voz com entusiasmo verdadeiro, mais lenta.
-“Agora fecha os olhos por um segundo. Imagina você daqui a um ano. Você tem um hábito de bem-estar que finalmente não abandonou, porque é simples: cola e esquece. Você está presente com quem você ama, [o que a pessoa circulou: tempo em família, viagens...], e cuida de você sem precisar parar a vida para isso.”
-Para quem anotou a letra C: “E imagina também: parte da sua renda vindo de pessoas que você ajudou a conhecer isso, e não só das suas horas.”
-Micro pacto 3: “Você consegue se ver nesse cenário? É essa a rotina que você quer construir?” (pausa de 3 s)
-Compliance: o cenário fala de hábito e rotina, não de resultado de saúde. Nada de “mais energia”, “dormir melhor” ou “sem dor”.</aside>
 </section>
 <section id="comousar" lang="pt-BR">
 <p class="tag">Passo 3 · tempo e esforço</p>
@@ -416,10 +339,6 @@ Compliance: o cenário fala de hábito e rotina, não de resultado de saúde. Na
 </div>
 <img src="/webinar/img/675b4a27407086465078dcdf96036aa9.webp" alt="Mão segurando um adesivo X39" style="width:600px;height:640px;object-fit:contain;border-radius:24px;background:#FBFCFE">
 </div>
-<aside>[PASSO 3 · ESFORÇO EXIGIDO] Da equação de valor da oferta: o valor sobe quando o esforço percebido cai. Este slide mostra que o esforço é quase zero.
-Base: slide 20 do PPT e a instrução oficial da loja (“Place one patch… in the morning… may be worn for up to 12 hours before discarding. Keep well hydrated”).
-Fala: “E quanto esforço isso pede de você? Um adesivo por dia, de manhã, na pele limpa e seca. Você usa até doze horas e descarta. Bebe bastante água. É isso. Você não precisa mudar a sua rotina; o X39 entra nela.”
-Objeção que morre aqui: “não tenho tempo para mais uma coisa”.</aside>
 </section>
 <section id="experiencias" lang="pt-BR">
 <p class="tag">Passo 3 · prova social</p>
@@ -432,10 +351,6 @@ Objeção que morre aqui: “não tenho tempo para mais uma coisa”.</aside>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 4 · isolamento</p><p class="ptext">Independente do valor, isso é algo que você quer na sua rotina?</p></div>
 <p class="small muted" style="margin-top:24px">Depoimentos de Brand Partners ou clientes sobre a própria experiência. Resultados individuais variam.</p>
-<aside>[PASSO 3 · PROVA + MICRO PACTO 4] Na call: prints de resultado e mensagens de clientes satisfeitos, seguidos do micro pacto de isolamento.
-FALTA MATERIAL: três depoimentos em vídeo, curtos (30 a 45 s), um para cada letra anotada no Passo 2. Cada um precisa de autorização assinada (o modelo “Image and Testimonial Release” está no PC) e de fala dentro do guia: como é usar (“leve, confortável, cabe na minha rotina”), não o que trata. Os depoimentos do PPT (slides 24 a 37) falam de CPAP, hérnias, antes e depois: não servem como estão.
-Fala depois dos vídeos: “Repara: ninguém aqui está prometendo nada. São pessoas contando como é ter isso na rotina.”
-Micro pacto 4 (devagar): “Então me responde, deixando o valor de lado por um minuto: isso é algo que você quer na sua rotina?” (pausa de 3 s)</aside>
 </section>
 <section id="objproduto" lang="pt-BR">
 <p class="tag">Passo 3 · objeções antecipadas · produto</p>
@@ -445,11 +360,6 @@ Micro pacto 4 (devagar): “Então me responde, deixando o valor de lado por um 
 <div class="card"><p class="ct">“Funciona mesmo?”</p><p class="cb">Cada pessoa é uma pessoa. Por isso a primeira compra tem 90 dias de garantia: você testa e decide.</p></div>
 <div class="card"><p class="ct">“Vi mais barato na internet.”</p><p class="cb">O X39 original só é vendido pela LifeWave e pelas lojas dos Brand Partners. Fora disso, não dá para saber o que é.</p></div>
 </div>
-<aside>[PASSO 3 · OBJEÇÕES ANTECIPADAS] Na call você trata a objeção quando ela aparece. No webinar ninguém pode objetar, então o apresentador faz a pergunta em voz alta e responde com franqueza. Estas três vêm dos 823 comentários lidos no DNA dos Reels: “é aprovado pela Anvisa?”, “será que funciona mesmo” e os falsificados vendidos a 5, 10 dólares ou 60 reais.
-Fala, na primeira pessoa do público: “Você pode estar pensando: ‘isso é aprovado pela Anvisa?’. Eu te respondo com sinceridade: é um produto de bem-estar geral, não é remédio, e não promete tratar nenhuma doença.”
-“‘Mas funciona mesmo?’ Cada pessoa é uma pessoa, e eu não vou te prometer resultado. É justamente por isso que existe a garantia de 90 dias, que eu vou te mostrar daqui a pouco.”
-“‘Eu vi mais barato na internet.’ Cuidado. O X39 original só sai da LifeWave e das lojas dos Brand Partners. Já apareceu adesivo falso por 60 reais. A LifeWave nunca vai vender por esse preço.”
-A CONFERIR: a frase sobre a Anvisa e o registro no Brasil com a compliance da LifeWave antes de gravar.</aside>
 </section>
 <section id="objnegocio" class="dark" lang="pt-BR">
 <p class="tag">Passo 3 · objeções antecipadas · negócio</p>
@@ -459,11 +369,6 @@ A CONFERIR: a frase sobre a Anvisa e o registro no Brasil com a compliance da Li
 <div class="card"><p class="ct">“Eu moro no Brasil.”</p><p class="cb">O cadastro é feito pelo sistema da LifeWave dos EUA. [ ] Como o produto chega hoje, conforme a regra confirmada.</p></div>
 <div class="card"><p class="ct">“Não sei vender.”</p><p class="cb">Quase todo mundo que entrou pensava isso. Por isso ninguém começa sozinho: tem boas-vindas, equipe e acompanhamento.</p></div>
 </div>
-<aside>[PASSO 3 · OBJEÇÕES ANTECIPADAS] “Golpe” e “pirâmide” são o ceticismo mais forte nos comentários, concentrado nos posts de maior alcance. A base de vendas manda responder sem defesa nem ataque.
-Fala: “Agora, se você chegou até aqui pensando ‘isso é pirâmide?’, eu entendo, e é uma ótima pergunta. É marketing de rede, sim. Pirâmide é ilegal, e eu não entraria em uma. Aqui o dinheiro vem da venda de produto para quem usa. O plano de compensação é público, no site da LifeWave.”
-“Se você mora no Brasil: o cadastro é feito pelo sistema da LifeWave dos Estados Unidos.” [completar com a regra confirmada de entrega. Nunca dizer “distribuidor no Brasil”.]
-“E se você está pensando ‘eu não sei vender’: quase todo mundo que entrou no nosso time pensava exatamente isso. Por isso aqui ninguém começa sozinho.”
-Num Zoom ao vivo, pergunte antes: “quem aqui já teve uma experiência ruim com marketing de rede? Escreve ‘eu’ no chat.” Isso abre a objeção em vez de esconder.</aside>
 </section>
 <section id="ponte" lang="pt-BR">
 <p class="tag">Ponte · de usar para compartilhar</p>
@@ -474,10 +379,6 @@ Num Zoom ao vivo, pergunte antes: “quem aqui já teve uma experiência ruim co
 </div>
 <img src="/webinar/img/021222c6887dad13916f21283904c536.webp" alt="Mulher sentada à mesa com caneta no queixo, pensativa e sorrindo" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
 </div>
-<aside>[PONTE PARA BRAND PARTNER] Base: slide 48 do PPT, a melhor transição da apresentação original. Ela separa sozinha quem quer só usar de quem pode querer compartilhar.
-Fala: “Me conta uma coisa: enquanto você assistia, alguém veio à sua cabeça? A sua mãe, uma amiga, um colega de trabalho, alguém que cuida de todo mundo e esquece de si?” (pausa)
-“Se veio, presta atenção nos próximos minutos. E se você anotou a letra C, aquela da renda que depende só das suas horas, isto aqui é para você.”
-Quem anotou A ou B e não pensou em ninguém pode ir direto à oferta de cliente. No evergreen, todos veem; a fala já diz para quem é.</aside>
 </section>
 <section id="bp" class="dark withfoot" lang="pt-BR">
 <p class="tag">Trilho Brand Partner · usar e compartilhar</p>
@@ -490,13 +391,6 @@ Quem anotou A ou B e não pensou em ninguém pode ir direto à oferta de cliente
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Responda no papel</p><p class="ptext">Quanto você precisaria ganhar por mês para valer o seu tempo? Quantas horas por semana você teria? Por quantos meses?</p></div>
 <p class="foot">A LifeWave não promete ganhos. O resultado de cada Brand Partner depende do próprio esforço. Consulte o informe oficial de ganhos da LifeWave.</p>
-<aside>[TRILHO BRAND PARTNER · FECHAMENTO DE OPORTUNIDADE DE RENDA] Base: slides 51, 53 e 64 do PPT. O plano de compensação em dez slides (64 a 74) virou um só: o detalhe é de quem convidou, na conversa individual, com o informe de ganhos na mão (exigência das políticas da LifeWave).
-Da base de vendas: na oportunidade de renda, a pessoa diz o número, nunca quem apresenta. Três perguntas, uma de cada vez:
-“Se você fosse começar em tempo parcial, quanto precisaria ganhar por mês para valer o seu tempo? Anota.” (pausa)
-“Quantas horas por semana você conseguiria dedicar a isso?” (pausa)
-“E por quantos meses manteria esse ritmo?” (pausa)
-“Com esses três números, quem te convidou monta um plano com você, e te diz com sinceridade se a sua meta é realista ou não. O resultado não é garantido.”
-Proibido aqui: “renda passiva”, “liberdade financeira”, “investimento”, “aposentar”, valor de ganho sugerido pelo apresentador.</aside>
 </section>
 <section id="apoio" lang="pt-BR">
 <p class="tag">Trilho Brand Partner · apoio</p>
@@ -511,9 +405,6 @@ Proibido aqui: “renda passiva”, “liberdade financeira”, “investimento�
 </div>
 <img src="/webinar/img/789e7e39a13c28f8edc3478a066cfa60.webp" alt="Grupo de Brand Partners com a bandeira do Brasil no palco da Brazilian Conference" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
 </div>
-<aside>[TRILHO BRAND PARTNER · APOIO] Base: slides 56, 57 e 58 do PPT. Responde à dúvida sobre si (“funciona, mas eu não consigo”) com estrutura, não com promessa.
-Fala: “E quem entra pelo nosso time não começa sozinho. Primeiro, uma reunião de boas-vindas com quem te convidou. Depois, um plano para a sua primeira semana, montado com os números que você acabou de anotar. E você passa a fazer parte de uma equipe, com treinos e encontros. Esta foto é da Brazilian Conference, em novembro de 2026.”
-[ ] Conferir o que o onboarding entrega de fato e ajustar os três passos. Prometer só o que existe.</aside>
 </section>
 <section id="confirmacao" class="blue" lang="pt-BR">
 <p class="tag">Transição 3 · pacto de confirmação</p>
@@ -526,10 +417,6 @@ Fala: “E quem entra pelo nosso time não começa sozinho. Primeiro, uma reuni�
 </div>
 <div class="spacer"></div>
 <p class="lead">Então posso te mostrar como começar?</p>
-<aside>[TRANSIÇÃO 3 · PACTO DE CONFIRMAÇÃO] Na call: a ponte para a ancoragem do preço. Resumir e pedir a validação final, isolando qualquer desculpa que não seja financeira.
-Fala, devagar, um item por vez: “Então vamos recapitular. A empresa é séria e reconhecida: você concordou. O X39 é simples, um adesivo por dia, e cabe na sua rotina. E faz sentido para o que você anotou lá no começo.” (pausa)
-“Se você chegou até aqui concordando com essas três coisas, eu posso te mostrar como começar?”
-Quem discorda de algum item já sabe que pode sair com um “não” sem constrangimento: foi o combinado da Transição 2.</aside>
 </section>
 <section id="contraste" lang="pt-BR">
 <p class="tag">Passo 4 · contraste e custo de oportunidade</p>
@@ -540,10 +427,6 @@ Quem discorda de algum item já sabe que pode sair com um “não” sem constra
 <div class="card"><p class="ct">Cuidar de si do jeito de sempre</p><p class="cb">Anote quanto você já gasta por mês tentando: academia, suplementos, a promessa de segunda-feira. <b>[ ]</b></p></div>
 <div class="card hi"><p class="ct">Um hábito de um adesivo por dia</p><p class="cb">Simples, sem mudar a rotina, com garantia na primeira compra.</p></div>
 </div>
-<aside>[PASSO 4 · CONTRASTE + MICRO PACTO 1] Na call: comparar com o custo do jeito difícil, com números de mercado. Aqui não há número de mercado conferido, então a pessoa faz a própria conta: “anote quanto você já gasta”. Nada de valor inventado.
-Base: slide 75 do PPT, reescrito sem “sem risco”, “sem estresse” e “ganho ilimitado” (promessas que a base de vendas e as políticas da LifeWave proíbem).
-Fala: “Pensa em quanto custa o jeito difícil. Abrir um negócio convencional: ponto, estoque, funcionário, aluguel, meses até o primeiro cliente. E cuidar de você do jeito de sempre: anota aí quanto você já gasta por mês tentando. Academia, suplemento, a promessa de segunda-feira.” (pausa)
-“Você concorda que começar do zero, sozinho, sai mais caro e mais demorado do que entrar em algo que já está pronto?”</aside>
 </section>
 <section id="pordia" class="dark" lang="pt-BR">
 <p class="tag">Passo 4 · lógica do valor</p>
@@ -555,10 +438,6 @@ Fala: “Pensa em quanto custa o jeito difícil. Abrir um negócio convencional:
 <p class="lead muted" style="margin-top:40px">Compra avulsa: US$ 149,95 a caixa.</p>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 2 · lógica</p><p class="ptext">Faz sentido para você que um hábito de US$ 3 por dia custa menos do que o que você já gasta tentando?</p></div>
-<aside>[PASSO 4 · ROI E PAYBACK + MICRO PACTO 2] Na call: transformar o gasto em conta (ticket médio, quantas vendas pagam). Para quem vai usar, a conta é o valor por dia. Para o Brand Partner, o payback fica para a conversa individual, com o informe de ganhos.
-Preços do texto oficial da loja (loja-oficial.json): US$ 149,95 avulso e US$ 99,95 na assinatura. A CONFERIR na loja antes de gravar: os preços mudam e o vídeo é evergreen.
-Fala: “Vamos fazer a conta juntos. Na assinatura, a caixa com 30 adesivos sai por noventa e nove dólares e noventa e cinco. Dividindo por trinta dias, dá cerca de três dólares e trinta por dia. Menos que um café na rua.” (pausa)
-“Faz sentido para você que um hábito de três dólares por dia custa menos do que o que você já gasta tentando?”</aside>
 </section>
 <section id="caminhos" lang="pt-BR">
 <p class="tag">Passo 4 · a oferta</p>
@@ -570,11 +449,6 @@ Fala: “Vamos fazer a conta juntos. Na assinatura, a caixa com 30 adesivos sai 
 </div>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 3 · suficiência</p><p class="ptext">Com isso e com quem te convidou do seu lado, você sente que tem o que precisa para começar?</p></div>
-<aside>[PASSO 4 · A OFERTA + MICRO PACTO 3] Na call: o pacote de valor antes do preço; nome, entregas, suporte. Da base de vendas: com várias opções, recomendar uma; se todas aparecem soltas, a maioria escolhe a mais barata ou não escolhe nenhuma.
-A recomendação segue a letra que a pessoa anotou no Passo 2: A e B vão para a assinatura; C vai para Brand Partner.
-Fala: “Você tem três formas de começar. Se você anotou A ou B, eu iria na assinatura: noventa e nove e noventa e cinco por mês, preço de atacado, e chega todo mês sem você precisar lembrar. Se quiser só conhecer, existe a compra avulsa. E se você anotou C, ou pensou em alguém durante o vídeo, o caminho é Brand Partner, a partir do kit de duzentos e noventa e cinco dólares.”
-Micro pacto 3: “Com isso, e com quem te convidou do seu lado, você sente que tem o que precisa para começar?”
-A CONFERIR: preços da loja (avulso e assinatura) e o Starter (US$ 25 ou US$ 35, divergente no registro). Se o Starter existir, ele vira o “a partir de” do Brand Partner.</aside>
 </section>
 <section id="kits" class="dark withfoot" lang="pt-BR">
 <p class="tag">Passo 4 · kits de Brand Partner</p>
@@ -588,10 +462,6 @@ A CONFERIR: preços da loja (avulso e assinatura) e o Starter (US$ 25 ou US$ 35,
 <div class="spacer"></div>
 <p class="lead muted">Quanto maior o kit, menor o preço por caixa. Quem te convidou te ajuda a escolher pelo seu plano.</p>
 <p class="foot">Valores da tabela de kits dos EUA. Confirme o valor atual na loja oficial da LifeWave antes de comprar.</p>
-<aside>[PASSO 4 · KITS] Base: slides 53 e 54 do PPT. Valores conferidos contra o CONTEXTO do projeto (Core 295, Advanced 535, Advanced Plus 975, Premium 1.750) e contra o PDF de passo a passo de cadastro (3, 6, 11 e 20 caixas).
-Fala: “Para quem vai como Brand Partner, são quatro kits. O Core, com três caixas, sai por duzentos e noventa e cinco dólares. Depois Advanced, Advanced Plus e Premium. Quanto maior o kit, menor o preço de cada caixa. E você não precisa escolher sozinho: quem te convidou monta isso com você, a partir daqueles três números que você anotou.”
-Destaque no Core como entrada nesta versão de teste. Se vocês preferirem recomendar outro kit, é só mudar o destaque.
-Europa: Core €344,40; Advanced €624,84; Advanced Plus €1.138,98; Premium €2.045,49 (fotos da Simone, 23/11). Para o webinar em outras regiões, trocar a tabela.</aside>
 </section>
 <section id="garantia" class="blue" lang="pt-BR">
 <p class="tag">Passo 4 · segurança · a garantia</p>
@@ -600,10 +470,6 @@ Europa: Core €344,40; Advanced €624,84; Advanced Plus €1.138,98; Premium �
 <p class="lead muted" style="margin-top:24px">Brand Partner: 30 dias, também na primeira compra.</p>
 <div class="spacer"></div>
 <div class="pacto"><p class="plabel">Micro pacto 4 · risco</p><p class="ptext">Sabendo que o risco da primeira compra é da empresa, você se sente mais confortável para dar o próximo passo?</p></div>
-<aside>[PASSO 4 · ANCORAGEM E SEGURANÇA + MICRO PACTO 4] Na call: valor âncora, condição e garantia, que “tira o peso das costas”. É a reversão de risco que faltava na apresentação original: o slide 54 tinha os selos, mas ninguém falava deles.
-Fonte: texto oficial da LifeWave (FAQ da loja): “RETAIL/PREFERRED CUSTOMERS Initial Order Money Back Guarantee (90-day hassle-free trial)… full refund (excluding shipping). They do not need to return anything”. Brand Partner: “30-day risk-free trial”. Só a primeira compra; o pedido é feito ao atendimento da LifeWave.
-Fala, devagar: “E aqui está a parte mais importante. Na sua primeira compra como cliente, você tem noventa dias. Se não for para você, a LifeWave devolve o seu dinheiro, menos o frete. E você nem precisa mandar o produto de volta. Para Brand Partner, são trinta dias.” (pausa)
-“Ou seja: o risco da primeira compra é da empresa, não seu. Sabendo disso, você se sente mais confortável para dar o próximo passo?”</aside>
 </section>
 <section id="pedido" class="dark" lang="pt-BR">
 <p class="tag">Transição 4 e Passo 5 · o pedido</p>
@@ -615,13 +481,6 @@ Fala, devagar: “E aqui está a parte mais importante. Na sua primeira compra c
 </div>
 <div class="spacer"></div>
 <p class="lead muted">O botão leva você à loja de quem te convidou.</p>
-<aside>[TRANSIÇÃO 4 + PASSO 5 · ESCOLHA BINÁRIA E SILÊNCIO] O botão do EverWebinar aparece NESTE slide e fica até o fim.
-Na call: “tirando a parte de valores, posso te considerar nosso novo cliente?” e depois a escolha binária com silêncio total. No webinar, o silêncio vira uma pausa real no vídeo.
-Voz mais lenta, mais baixa e mais curta que no resto do vídeo.
-“Então agora você tem dois caminhos. Continuar como está, do jeito que você mesmo descreveu no seu papel. Ou dar o comando certo. Qual dos dois faz mais sentido para você?”
-(SILÊNCIO DE 5 SEGUNDOS, olhando para a câmera, sem música, sem mexer no slide)
-“Se é o segundo, clica no botão aqui embaixo. Ele te leva para a loja de quem te convidou. Eu espero você.”
-Concretização: o /next-step pergunta região, país e caminho; a pessoa não precisa saber o link de ninguém.</aside>
 </section>
 <section id="anotou" lang="pt-BR">
 <p class="tag">Passo 5 · tabela de confronto, com o seu papel</p>
@@ -633,13 +492,6 @@ Concretização: o /next-step pergunta região, país e caminho; a pessoa não p
 </div>
 <div class="spacer"></div>
 <p class="lead">“Não é o momento”, “vou falar com alguém”, “não sei se é prioridade”: a resposta está no seu papel.</p>
-<aside>[PASSO 5 · DIAGNÓSTICO DE OBJEÇÕES E TABELA DE CONFRONTO] Na call: usar o que o cliente disse (“você me disse que perdeu R$ X”, “você mencionou que decidia sozinho”). No webinar o confronto só funciona porque a pessoa anotou. Sem papel, este slide não existe.
-Tom calmo, sem pressão.
-“Se você ainda está em dúvida, eu te peço uma coisa: olha o seu papel. Lá no começo você escreveu um número. Quantas coisas da sua rotina pesam hoje. O que mudou de lá para cá?” (pausa)
-“Você escreveu uma letra. Ela continua pesando?” (pausa)
-“E você circulou o que é mais importante, e disse que era prioridade. Ainda é?”
-“Se você ia dizer ‘não é o momento’, ‘vou falar com alguém’ ou ‘não sei se é prioridade’, a resposta já está aí, escrita com a sua letra.”
-Cuidado da base de vendas: restrição real se respeita. Quem não tem dinheiro ou precisa da família não deve ser empurrado; para essa pessoa existe o “ainda não” do próximo slide.</aside>
 </section>
 <section id="saidas" class="dark" lang="pt-BR">
 <p class="tag">Passo 5 · as três decisões legítimas</p>
@@ -649,10 +501,6 @@ Cuidado da base de vendas: restrição real se respeita. Quem não tem dinheiro 
 <div class="card"><p class="ct">AINDA NÃO</p><p class="cb">Ficou uma dúvida? Clique no botão e marque uma conversa de 15 minutos com quem te convidou.</p></div>
 <div class="card"><p class="ct">NÃO É PARA MIM</p><p class="cb">Tudo bem, de verdade. Obrigado pelo seu tempo. Se pensou em alguém, mande este vídeo.</p></div>
 </div>
-<aside>[PASSO 5 · AS TRÊS SAÍDAS] Do seu Método 5D: VOU / AINDA NÃO / NÃO VOU, as três como decisões legítimas. Cumpre o pacto sim ou não da Transição 2: ninguém sai sem decidir, e ninguém é empurrado.
-É também a saída híbrida: quem decidiu compra; quem tem dúvida vai para a call individual, onde os Passos 4 e 5 do seu mapa acontecem como numa call de verdade (negociação, condição, link ao vivo).
-Fala: “Então, para fechar, você tem três decisões, e todas estão certas. Se é VOU: clica no botão agora. Se é AINDA NÃO, porque ficou uma dúvida: clica no mesmo botão e marca uma conversa de quinze minutos com quem te convidou. E se é NÃO É PARA MIM: tudo bem, de verdade. Obrigado pelo seu tempo. E se você pensou em alguém durante o vídeo, manda para essa pessoa.”
-[ ] Para o “ainda não” funcionar, o /next-step precisa de uma opção “quero conversar antes” com agenda. Hoje ele tem região, país e caminho (Brand Partner, assinatura, avulsa).</aside>
 </section>
 <section id="faq" lang="pt-BR">
 <p class="tag">Retomada com a razão · para quem ficou</p>
@@ -663,11 +511,6 @@ Fala: “Então, para fechar, você tem três decisões, e todas estão certas. 
 <div class="card"><p class="ct">Quanto você ganha com isso?</p><p class="cb">[ ] Resposta verdadeira de quem apresenta, sem promessa.</p></div>
 <div class="card"><p class="ct">Em quanto tempo eu percebo algo?</p><p class="cb">Cada pessoa é uma pessoa. Não existe prazo prometido, e por isso existe a garantia.</p></div>
 </div>
-<aside>[RETOMADA COM A RAZÃO] Da base de vendas: o último bloco do webinar é para quem decide pela razão e ficou até o fim. Uma pergunta de cada vez, resposta curta, e depois “o botão continua aí”.
-“Quanto você ganha?” tem que ser verdade: se ganha bem, diga o valor e que não é promessa; se está começando, diga “estou começando”; se ganha pouco, diga e explique por que continua. Desviar dessa pergunta destrói a confiança construída até aqui.
-“Posso cancelar?”: [conferir a regra na loja ou com a LifeWave antes de gravar].
-Fecho de cada resposta: “Ficou claro? O botão continua aí embaixo.”
-Num Zoom ao vivo, este bloco vira perguntas reais do chat.</aside>
 </section>
 <section id="encerramento" class="blue withfoot" lang="pt-BR">
 <p class="tag">Encerramento</p>
@@ -676,9 +519,6 @@ Num Zoom ao vivo, este bloco vira perguntas reais do chat.</aside>
 <p class="lead" style="margin-top:48px">Mas pode decidir que a sua rotina não vai mais ficar no piloto automático.</p>
 <div class="spacer"></div>
 <p class="foot" style="color:#E3EDFC">Material independente de Brand Partner, não é publicação oficial da LifeWave. Os produtos LifeWave são de bem-estar geral e não se destinam a diagnosticar, tratar, curar ou prevenir doenças. A LifeWave não promete ganhos.</p>
-<aside>[ENCERRAMENTO] Do seu Método 5D: a frase de encerramento que tira a pressão e devolve a escolha (“Você não precisa decidir hoje que vai morar nos EUA. Mas precisa decidir que não vai deixar uma das decisões mais importantes da sua vida nas mãos do acaso.”), adaptada.
-Fala, com calma e um sorriso: “Você não precisa decidir hoje que vai começar. Mas pode decidir que a sua rotina não vai mais ficar no piloto automático. Obrigado de verdade por ter ficado até aqui. O botão continua aí embaixo. A gente se vê do outro lado.”
-Comemoração (do seu mapa): quem clica cai no /next-step; a página final pode ter um vídeo curto de boas-vindas de quem apresenta, para reduzir o arrependimento de quem acabou de decidir.</aside>
 </section>
 <section id="pos" lang="pt-BR">
 <p class="tag">Pós · as 48 horas seguintes</p>
@@ -689,11 +529,6 @@ Comemoração (do seu mapa): quem clica cai no /next-step; a página final pode 
 <div class="card"><p class="ct">Separado pelo comportamento</p><p class="cb">Saiu antes da oferta, viu a oferta, clicou e não concluiu: uma mensagem para cada caso.</p></div>
 <div class="card"><p class="ct">Próximo passo com data</p><p class="cb">Prazo só se for real. Se não for agora, combinar dia e hora da próxima conversa.</p></div>
 </div>
-<aside>[PÓS] O “Pós” do seu mapa, aplicado ao webinar. Não entra no vídeo; é o que a equipe faz depois.
-Recência: o áudio de recepção humano já foi decidido em 01/11. Ele usa a resposta da inscrição (gatilho do gargalo) e, se o formulário guardar, a letra escolhida.
-Três perguntas da base de vendas para quem acabou de assistir. Nota 8 ou mais: quem convidou chama para fechar. Abaixo disso: o próximo contato fica ligado ao que a pessoa gostou (experimentar, conversar com alguém que usa, incluir o cônjuge).
-Follow-up em até 48 h, separado pelo ponto em que a pessoa parou no vídeo (o EverWebinar registra isso). Mesma mensagem para a lista toda não funciona.
-Deadline: só com condição real. Uma condição real que existe: o bônus de progressão dobrado nos primeiros 60 dias de quem entra como Brand Partner (plano de 09/11, a conferir no guia oficial).</aside>
 </section>
 </div></div>
 <div id="prog"></div>
@@ -701,7 +536,6 @@ Deadline: só com condição real. Uma condição real que existe: o bônus de p
 <button id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
 <span id="count"></span>
 <button id="next" title="Próximo (→)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button id="nb" title="Notas (N)" aria-label="Abrir notas"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
 <button id="fs" title="Tela cheia (F)" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
 </div>
 <script src="/webinar/prism.js"></script>
@@ -711,134 +545,46 @@ Deadline: só com condição real. Uma condição real que existe: o bônus de p
   const S = [...deck.querySelectorAll(':scope > section')];
   S.forEach(s => { const b = document.createElement('div'); b.className = 'brand'; b.setAttribute('aria-hidden', 'true'); s.insertBefore(b, s.firstChild); });
   const count = document.getElementById('count'), prog = document.getElementById('prog'), nav = document.getElementById('nav');
-  let i = 0, pw = null, t0 = null, fz = 18;
+  let i = 0;
+
+  const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('webinar-x39') : null;
+  function send(msg) { if (ch) ch.postMessage(msg); }
 
   function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080) * 0.94; deck.style.transform = 'scale(' + k + ')'; }
-  function go(n) {
+  function show(n) {
     i = Math.max(0, Math.min(S.length - 1, n));
     S.forEach((s, j) => s.classList.toggle('on', j === i));
     count.textContent = (i + 1) + ' / ' + S.length;
     prog.style.width = ((i + 1) / S.length * 100) + '%';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
-    renderNotes();
   }
-  function fromHash() { const n = parseInt(location.hash.slice(1), 10); go(isNaN(n) ? 0 : n - 1); }
+  function go(n) { show(n); send({ t: 'go', i }); }
+  if (ch) ch.onmessage = e => { const m = e.data || {}; if (m.t === 'go') show(m.i); else if (m.t === 'ask') send({ t: 'state', i }); else if (m.t === 'ping') send({ t: 'pong', i }); else if (m.t === 'state' && m.from === 'host') show(m.i); };
   function fs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
-
-  // Um único lugar trata as teclas, na página e na janela de notas.
-  function onKey(e) {
-    if (e.repeat && e.key === ' ') return;
+  addEventListener('keydown', e => {
     const k = e.key;
-    if (['ArrowRight','ArrowDown','PageDown',' '].includes(k)) { e.preventDefault(); go(i + 1); }
-    else if (['ArrowLeft','ArrowUp','PageUp'].includes(k)) { e.preventDefault(); go(i - 1); }
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(k)) { e.preventDefault(); if (!e.repeat) go(i + 1); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(k)) { e.preventDefault(); if (!e.repeat) go(i - 1); }
     else if (k === 'Home') { e.preventDefault(); go(0); }
     else if (k === 'End') { e.preventDefault(); go(S.length - 1); }
     else if (k === 'f' || k === 'F') fs();
-    else if (k === 'n' || k === 'N') openNotes();
-  }
-  addEventListener('keydown', onKey);
-  // Botões nunca ficam com o foco: assim Espaço/Enter não passam dois slides.
+  });
   function btn(el, fn) { el.addEventListener('mousedown', e => e.preventDefault()); el.addEventListener('click', e => { e.preventDefault(); fn(); el.blur(); }); }
   btn(document.getElementById('prev'), () => go(i - 1));
   btn(document.getElementById('next'), () => go(i + 1));
   btn(document.getElementById('fs'), fs);
-  btn(document.getElementById('nb'), openNotes);
-
   let x0 = null;
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) go(d < 0 ? i + 1 : i - 1); x0 = null; });
-
   let idle;
   function wake() { nav.classList.add('show'); document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { nav.classList.remove('show'); document.body.classList.add('idle'); }, 2200); }
   addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true });
-
-  // ---------- Janela de notas (Picture-in-Picture, fora da aba compartilhada) ----------
-  const NCSS = `
-    *{box-sizing:border-box}
-    html,body{margin:0;height:100%}
-    body{background:#F4F7FC;color:#0B2A5C;font:400 16px/1.5 'Geist',Arial,sans-serif;display:flex;flex-direction:column}
-    .warn{background:#0B2A5C;color:#BFD3F0;font-size:11px;letter-spacing:.02em;padding:6px 14px;text-align:center}
-    .head{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid #DCE6F5;background:#fff}
-    .num{font:600 26px/1 'Jost',Arial,sans-serif;color:#1766D6;font-variant-numeric:tabular-nums}
-    .of{font-size:12px;color:#45577A}
-    .sp{flex:1}
-    .clock{font:500 14px/1 'Geist',Arial,sans-serif;color:#45577A;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px;background:#EEF4FD;cursor:pointer;border:0}
-    .ib{width:32px;height:32px;border:0;border-radius:999px;background:#EEF4FD;color:#0B2A5C;cursor:pointer;font:600 13px/1 'Geist',Arial,sans-serif}
-    .ib:hover{background:#DCE6F5}
-    .ib.go{background:#1766D6;color:#fff}
-    .title{padding:12px 16px 0;font:600 18px/1.25 'Jost',Arial,sans-serif;color:#0B2A5C}
-    .tag{display:inline-block;margin:10px 16px 0;padding:3px 8px;border-radius:6px;background:#E3EDFC;color:#1659C4;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-    .txt{flex:1;overflow:auto;padding:10px 16px 16px}
-    .txt p{margin:0 0 .7em}
-    .txt p.say{border-left:3px solid #1766D6;padding-left:10px}
-    .next{padding:10px 16px;border-top:1px solid #DCE6F5;background:#fff;font-size:13px;color:#45577A}
-    .next b{color:#0B2A5C;font-weight:600}
-  `;
-  function el(d, tag, cls, txt) { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function slideTitle(s) { const h = s.querySelector('h1, h2'); return h ? h.textContent.trim() : ''; }
-  function buildNotes(w) {
-    const d = w.document;
-    d.title = 'Notas · só você vê';
-    d.head.innerHTML = '';
-    const m = el(d, 'meta'); m.setAttribute('charset', 'utf-8'); d.head.appendChild(m);
-    document.querySelectorAll('link[rel=stylesheet]').forEach(n => d.head.appendChild(n.cloneNode(true)));
-    const st = el(d, 'style'); st.textContent = NCSS; d.head.appendChild(st);
-    d.body.innerHTML = '';
-    d.body.appendChild(el(d, 'div', 'warn', 'Compartilhe só a ABA dos slides. Na tela inteira, estas notas aparecem.'));
-    const head = el(d, 'div', 'head');
-    const num = el(d, 'span', 'num'), of = el(d, 'span', 'of'), sp = el(d, 'span', 'sp');
-    const clk = el(d, 'button', 'clock'); clk.title = 'Clique para zerar o cronômetro';
-    const minus = el(d, 'button', 'ib', 'A−'), plus = el(d, 'button', 'ib', 'A+');
-    const pb = el(d, 'button', 'ib', '←'), nb = el(d, 'button', 'ib go', '→');
-    head.append(num, of, sp, clk, minus, plus, pb, nb); d.body.appendChild(head);
-    const ttl = el(d, 'div', 'title'), tag = el(d, 'span', 'tag'), txt = el(d, 'div', 'txt'), nx = el(d, 'div', 'next');
-    d.body.append(ttl, tag, txt, nx);
-    const wbtn = (b, fn) => { b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', e => { e.preventDefault(); fn(); b.blur(); }); };
-    wbtn(pb, () => go(i - 1)); wbtn(nb, () => go(i + 1));
-    wbtn(minus, () => { fz = Math.max(13, fz - 2); txt.style.fontSize = fz + 'px'; });
-    wbtn(plus, () => { fz = Math.min(34, fz + 2); txt.style.fontSize = fz + 'px'; });
-    wbtn(clk, () => { t0 = Date.now(); });
-    txt.style.fontSize = fz + 'px';
-    w.addEventListener('keydown', onKey);
-    w.__ui = { num, of, ttl, tag, txt, nx, clk };
-    if (!t0) t0 = Date.now();
-    const tick = setInterval(() => { if (w.closed) return clearInterval(tick); const s = Math.floor((Date.now() - t0) / 1000); clk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
-    w.addEventListener('pagehide', () => { if (pw === w) pw = null; });
-    renderNotes();
-  }
-  function renderNotes() {
-    if (!pw || pw.closed || !pw.__ui) return;
-    const u = pw.__ui, d = pw.document;
-    u.num.textContent = i + 1; u.of.textContent = 'de ' + S.length;
-    u.ttl.textContent = slideTitle(S[i]);
-    const a = S[i].querySelector('aside');
-    let raw = a ? a.textContent.trim() : '';
-    const m = raw.match(/^\[([^\]]+)\]\s*/);
-    u.tag.style.display = m ? '' : 'none';
-    if (m) { u.tag.textContent = m[1]; raw = raw.slice(m[0].length); }
-    u.txt.textContent = '';
-    if (!raw) u.txt.appendChild(el(d, 'p', '', 'Sem notas neste slide.'));
-    raw.split(/\n+/).forEach(line => { line = line.trim(); if (!line) return; u.txt.appendChild(el(d, 'p', /^[“"]/.test(line) ? 'say' : '', line)); });
-    u.txt.scrollTop = 0;
-    u.nx.textContent = '';
-    if (i + 1 < S.length) { u.nx.append('A seguir: '); u.nx.appendChild(el(d, 'b', '', slideTitle(S[i + 1]) || ('slide ' + (i + 2)))); }
-    else u.nx.textContent = 'Último slide.';
-  }
-  async function openNotes() {
-    if (pw && !pw.closed) { pw.focus(); return; }
-    let w = null;
-    if (window.documentPictureInPicture) { try { w = await documentPictureInPicture.requestWindow({ width: 440, height: 600 }); } catch (e) { w = null; } }
-    if (!w) {
-      w = window.open('', 'notas-webinar', 'width=460,height=640');
-      if (!w) { alert('O navegador bloqueou a janela das notas. Libere pop-ups para este site.'); return; }
-      w.document.open(); w.document.write('<!doctype html><html lang="pt-BR"><head></head><body></body></html>'); w.document.close();
-    }
-    pw = w; buildNotes(w);
-  }
-
   addEventListener('resize', fit);
-  addEventListener('hashchange', fromHash);
-  fit(); fromHash(); wake();
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (!isNaN(n) && n - 1 !== i) go(n - 1); });
+  fit();
+  const n0 = parseInt(location.hash.slice(1), 10); show(isNaN(n0) ? 0 : n0 - 1);
+  send({ t: 'ask', from: 'show' });
+  wake();
 })();
 </script>
 </body>
