@@ -111,8 +111,6 @@ section h2 { margin-bottom:40px; }
 body:hover #bar, #bar.show { opacity:1; }
 #bar button { background:#163C78; color:#F4F7FC; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
 #prog { position:fixed; left:0; top:0; height:4px; background:#1766D6; z-index:6; transition:width .2s; }
-#notes { position:fixed; right:0; top:0; bottom:0; width:min(520px, 90vw); background:#0B2A5Cee; color:#F4F7FC; font:16px/1.5 Geist, Arial, sans-serif; padding:24px; overflow:auto; white-space:pre-wrap; display:none; z-index:7; }
-#notes.show { display:block; }
 </style>
 </head>
 <body>
@@ -673,13 +671,13 @@ Follow-up em até 48 h, separado pelo ponto em que a pessoa parou no vídeo (o E
 Deadline: só com condição real. Uma condição real que existe: o bônus de progressão dobrado nos primeiros 60 dias de quem entra como Brand Partner (plano de 09/11, a conferir no guia oficial).</aside>
 </section>
 </div></div>
-<div id="notes"></div>
-<div id="bar"><button id="prev" aria-label="Anterior">←</button><span id="count"></span><button id="next" aria-label="Próximo">→</button><button id="fs">Tela cheia (F)</button><button id="nb">Notas (N)</button></div>
+<div id="bar"><button id="prev" aria-label="Anterior">←</button><span id="count"></span><button id="next" aria-label="Próximo">→</button><button id="fs">Tela cheia (F)</button><button id="nb">Abrir notas (N)</button></div>
 <script>
 (() => {
   const deck = document.getElementById('deck');
   const S = [...deck.querySelectorAll(':scope > section')];
-  const count = document.getElementById('count'), prog = document.getElementById('prog'), notes = document.getElementById('notes');
+  const count = document.getElementById('count'), prog = document.getElementById('prog');
+  let pw = null; const t0 = Date.now();
   let i = 0;
   function fit() {
     const k = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -690,8 +688,7 @@ Deadline: só com condição real. Uma condição real que existe: o bônus de p
     S.forEach((s, j) => s.classList.toggle('on', j === i));
     count.textContent = (i + 1) + ' / ' + S.length;
     prog.style.width = ((i + 1) / S.length * 100) + '%';
-    const a = S[i].querySelector('aside');
-    notes.textContent = a ? a.textContent.trim() : 'Sem notas neste slide.';
+    renderNotes();
     if (push !== false) history.replaceState(null, '', '#' + (i + 1));
   }
   function fromHash() { const n = parseInt(location.hash.slice(1), 10); go(isNaN(n) ? 0 : n - 1, false); }
@@ -702,18 +699,89 @@ Deadline: só com condição real. Uma condição real que existe: o bônus de p
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(S.length - 1);
     else if (e.key === 'f' || e.key === 'F') fs();
-    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
+    else if (e.key === 'n' || e.key === 'N') openNotes();
   });
   document.getElementById('stage').addEventListener('click', e => go(e.clientX > innerWidth / 3 ? i + 1 : i - 1));
   document.getElementById('prev').onclick = () => go(i - 1);
   document.getElementById('next').onclick = () => go(i + 1);
   document.getElementById('fs').onclick = fs;
-  document.getElementById('nb').onclick = () => notes.classList.toggle('show');
+  document.getElementById('nb').onclick = openNotes;
   let x0 = null;
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(d < 0 ? i + 1 : i - 1); x0 = null; });
   addEventListener('resize', fit);
   addEventListener('hashchange', fromHash);
+
+  const NCSS = `
+    body { margin:0; background:#0B2A5C; color:#F4F7FC; font:16px/1.5 Geist, Arial, sans-serif; display:flex; flex-direction:column; height:100vh; }
+    .warn { background:#FFF4D1; color:#5C4310; font-size:13px; padding:6px 12px; }
+    .top { display:flex; align-items:center; gap:8px; padding:8px 12px; background:#071d42; }
+    .top b { flex:1; font-size:15px; }
+    .top button { background:#1766D6; color:#fff; border:0; border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
+    .top .ghost { background:#163C78; }
+    .clock { font-variant-numeric:tabular-nums; color:#BFD3F0; font-size:14px; }
+    .txt { flex:1; overflow:auto; padding:14px 16px; white-space:pre-wrap; }
+    .next { padding:8px 12px 12px; background:#071d42; color:#BFD3F0; font-size:13px; }
+    .pv { width:288px; height:162px; overflow:hidden; border-radius:6px; margin-top:6px; background:#F4F7FC; }
+    .pv #deck { transform:scale(.15); transform-origin:0 0; }
+  `;
+  function el(d, tag, cls, txt) { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  let fz = 16;
+  function buildNotes(w) {
+    const d = w.document;
+    d.title = 'Notas · só para quem apresenta';
+    document.querySelectorAll('link[rel=stylesheet], style').forEach(n => d.head.appendChild(n.cloneNode(true)));
+    const st = el(d, 'style'); st.textContent = NCSS; d.head.appendChild(st);
+    d.body.innerHTML = '';
+    d.body.appendChild(el(d, 'div', 'warn', 'Compartilhe só a ABA dos slides. Se compartilhar a tela inteira, estas notas aparecem.'));
+    const top = el(d, 'div', 'top');
+    const pb = el(d, 'button', 'ghost', '←'), nb = el(d, 'button', '', 'Próximo →');
+    const lbl = el(d, 'b'), clk = el(d, 'span', 'clock');
+    const minus = el(d, 'button', 'ghost', 'A−'), plus = el(d, 'button', 'ghost', 'A+');
+    top.append(pb, lbl, clk, minus, plus, nb); d.body.appendChild(top);
+    const txt = el(d, 'div', 'txt'); d.body.appendChild(txt);
+    const nx = el(d, 'div', 'next'); d.body.appendChild(nx);
+    pb.onclick = () => go(i - 1); nb.onclick = () => go(i + 1);
+    minus.onclick = () => { fz = Math.max(12, fz - 2); txt.style.fontSize = fz + 'px'; };
+    plus.onclick = () => { fz = Math.min(32, fz + 2); txt.style.fontSize = fz + 'px'; };
+    txt.style.fontSize = fz + 'px';
+    w.addEventListener('keydown', e => {
+      if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+      else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    });
+    w.__ui = { lbl, clk, txt, nx };
+    setInterval(() => { if (!w.closed) { const s = Math.floor((Date.now() - t0) / 1000); clk.textContent = String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0'); } }, 1000);
+    w.addEventListener('pagehide', () => { if (pw === w) pw = null; });
+    renderNotes();
+  }
+  function renderNotes() {
+    if (!pw || pw.closed || !pw.__ui) return;
+    const u = pw.__ui, d = pw.document;
+    u.lbl.textContent = 'Slide ' + (i + 1) + ' de ' + S.length;
+    const a = S[i].querySelector('aside');
+    u.txt.textContent = a ? a.textContent.trim() : 'Sem notas neste slide.';
+    u.txt.scrollTop = 0;
+    u.nx.textContent = '';
+    if (i + 1 < S.length) {
+      u.nx.appendChild(el(d, 'div', '', 'A seguir: slide ' + (i + 2)));
+      const pv = el(d, 'div', 'pv'), dk = el(d, 'div'); dk.id = 'deck';
+      const c = S[i + 1].cloneNode(true); c.classList.add('on'); c.removeAttribute('id');
+      dk.appendChild(c); pv.appendChild(dk); u.nx.appendChild(pv);
+    } else u.nx.appendChild(el(d, 'div', '', 'Último slide.'));
+  }
+  async function openNotes() {
+    if (pw && !pw.closed) { pw.focus(); return; }
+    let w = null;
+    if (window.documentPictureInPicture) {
+      try { w = await documentPictureInPicture.requestWindow({ width: 420, height: 620 }); } catch (e) { w = null; }
+    }
+    if (!w) {
+      w = window.open('', 'notas-webinar', 'width=440,height=660');
+      if (!w) { alert('O navegador bloqueou a janela das notas. Libere pop-ups para este site.'); return; }
+      w.document.open(); w.document.write('<!doctype html><html lang=pt-BR><head><meta charset=utf-8></head><body></body></html>'); w.document.close();
+    }
+    pw = w; buildNotes(w);
+  }
   fit(); fromHash();
 })();
 </script>
