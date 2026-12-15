@@ -10,15 +10,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
-<style>
-html, body { margin:0; height:100%; background:#060f22; overflow:hidden; }
-#stage { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+<style id="deckcss">
+html, body { margin:0; height:100%; overflow:hidden; background:#1a73eb; }
+/* Fundo igual ao da homepage: campo animado (prism.js) + luz suave */
+#prism { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:#1a73eb; }
+#prism::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 55% 60% at 28% 42%, rgba(236,246,255,.82) 0%, rgba(236,246,255,.5) 45%, rgba(236,246,255,0) 75%); }
+#stage { position:fixed; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; }
 #deck { width:1920px; height:1080px; position:relative; transform-origin:center center; flex:none; }
-#deck section *, #deck section *::before, #deck section *::after { margin:0; padding:0; box-sizing:border-box; }
-#deck > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; overflow:hidden; }
+:where(#deck section *) { margin:0; padding:0; box-sizing:border-box; }
+#deck > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; overflow:hidden; border-radius:40px; }
 #deck > section.on { display:flex; }
 #deck aside { display:none !important; }
-/* deck.css */
+
+/* deck.css original */
 :root {
   --navy: #0B2A5C;
   --paper: #F4F7FC;
@@ -105,16 +109,37 @@ p { font-size: 32px; line-height: 1.4; }
 
 .guide-table { width: 100%; font-size: 28px; color: var(--navy); }
 
-section h2 { margin-bottom:40px; }
-.card { padding:36px; } .pacto { padding:28px 40px; } .ph { padding:24px 32px; }
-#bar { position:fixed; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:16px; padding:10px; font:14px Geist, Arial, sans-serif; color:#BFD3F0; opacity:0; transition:opacity .3s; z-index:5; }
-body:hover #bar, #bar.show { opacity:1; }
-#bar button { background:#163C78; color:#F4F7FC; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
-#prog { position:fixed; left:0; top:0; height:4px; background:#1766D6; z-index:6; transition:width .2s; }
+
+/* Tema da homepage sobre o deck */
+#deck > section { background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.6); box-shadow:0 60px 120px -50px rgba(8,40,100,.6); }
+#deck > section.dark { background:rgba(11,42,92,.92); border-color:rgba(255,255,255,.12); }
+#deck > section.blue { background:rgba(23,102,214,.88); border-color:rgba(255,255,255,.25); }
+#deck h1 { text-transform:uppercase; letter-spacing:.03em; font-size:96px; line-height:1.05; }
+#deck h2 { letter-spacing:.01em; }
+#deck .card { background:#EEF4FD; }
+#deck .dark .card { background:#163C78; }
+#deck .card.hi { background:var(--blue); }
+#deck .pacto { background:#E3EDFC; }
+#deck .dark .pacto { background:#163C78; }
+#deck .blue .pacto { background:rgba(255,255,255,.16); border-left-color:#fff; }
+#deck .blue .pacto .plabel { color:#E3EDFC; }
+#deck .blue .pacto .ptext { color:#fff; }
+.brand { position:absolute; top:84px; right:128px; width:200px; height:72px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; pointer-events:none; }
+.dark > .brand, .blue > .brand { background:#fff; }
+
+/* Navegação discreta: aparece ao mexer o mouse */
+#nav { position:fixed; right:18px; bottom:16px; z-index:5; display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(11,42,92,.28); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:500 12px/1 'Geist', Arial, sans-serif; color:rgba(255,255,255,.9); opacity:0; transition:opacity .4s; }
+#nav.show { opacity:1; }
+#nav button { width:30px; height:30px; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer; display:grid; place-items:center; padding:0; }
+#nav button:hover { background:rgba(255,255,255,.18); }
+#nav svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#count { min-width:46px; text-align:center; font-variant-numeric:tabular-nums; }
+#prog { position:fixed; left:0; bottom:0; height:2px; background:rgba(255,255,255,.55); z-index:4; transition:width .25s; }
+body.idle { cursor:none; }
 </style>
 </head>
 <body>
-<div id="prog"></div>
+<div id="prism" aria-hidden="true"></div>
 <div id="stage"><div id="deck">
 <section id="guia" lang="pt-BR">
 <p class="tag">Versão de teste · como ler</p>
@@ -671,118 +696,149 @@ Follow-up em até 48 h, separado pelo ponto em que a pessoa parou no vídeo (o E
 Deadline: só com condição real. Uma condição real que existe: o bônus de progressão dobrado nos primeiros 60 dias de quem entra como Brand Partner (plano de 09/11, a conferir no guia oficial).</aside>
 </section>
 </div></div>
-<div id="bar"><button id="prev" aria-label="Anterior">←</button><span id="count"></span><button id="next" aria-label="Próximo">→</button><button id="fs">Tela cheia (F)</button><button id="nb">Abrir notas (N)</button></div>
+<div id="prog"></div>
+<div id="nav" role="toolbar" aria-label="Navegação">
+<button id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<span id="count"></span>
+<button id="next" title="Próximo (→)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button id="nb" title="Notas (N)" aria-label="Abrir notas"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
+<button id="fs" title="Tela cheia (F)" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+<script src="/webinar/prism.js"></script>
 <script>
 (() => {
   const deck = document.getElementById('deck');
   const S = [...deck.querySelectorAll(':scope > section')];
-  const count = document.getElementById('count'), prog = document.getElementById('prog');
-  let pw = null; const t0 = Date.now();
-  let i = 0;
-  function fit() {
-    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
-    deck.style.transform = 'scale(' + k + ')';
-  }
-  function go(n, push) {
+  S.forEach(s => { const b = document.createElement('div'); b.className = 'brand'; b.setAttribute('aria-hidden', 'true'); s.insertBefore(b, s.firstChild); });
+  const count = document.getElementById('count'), prog = document.getElementById('prog'), nav = document.getElementById('nav');
+  let i = 0, pw = null, t0 = null, fz = 18;
+
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080) * 0.94; deck.style.transform = 'scale(' + k + ')'; }
+  function go(n) {
     i = Math.max(0, Math.min(S.length - 1, n));
     S.forEach((s, j) => s.classList.toggle('on', j === i));
     count.textContent = (i + 1) + ' / ' + S.length;
     prog.style.width = ((i + 1) / S.length * 100) + '%';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     renderNotes();
-    if (push !== false) history.replaceState(null, '', '#' + (i + 1));
   }
-  function fromHash() { const n = parseInt(location.hash.slice(1), 10); go(isNaN(n) ? 0 : n - 1, false); }
+  function fromHash() { const n = parseInt(location.hash.slice(1), 10); go(isNaN(n) ? 0 : n - 1); }
   function fs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
-  addEventListener('keydown', e => {
-    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); go(i + 1); }
-    else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); go(i - 1); }
-    else if (e.key === 'Home') go(0);
-    else if (e.key === 'End') go(S.length - 1);
-    else if (e.key === 'f' || e.key === 'F') fs();
-    else if (e.key === 'n' || e.key === 'N') openNotes();
-  });
-  document.getElementById('stage').addEventListener('click', e => go(e.clientX > innerWidth / 3 ? i + 1 : i - 1));
-  document.getElementById('prev').onclick = () => go(i - 1);
-  document.getElementById('next').onclick = () => go(i + 1);
-  document.getElementById('fs').onclick = fs;
-  document.getElementById('nb').onclick = openNotes;
+
+  // Um único lugar trata as teclas, na página e na janela de notas.
+  function onKey(e) {
+    if (e.repeat && e.key === ' ') return;
+    const k = e.key;
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(k)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(k)) { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(S.length - 1); }
+    else if (k === 'f' || k === 'F') fs();
+    else if (k === 'n' || k === 'N') openNotes();
+  }
+  addEventListener('keydown', onKey);
+  // Botões nunca ficam com o foco: assim Espaço/Enter não passam dois slides.
+  function btn(el, fn) { el.addEventListener('mousedown', e => e.preventDefault()); el.addEventListener('click', e => { e.preventDefault(); fn(); el.blur(); }); }
+  btn(document.getElementById('prev'), () => go(i - 1));
+  btn(document.getElementById('next'), () => go(i + 1));
+  btn(document.getElementById('fs'), fs);
+  btn(document.getElementById('nb'), openNotes);
+
   let x0 = null;
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(d < 0 ? i + 1 : i - 1); x0 = null; });
-  addEventListener('resize', fit);
-  addEventListener('hashchange', fromHash);
+  addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) go(d < 0 ? i + 1 : i - 1); x0 = null; });
 
+  let idle;
+  function wake() { nav.classList.add('show'); document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { nav.classList.remove('show'); document.body.classList.add('idle'); }, 2200); }
+  addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true });
+
+  // ---------- Janela de notas (Picture-in-Picture, fora da aba compartilhada) ----------
   const NCSS = `
-    body { margin:0; background:#0B2A5C; color:#F4F7FC; font:16px/1.5 Geist, Arial, sans-serif; display:flex; flex-direction:column; height:100vh; }
-    .warn { background:#FFF4D1; color:#5C4310; font-size:13px; padding:6px 12px; }
-    .top { display:flex; align-items:center; gap:8px; padding:8px 12px; background:#071d42; }
-    .top b { flex:1; font-size:15px; }
-    .top button { background:#1766D6; color:#fff; border:0; border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
-    .top .ghost { background:#163C78; }
-    .clock { font-variant-numeric:tabular-nums; color:#BFD3F0; font-size:14px; }
-    .txt { flex:1; overflow:auto; padding:14px 16px; white-space:pre-wrap; }
-    .next { padding:8px 12px 12px; background:#071d42; color:#BFD3F0; font-size:13px; }
-    .pv { width:288px; height:162px; overflow:hidden; border-radius:6px; margin-top:6px; background:#F4F7FC; }
-    .pv #deck { transform:scale(.15); transform-origin:0 0; }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{background:#F4F7FC;color:#0B2A5C;font:400 16px/1.5 'Geist',Arial,sans-serif;display:flex;flex-direction:column}
+    .warn{background:#0B2A5C;color:#BFD3F0;font-size:11px;letter-spacing:.02em;padding:6px 14px;text-align:center}
+    .head{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid #DCE6F5;background:#fff}
+    .num{font:600 26px/1 'Jost',Arial,sans-serif;color:#1766D6;font-variant-numeric:tabular-nums}
+    .of{font-size:12px;color:#45577A}
+    .sp{flex:1}
+    .clock{font:500 14px/1 'Geist',Arial,sans-serif;color:#45577A;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px;background:#EEF4FD;cursor:pointer;border:0}
+    .ib{width:32px;height:32px;border:0;border-radius:999px;background:#EEF4FD;color:#0B2A5C;cursor:pointer;font:600 13px/1 'Geist',Arial,sans-serif}
+    .ib:hover{background:#DCE6F5}
+    .ib.go{background:#1766D6;color:#fff}
+    .title{padding:12px 16px 0;font:600 18px/1.25 'Jost',Arial,sans-serif;color:#0B2A5C}
+    .tag{display:inline-block;margin:10px 16px 0;padding:3px 8px;border-radius:6px;background:#E3EDFC;color:#1659C4;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+    .txt{flex:1;overflow:auto;padding:10px 16px 16px}
+    .txt p{margin:0 0 .7em}
+    .txt p.say{border-left:3px solid #1766D6;padding-left:10px}
+    .next{padding:10px 16px;border-top:1px solid #DCE6F5;background:#fff;font-size:13px;color:#45577A}
+    .next b{color:#0B2A5C;font-weight:600}
   `;
   function el(d, tag, cls, txt) { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  let fz = 16;
+  function slideTitle(s) { const h = s.querySelector('h1, h2'); return h ? h.textContent.trim() : ''; }
   function buildNotes(w) {
     const d = w.document;
-    d.title = 'Notas · só para quem apresenta';
-    document.querySelectorAll('link[rel=stylesheet], style').forEach(n => d.head.appendChild(n.cloneNode(true)));
+    d.title = 'Notas · só você vê';
+    d.head.innerHTML = '';
+    const m = el(d, 'meta'); m.setAttribute('charset', 'utf-8'); d.head.appendChild(m);
+    document.querySelectorAll('link[rel=stylesheet]').forEach(n => d.head.appendChild(n.cloneNode(true)));
     const st = el(d, 'style'); st.textContent = NCSS; d.head.appendChild(st);
     d.body.innerHTML = '';
-    d.body.appendChild(el(d, 'div', 'warn', 'Compartilhe só a ABA dos slides. Se compartilhar a tela inteira, estas notas aparecem.'));
-    const top = el(d, 'div', 'top');
-    const pb = el(d, 'button', 'ghost', '←'), nb = el(d, 'button', '', 'Próximo →');
-    const lbl = el(d, 'b'), clk = el(d, 'span', 'clock');
-    const minus = el(d, 'button', 'ghost', 'A−'), plus = el(d, 'button', 'ghost', 'A+');
-    top.append(pb, lbl, clk, minus, plus, nb); d.body.appendChild(top);
-    const txt = el(d, 'div', 'txt'); d.body.appendChild(txt);
-    const nx = el(d, 'div', 'next'); d.body.appendChild(nx);
-    pb.onclick = () => go(i - 1); nb.onclick = () => go(i + 1);
-    minus.onclick = () => { fz = Math.max(12, fz - 2); txt.style.fontSize = fz + 'px'; };
-    plus.onclick = () => { fz = Math.min(32, fz + 2); txt.style.fontSize = fz + 'px'; };
+    d.body.appendChild(el(d, 'div', 'warn', 'Compartilhe só a ABA dos slides. Na tela inteira, estas notas aparecem.'));
+    const head = el(d, 'div', 'head');
+    const num = el(d, 'span', 'num'), of = el(d, 'span', 'of'), sp = el(d, 'span', 'sp');
+    const clk = el(d, 'button', 'clock'); clk.title = 'Clique para zerar o cronômetro';
+    const minus = el(d, 'button', 'ib', 'A−'), plus = el(d, 'button', 'ib', 'A+');
+    const pb = el(d, 'button', 'ib', '←'), nb = el(d, 'button', 'ib go', '→');
+    head.append(num, of, sp, clk, minus, plus, pb, nb); d.body.appendChild(head);
+    const ttl = el(d, 'div', 'title'), tag = el(d, 'span', 'tag'), txt = el(d, 'div', 'txt'), nx = el(d, 'div', 'next');
+    d.body.append(ttl, tag, txt, nx);
+    const wbtn = (b, fn) => { b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', e => { e.preventDefault(); fn(); b.blur(); }); };
+    wbtn(pb, () => go(i - 1)); wbtn(nb, () => go(i + 1));
+    wbtn(minus, () => { fz = Math.max(13, fz - 2); txt.style.fontSize = fz + 'px'; });
+    wbtn(plus, () => { fz = Math.min(34, fz + 2); txt.style.fontSize = fz + 'px'; });
+    wbtn(clk, () => { t0 = Date.now(); });
     txt.style.fontSize = fz + 'px';
-    w.addEventListener('keydown', e => {
-      if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); go(i + 1); }
-      else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); go(i - 1); }
-    });
-    w.__ui = { lbl, clk, txt, nx };
-    setInterval(() => { if (!w.closed) { const s = Math.floor((Date.now() - t0) / 1000); clk.textContent = String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0'); } }, 1000);
+    w.addEventListener('keydown', onKey);
+    w.__ui = { num, of, ttl, tag, txt, nx, clk };
+    if (!t0) t0 = Date.now();
+    const tick = setInterval(() => { if (w.closed) return clearInterval(tick); const s = Math.floor((Date.now() - t0) / 1000); clk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
     w.addEventListener('pagehide', () => { if (pw === w) pw = null; });
     renderNotes();
   }
   function renderNotes() {
     if (!pw || pw.closed || !pw.__ui) return;
     const u = pw.__ui, d = pw.document;
-    u.lbl.textContent = 'Slide ' + (i + 1) + ' de ' + S.length;
+    u.num.textContent = i + 1; u.of.textContent = 'de ' + S.length;
+    u.ttl.textContent = slideTitle(S[i]);
     const a = S[i].querySelector('aside');
-    u.txt.textContent = a ? a.textContent.trim() : 'Sem notas neste slide.';
+    let raw = a ? a.textContent.trim() : '';
+    const m = raw.match(/^\[([^\]]+)\]\s*/);
+    u.tag.style.display = m ? '' : 'none';
+    if (m) { u.tag.textContent = m[1]; raw = raw.slice(m[0].length); }
+    u.txt.textContent = '';
+    if (!raw) u.txt.appendChild(el(d, 'p', '', 'Sem notas neste slide.'));
+    raw.split(/\n+/).forEach(line => { line = line.trim(); if (!line) return; u.txt.appendChild(el(d, 'p', /^[“"]/.test(line) ? 'say' : '', line)); });
     u.txt.scrollTop = 0;
     u.nx.textContent = '';
-    if (i + 1 < S.length) {
-      u.nx.appendChild(el(d, 'div', '', 'A seguir: slide ' + (i + 2)));
-      const pv = el(d, 'div', 'pv'), dk = el(d, 'div'); dk.id = 'deck';
-      const c = S[i + 1].cloneNode(true); c.classList.add('on'); c.removeAttribute('id');
-      dk.appendChild(c); pv.appendChild(dk); u.nx.appendChild(pv);
-    } else u.nx.appendChild(el(d, 'div', '', 'Último slide.'));
+    if (i + 1 < S.length) { u.nx.append('A seguir: '); u.nx.appendChild(el(d, 'b', '', slideTitle(S[i + 1]) || ('slide ' + (i + 2)))); }
+    else u.nx.textContent = 'Último slide.';
   }
   async function openNotes() {
     if (pw && !pw.closed) { pw.focus(); return; }
     let w = null;
-    if (window.documentPictureInPicture) {
-      try { w = await documentPictureInPicture.requestWindow({ width: 420, height: 620 }); } catch (e) { w = null; }
-    }
+    if (window.documentPictureInPicture) { try { w = await documentPictureInPicture.requestWindow({ width: 440, height: 600 }); } catch (e) { w = null; } }
     if (!w) {
-      w = window.open('', 'notas-webinar', 'width=440,height=660');
+      w = window.open('', 'notas-webinar', 'width=460,height=640');
       if (!w) { alert('O navegador bloqueou a janela das notas. Libere pop-ups para este site.'); return; }
-      w.document.open(); w.document.write('<!doctype html><html lang=pt-BR><head><meta charset=utf-8></head><body></body></html>'); w.document.close();
+      w.document.open(); w.document.write('<!doctype html><html lang="pt-BR"><head></head><body></body></html>'); w.document.close();
     }
     pw = w; buildNotes(w);
   }
-  fit(); fromHash();
+
+  addEventListener('resize', fit);
+  addEventListener('hashchange', fromHash);
+  fit(); fromHash(); wake();
 })();
 </script>
 </body>
