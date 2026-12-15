@@ -122,6 +122,13 @@ p { font-size: 32px; line-height: 1.4; }
 .deck .blue .pacto .ptext { color:#fff; }
 .deck .brand { position:absolute; top:84px; right:128px; width:200px; height:72px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; pointer-events:none; }
 .deck .dark > .brand, .deck .blue > .brand { background:#fff; }
+.deck .split:has(.vid) { grid-template-columns:1fr 680px; }
+.deck .split:has(.vid) h1 { font-size:84px; }
+.deck .vid { position:relative; width:680px; height:383px; border-radius:24px; overflow:hidden; background:#0B2A5C center/cover no-repeat; box-shadow:0 30px 60px -30px rgba(8,40,100,.6); }
+.deck .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
+.deck .vid .poster { position:absolute; inset:0; background:inherit; background-size:cover; background-position:center; transition:opacity .35s; }
+.deck .vid.playing .poster { opacity:0; }
+.deck .vid .poster::after { content:""; position:absolute; left:50%; top:50%; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; background:rgba(11,42,92,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/56px no-repeat; }
 
 #nav { position:fixed; right:18px; bottom:16px; z-index:5; display:flex; align-items:center; gap:4px; padding:4px; border-radius:999px; background:rgba(11,42,92,.28); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:500 12px/1 'Geist', Arial, sans-serif; color:rgba(255,255,255,.9); opacity:0; transition:opacity .4s; }
 #nav.show { opacity:1; }
@@ -131,6 +138,7 @@ p { font-size: 32px; line-height: 1.4; }
 #count { min-width:46px; text-align:center; font-variant-numeric:tabular-nums; }
 #prog { position:fixed; left:0; bottom:0; height:2px; background:rgba(255,255,255,.55); z-index:4; transition:width .25s; }
 body.idle { cursor:none; }
+#unlock { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:6; padding:8px 16px; border-radius:999px; background:rgba(11,42,92,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font:500 13px/1.2 'Geist', Arial, sans-serif; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -164,7 +172,7 @@ body.idle { cursor:none; }
 <h1>A tecnologia e a oportunidade LifeWave X39</h1>
 <p class="lead muted" style="margin-top:40px">Uma conversa para você decidir com clareza: usar, compartilhar ou não agora.</p>
 </div>
-<img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE">
+<div class="vid" data-yt="oKF-ZNFz92M" style="background-image:url(https://i.ytimg.com/vi/oKF-ZNFz92M/hqdefault.jpg)"></div>
 </div>
 </section>
 <section id="aviso" class="dark" lang="pt-BR">
@@ -551,7 +559,7 @@ body.idle { cursor:none; }
   function send(msg) { if (ch) ch.postMessage(msg); }
 
   function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080) * 0.94; deck.style.transform = 'scale(' + k + ')'; }
-  function show(n) {
+  let show = function (n) {
     i = Math.max(0, Math.min(S.length - 1, n));
     S.forEach((s, j) => s.classList.toggle('on', j === i));
     count.textContent = (i + 1) + ' / ' + S.length;
@@ -585,6 +593,44 @@ body.idle { cursor:none; }
   const n0 = parseInt(location.hash.slice(1), 10); show(isNaN(n0) ? 0 : n0 - 1);
   send({ t: 'ask', from: 'show' });
   wake();
+
+  // ---------- Vídeos (YouTube), comandados pela host ----------
+  const VIDS = [...deck.querySelectorAll('.vid[data-yt]')];
+  const players = new Map(); let unlocked = false;
+  if (VIDS.length) {
+    const tip = document.createElement('div'); tip.id = 'unlock'; tip.textContent = 'Clique em qualquer lugar para liberar o som do vídeo';
+    document.body.appendChild(tip);
+    const unlock = () => { unlocked = true; tip.remove(); report(); removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); };
+    addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
+    VIDS.forEach(v => { const po = document.createElement('div'); po.className = 'poster'; v.appendChild(po); });
+    window.onYouTubeIframeAPIReady = () => VIDS.forEach(v => {
+      const host = document.createElement('div'); v.insertBefore(host, v.firstChild);
+      const p = new YT.Player(host, { videoId: v.dataset.yt, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
+        playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, fs: 0 },
+        events: { onReady: () => { const f = p.getIframe(); f.setAttribute('allow', 'autoplay; encrypted-media'); f.tabIndex = -1; report(); },
+                  onStateChange: e => { v.classList.toggle('playing', e.data === 1 || e.data === 3); if (e.data === 0) { p.seekTo(0, true); p.pauseVideo(); } report(); } } });
+      players.set(v, p);
+    });
+    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+  }
+  function cur() { const v = S[i].querySelector('.vid[data-yt]'); return v ? players.get(v) : null; }
+  function report() {
+    const v = S[i].querySelector('.vid[data-yt]'); const p = v && players.get(v);
+    if (!v) return send({ t: 'vid', has: false, unlocked });
+    const ok = p && p.getPlayerState;
+    send({ t: 'vid', has: true, ready: !!ok, unlocked, st: ok ? p.getPlayerState() : -2, cur: ok ? p.getCurrentTime() : 0, dur: ok ? p.getDuration() : 0 });
+  }
+  function stopOthers() { players.forEach((p, v) => { if (!S[i].contains(v) && p.pauseVideo) { try { p.pauseVideo(); } catch (e) {} } }); }
+  const _show = show; show = function (n) { _show(n); stopOthers(); report(); };
+  setInterval(report, 500);
+  if (ch) ch.addEventListener('message', e => {
+    const m = e.data || {}; if (m.t !== 'vcmd') return;
+    const p = cur(); if (!p || !p.playVideo) return;
+    if (m.a === 'play') p.playVideo(); else if (m.a === 'pause') p.pauseVideo();
+    else if (m.a === 'restart') { p.seekTo(0, true); p.playVideo(); }
+    else if (m.a === 'back10') p.seekTo(Math.max(0, p.getCurrentTime() - 10), true);
+    setTimeout(report, 150);
+  });
 })();
 </script>
 </body>
