@@ -1,6 +1,7 @@
 // Slides da apresentação "Lifewave" (rota /apresentacao-slides).
 // Ordem, títulos e textos seguem o PPT original (AleLightItUp version.pptx).
 // `ppt` = número do slide no PPT. Textos do PPT, só com a ortografia corrigida.
+// Slides 49 e 52: o PPT citava o link de loja LifeWave.com/anogueira; ficou de fora até o dono dizer qual entra.
 
 export const AVISOS = {
   en: 'LIFEWAVE PRODUCTS ARE NOT INTENDED TO DIAGNOSE, TREAT, CURE OR PREVENT ANY DISEASE OR MEDICAL CONDITION.',
@@ -171,7 +172,7 @@ export const slides: Slide[] = [
   { ppt: 48, t: 'Pensei em tantas pessoas', l: 'titulo', h: 'MAS EU PENSEI EM TANTAS PESSOAS DURANTE ESTA APRESENTAÇÃO!', imgs: [I(87, 'Mulher pensativa')], lado: true },
   {
     ppt: 49, t: 'Como viver a experiência com o X39 (minha loja)', l: 'cards', h: 'COMO POSSO VIVER A EXPERIÊNCIA COM O X39?',
-    sub: 'Acessar a minha Loja online através do link LifeWave.com/anogueira e clicar em SHOP', nc: 3,
+    sub: 'Acessar a minha Loja online e clicar em SHOP', nc: 3,
     cards: [{ h: 'RETAIL', p: 'Consumo com preço de Varejo' }, { h: 'PREFERRED CUSTOMER', p: 'Consumo com preço de Atacado' }, { h: 'PREFERRED CUSTOMER PLUS', p: 'Consumo com preço de Atacado' }],
     ps: ['Você terá três opções:'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
   },
@@ -188,7 +189,7 @@ export const slides: Slide[] = [
   {
     ppt: 52, t: 'Brand Partner (minha loja)', l: 'lista', eyebrow: 'COMO POSSO VIVER E COMPARTILHAR A EXPERIÊNCIA COM O X39?', h: 'Brand Partner',
     li: ['Kits familiares com descontos de 30% a 50%'],
-    fecho: ['Acessar a minha Loja online através do link LifeWave.com/anogueira e clicar em JOIN'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
+    fecho: ['Acessar a minha Loja online e clicar em JOIN'], imgs: [I(85, 'Mulher sorrindo')], lado: true,
   },
   { ppt: 53, t: 'Como Brand Partner: kits familiares', l: 'img', imgs: [I(89, 'Como Brand Partner. Kits familiares com diferentes preços e quantidades: Starter 3, Core 6, Advanced Plus 11, Premium 20')] },
   {
