@@ -233,6 +233,11 @@ artigos ou atualizar a `/produtos` sem raspar o site de novo. As páginas oficia
 - **Simple Icons** (`src/lib/brandIcons.ts`): paths oficiais das marcas para footer
   e share.
 
+- **Links rastreáveis** `/eua`, `/ue`, `/br` (`src/pages/{eua,ue,br}.astro` +
+  `src/components/links/LinkRastreavel.astro`): tela azul rápida, pixel + evento `link_rastreavel`
+  com `regiao`, e segue para o destino definido em cada página. `lifewave.team` deve redirecionar
+  (308, com o caminho) para `brandpartner.team`: o pixel só dispara nos domínios do tracking-kit.
+
 ## 11. Config / infra (dados do usuário — `src/data/`)
 - `siteConfig.json`: `theme.primary=#194F90`, `theme.accent=#5EB3E4`,
   `theme.font=montserrat`, `logo=/logo.png`, `logoHeight`, `url=https://brandpartner.team`,
