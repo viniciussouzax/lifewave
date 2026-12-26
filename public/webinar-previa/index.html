@@ -27,7 +27,7 @@ body { font-family:'Geist', Arial, sans-serif; color:#0B2A5C; }
 .brand { position:absolute; top:52px; right:128px; width:200px; height:64px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; }
 .dark .brand, .blue .brand { background:#fff; }
 .area { flex:1; min-height:0; display:flex; gap:72px; align-items:center; }
-.body { flex:1; min-width:0; max-height:100%; font-size:36px; line-height:1.38; display:flex; flex-direction:column; justify-content:center; gap:.55em; overflow-wrap:break-word; }
+.body { flex:1; min-width:0; max-height:100%; align-self:stretch; font-size:36px; line-height:1.38; display:flex; flex-direction:column; justify-content:safe center; gap:.55em; overflow-wrap:break-word; }
 .body h2 { font-family:'Jost', Arial, sans-serif; font-weight:600; font-size:2em; line-height:1.1; margin-bottom:.25em; }
 .first .body h2, .quote .body h2 { font-size:2.6em; }
 .items { display:flex; flex-direction:column; gap:.4em; list-style:none; }
@@ -54,7 +54,7 @@ a { color:#1659C4; overflow-wrap:anywhere; }
 .tall .num { left:70px; top:56px; font-size:40px; }
 .tall .brand { right:70px; top:60px; }
 .tall .area { flex-direction:column; justify-content:center; gap:40px; }
-.tall .body { flex:0 1 auto; width:100%; font-size:46px; }
+.tall .body { flex:0 1 auto; align-self:center; width:100%; font-size:46px; }
 .tall .pic { width:100%; height:520px; flex:0 1 520px; min-height:0; }
 
 #nav { position:fixed; left:50%; bottom:max(8px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:6px; padding:4px; border-radius:999px; background:rgba(11,42,92,.7); color:#fff; font:500 15px/1 'Geist', Arial, sans-serif; white-space:nowrap; }
@@ -64,17 +64,38 @@ a { color:#1659C4; overflow-wrap:anywhere; }
 #nav select { padding:0 12px; text-align:center; }
 #nav option { color:#0B2A5C; }
 #prog { position:fixed; left:0; bottom:0; height:3px; background:rgba(255,255,255,.7); z-index:4; }
+#panel { display:none; position:fixed; z-index:3; top:0; right:0; bottom:58px; width:min(430px,40vw); overflow:auto; box-sizing:border-box; padding:18px 20px 30px; background:#fff; color:#0B2A5C; font:400 15px/1.5 'Geist', Arial, sans-serif; overflow-wrap:break-word; }
+.notes #panel { display:block; }
+.notes #stage { right:min(430px,40vw); }
+#panel p, #panel h2, #panel h3, #panel ul { margin:0 0 .8em; }
+#panel .bloco { font-weight:600; color:#1659C4; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+#panel table { font-size:13px; }
+#panel summary { cursor:pointer; font-weight:600; padding:10px 0; border-top:1px solid #dbe6f7; }
+#panel code { font-size:.85em; overflow-wrap:anywhere; }
+#panel .tbd { font-size:.85em; }
+#nav #notes { font-size:15px; padding:0 12px; }
+#nav #notes[aria-pressed="true"] { background:#fff; color:#0B2A5C; }
+/* celular em pé: o roteiro abre por cima, na parte de baixo */
+@media (orientation:portrait) {
+  #panel { top:40%; width:auto; left:0; border-radius:16px 16px 0 0; box-shadow:0 -10px 30px rgba(8,40,100,.35); }
+  .notes #stage { right:0; bottom:60%; }
+}
+.quote .body p { font-size:2.2em; line-height:1.15; }
+.quote .body p.note { font-size:1em; }
+.body h2 strong { color:inherit; }
 #erro { position:fixed; inset:40px; z-index:9; color:#fff; font-size:18px; }
 </style>
 </head>
 <body>
 <div id="prism" aria-hidden="true"></div>
 <div id="stage"><div id="deck" class="deck"></div></div>
+<aside id="panel" aria-label="Roteiro do slide"></aside>
 <div id="prog"></div>
 <div id="nav" role="toolbar" aria-label="Navegação">
 <button id="prev" aria-label="Slide anterior">‹</button>
 <select id="pick" aria-label="Ir para o slide"></select>
 <button id="next" aria-label="Próximo slide">›</button>
+<button id="notes" aria-label="Mostrar ou esconder o roteiro">Roteiro</button>
 <button id="fs" aria-label="Tela cheia">⛶</button>
 </div>
 <script src="/webinar/prism.js"></script>
