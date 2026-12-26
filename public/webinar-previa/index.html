@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia dos slides · X39 (rascunho)</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<!-- PRÉVIA PARA REVISÃO. O texto vem de slides.md (mesma pasta): para trocar o texto, troque só aquele arquivo. -->
+<style>
+html, body { margin:0; height:100%; overflow:hidden; background:#1a73eb; }
+body { font-family:'Geist', Arial, sans-serif; color:#0B2A5C; }
+#prism { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:#1a73eb; }
+#stage { position:fixed; left:0; top:0; right:0; bottom:58px; z-index:1; overflow:hidden; }
+.deck { position:absolute; left:50%; top:50%; width:1920px; height:1080px; }
+.deck section { position:absolute; inset:0; display:flex; flex-direction:column; visibility:hidden; box-sizing:border-box; padding:128px; border-radius:40px; overflow:hidden; background:rgba(255,255,255,.93); border:1px solid rgba(255,255,255,.6); box-shadow:0 60px 120px -50px rgba(8,40,100,.6); }
+.deck section.on { visibility:visible; }
+.deck section.dark { background:rgba(11,42,92,.95); color:#F4F7FC; }
+.deck section.blue { background:rgba(23,102,214,.94); color:#fff; }
+.deck section * { margin:0; padding:0; box-sizing:border-box; }
+.num { position:absolute; left:128px; top:56px; font:600 30px/1 'Geist', Arial, sans-serif; padding:12px 24px !important; border-radius:999px; background:#1766D6; color:#fff; }
+.dark .num, .blue .num { background:#fff; color:#0B2A5C; }
+.brand { position:absolute; top:52px; right:128px; width:200px; height:64px; background:#0b2a5c; -webkit-mask:url(/webinar/logo.png) right center/contain no-repeat; mask:url(/webinar/logo.png) right center/contain no-repeat; }
+.dark .brand, .blue .brand { background:#fff; }
+.area { flex:1; min-height:0; display:flex; gap:72px; align-items:center; }
+.body { flex:1; min-width:0; max-height:100%; font-size:36px; line-height:1.38; display:flex; flex-direction:column; justify-content:center; gap:.55em; overflow-wrap:break-word; }
+.body h2 { font-family:'Jost', Arial, sans-serif; font-weight:600; font-size:2em; line-height:1.1; margin-bottom:.25em; }
+.first .body h2, .quote .body h2 { font-size:2.6em; }
+.items { display:flex; flex-direction:column; gap:.4em; list-style:none; }
+.items li { display:flex; gap:.7em; align-items:baseline; background:#EEF4FD; border-radius:.55em; padding:.35em .8em !important; }
+.dark .items li { background:#163C78; }
+.blue .items li { background:rgba(255,255,255,.16); }
+.items .mk { flex:none; min-width:1.2em; font:600 1.1em 'Jost', Arial, sans-serif; color:#1659C4; }
+.dark .items .mk, .blue .items .mk { color:#9CC4FF; }
+table { width:100%; border-collapse:separate; border-spacing:0 .3em; text-align:left; }
+th, td { padding:.4em .8em !important; }
+th { font-size:.75em; letter-spacing:.06em; text-transform:uppercase; color:#1659C4; }
+td { background:#EEF4FD; }
+a { color:#1659C4; overflow-wrap:anywhere; }
+.dark a, .blue a { color:#CFE2FF; }
+.note { font-size:.72em; font-style:italic; opacity:.8; }
+.tbd { font-size:.62em; font-style:normal; font-weight:500; color:#8A6A1F; background:rgba(255,205,80,.16); border-radius:.4em; padding:.05em .35em !important; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.dark .tbd, .blue .tbd { color:#FFE2A0; }
+.fill { background:rgba(255,205,80,.2); border-radius:.25em; }
+.pic { width:560px; height:620px; object-fit:contain; border-radius:24px; background:#FBFCFE; flex:none; }
+
+/* celular em pé: o slide vira vertical, para o texto continuar legível */
+.tall .deck { width:1080px; height:1900px; }
+.tall .deck section { padding:170px 70px 70px; }
+.tall .num { left:70px; top:56px; font-size:40px; }
+.tall .brand { right:70px; top:60px; }
+.tall .area { flex-direction:column; justify-content:center; gap:40px; }
+.tall .body { flex:0 1 auto; width:100%; font-size:46px; }
+.tall .pic { width:100%; height:520px; flex:0 1 520px; min-height:0; }
+
+#nav { position:fixed; left:50%; bottom:max(8px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:6px; padding:4px; border-radius:999px; background:rgba(11,42,92,.7); color:#fff; font:500 15px/1 'Geist', Arial, sans-serif; white-space:nowrap; }
+#nav button, #nav select { height:40px; min-width:44px; border:0; border-radius:999px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+#nav button { font-size:22px; }
+#nav button:hover, #nav select:hover { background:rgba(255,255,255,.18); }
+#nav select { padding:0 12px; text-align:center; }
+#nav option { color:#0B2A5C; }
+#prog { position:fixed; left:0; bottom:0; height:3px; background:rgba(255,255,255,.7); z-index:4; }
+#erro { position:fixed; inset:40px; z-index:9; color:#fff; font-size:18px; }
+</style>
+</head>
+<body>
+<div id="prism" aria-hidden="true"></div>
+<div id="stage"><div id="deck" class="deck"></div></div>
+<div id="prog"></div>
+<div id="nav" role="toolbar" aria-label="Navegação">
+<button id="prev" aria-label="Slide anterior">‹</button>
+<select id="pick" aria-label="Ir para o slide"></select>
+<button id="next" aria-label="Próximo slide">›</button>
+<button id="fs" aria-label="Tela cheia">⛶</button>
+</div>
+<script src="/webinar/prism.js"></script>
+<script src="/webinar-previa/previa.js"></script>
+</body>
+</html>
