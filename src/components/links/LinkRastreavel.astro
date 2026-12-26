@@ -1,0 +1,54 @@
+---
+// Link rastreável por região (/eua, /ue, /br): marca a visita (pixel da Meta + API de Conversões, pelo
+// tracking-kit), registra o evento com a região e segue para o destino. Os destinos ficam nas páginas.
+// O pixel só dispara nos domínios do tracking-kit (brandpartner.team): por isso lifewave.team deve
+// REDIRECIONAR para brandpartner.team na Vercel, e não servir estas páginas direto.
+interface Props {
+  regiao: 'eua' | 'ue' | 'br';
+  destino: string;
+  lang: string;
+  titulo: string;
+  texto: string;
+}
+const { regiao, destino, lang, titulo, texto } = Astro.props;
+const tracking = import.meta.env.PUBLIC_TRACKING_SRC ?? 'https://edge.brandpartner.team/s.js?site=lifewave';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{titulo}</title>
+    <link rel="icon" href="/favicon.png" />
+    <noscript><meta http-equiv="refresh" content={`0;url=${destino}`} /></noscript>
+    <script is:inline src={tracking} defer></script>
+    <style is:inline>
+      body{margin:0;min-height:100vh;display:grid;place-items:center;background:#194F90;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+      .giro{width:36px;height:36px;margin:0 auto 20px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:g .8s linear infinite}
+      a{color:#fff;font-size:.875rem;text-underline-offset:3px}
+      @keyframes g{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion:reduce){.giro{animation-duration:2.4s}}
+    </style>
+  </head>
+  <body>
+    <main role="status">
+      <div class="giro" aria-hidden="true"></div>
+      <a id="seguir" href={destino}>{texto}</a>
+    </main>
+    <script is:inline define:vars={{ regiao, destino }}>
+      // Destino no próprio site leva junto o que veio no link (utm_source = código de quem indicou).
+      var url = destino.charAt(0) === '/' ? destino + location.search : destino;
+      document.getElementById('seguir').href = url;
+      (window.trackq = window.trackq || []).push(['link_rastreavel', { regiao: regiao }]);
+      var foi = false;
+      function seguir() { if (!foi) { foi = true; location.replace(url); } }
+      // Rastreador pronto: um instante para o pixel sair. Bloqueado ou lento: segue do mesmo jeito.
+      var inicio = Date.now();
+      var espera = setInterval(function () {
+        if (typeof window.track === 'function') { clearInterval(espera); setTimeout(seguir, 900); }
+        else if (Date.now() - inicio > 2500) { clearInterval(espera); seguir(); }
+      }, 50);
+    </script>
+  </body>
+</html>
