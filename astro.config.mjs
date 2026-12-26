@@ -80,8 +80,8 @@ function listarPaginasDeCampanha(paginasProntas) {
     writeFileSync(`${destino}/campanhas.json`, JSON.stringify({ paginas }, null, 2));
 }
 
-// Fora do sitemap: páginas internas e o evento, cujo endereço principal é brazilianconference.com.
-const FORA_DO_SITEMAP = /\/(inscritos|sala-de-espera|braziliancon)(\/|$)/;
+// Fora do sitemap: páginas internas, os links rastreáveis (/eua, /ue, /br) e o evento, cujo endereço principal é brazilianconference.com.
+const FORA_DO_SITEMAP = /\/(inscritos|sala-de-espera|braziliancon|eua|ue|br)(\/|$)/;
 
 // Só no `npm run dev`: /og, a arte das imagens de compartilhamento que scripts/gerar-og.mjs fotografa.
 const paginaDeImagens = {
