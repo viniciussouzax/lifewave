@@ -145,8 +145,6 @@ p { font-size: 32px; line-height: 1.4; }
 .ctl { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:10px; background:#fff; border-radius:14px; padding:14px; }
 .hnum { font:600 44px/1 'Jost', Arial, sans-serif; color:#1766D6; font-variant-numeric:tabular-nums; }
 .hnum small { font:400 16px 'Geist', Arial, sans-serif; color:#45577A; }
-.clock { font:500 28px/1 'Geist', Arial, sans-serif; font-variant-numeric:tabular-nums; color:#0B2A5C; background:#EEF4FD; border:0; border-radius:10px; padding:8px 12px; cursor:pointer; text-align:left; }
-.clock small { display:block; font-size:11px; color:#45577A; margin-top:4px; }
 .btns { display:flex; gap:8px; }
 .btns button { flex:1; height:48px; border:0; border-radius:12px; font:600 18px/1 'Geist', Arial, sans-serif; cursor:pointer; background:#EEF4FD; color:#0B2A5C; }
 .btns button.go { background:#1766D6; color:#fff; flex:2; }
@@ -209,8 +207,6 @@ p { font-size: 32px; line-height: 1.4; }
   .txt { flex:none; overflow:visible; }
   .vctl { order:4; }
   .ctl { order:5; flex:none; flex-direction:row; align-items:center; position:sticky; bottom:-12px; z-index:3; box-shadow:0 -6px 20px -8px rgba(8,40,100,.35); }
-  .ctl .clock { font-size:16px; padding:6px 8px; }
-  .ctl .clock small { display:none; }
   .ctl .hnum { font-size:26px; }
   .ctl .btns { flex:1; }
   .btns button { white-space:nowrap; }
@@ -231,7 +227,6 @@ p { font-size: 32px; line-height: 1.4; }
 <div class="row">
 <div class="ctl">
 <div class="hnum" id="num"></div>
-<button class="clock" id="clock" title="Clique para zerar">00:00<small>clique para zerar</small></button>
 <div class="btns"><button id="prev" aria-label="Anterior">←</button><button id="next" class="go" aria-label="Próximo">Próximo →</button></div>
 </div>
 </div>
@@ -358,7 +353,7 @@ p { font-size: 32px; line-height: 1.4; }
   const S = [...document.querySelectorAll('#src > section')];
   S.forEach(s => { const b = document.createElement('div'); b.className = 'brand'; s.insertBefore(b, s.firstChild); });
   const $ = id => document.getElementById(id);
-  let i = 0, shown = -2, fz = 20, t0 = Date.now(), lastSeen = 0;
+  let i = 0, shown = -2, fz = 20, lastSeen = 0;
 
   const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('webinar-x39') : null;
   function send(msg) { if (ch) ch.postMessage(msg); }
@@ -404,7 +399,7 @@ p { font-size: 32px; line-height: 1.4; }
     block(t, 'Apoio, não ler', n.apoio, 'ap');
     block(t, 'Pendências, não falar', n.pend, 'pd');
   }
-  const INTRO = [["Como usar o host", ["Este passo é só seu: não conta como tela e o público não vê. A apresentação aberta fica parada na capa.", "Clique em “Abrir apresentação” e compartilhe só a aba que abrir, nunca esta.", "Avance por aqui, com “Próximo” e a seta de voltar (no computador, também pelas setas do teclado). A tela do público muda junto.", "A miniatura “Agora” é o que o público está vendo.", "O relógio zera quando você sai deste passo para a tela 1. Clique nele para zerar de novo. A− e A+ mudam o tamanho do texto."]], ["O que preparar", ["Adesivo e caixa na mesa.", "Copo de água.", "Papel e caneta.", "Página do X39 aberta em outra aba.", "Preço conferido no dia.", "Alguém cuidando do chat, com o link pronto.", "O guia-de-uso-x39.pdf à mão: na tela 33, ao vivo, ele vai no chat."]], ["Aquecimento: confira se já foi feito", ["Na inscrição, uma pergunta só: “O que mais pesa hoje: cuidar de você fica sempre para depois, o corpo no piloto automático ou começar um hábito e não conseguir manter?” São as letras A, B e C da tela 5.", "Vídeo curto, de 60 segundos: o que a pessoa vai ver, quanto tempo dura e que no fim ela decide.", "Confirmação, 24 horas e 4 horas antes: “Seu lugar está reservado em [dia], às [hora]. Separe um tempo sem distração, com papel e caneta.”", "1 hora antes: “Até lá, pense: o que você gostaria que estivesse diferente daqui a um ano?”", "No dia: “É hoje”, “Falta uma hora”, “Estamos ao vivo” e, para quem não entrou, “Cadê você?”.", "Toda mensagem leva o link da sala."]]];
+  const INTRO = [["Como usar o host", ["Este passo é só seu: não conta como tela e o público não vê. A apresentação aberta fica parada na capa.", "Clique em “Abrir apresentação” e compartilhe só a aba que abrir, nunca esta.", "Avance por aqui, com “Próximo” e a seta de voltar (no computador, também pelas setas do teclado). A tela do público muda junto.", "A miniatura “Agora” é o que o público está vendo.", "A− e A+ mudam o tamanho do texto."]], ["O que preparar", ["Adesivo e caixa na mesa.", "Copo de água.", "Papel e caneta.", "Página do X39 aberta em outra aba.", "Preço conferido no dia.", "Alguém cuidando do chat, com o link pronto.", "O guia-de-uso-x39.pdf à mão: na tela 33, ao vivo, ele vai no chat."]], ["Aquecimento: confira se já foi feito", ["Na inscrição, uma pergunta só: “O que mais pesa hoje: cuidar de você fica sempre para depois, o corpo no piloto automático ou começar um hábito e não conseguir manter?” São as letras A, B e C da tela 5.", "Vídeo curto, de 60 segundos: o que a pessoa vai ver, quanto tempo dura e que no fim ela decide.", "Confirmação, 24 horas e 4 horas antes: “Seu lugar está reservado em [dia], às [hora]. Separe um tempo sem distração, com papel e caneta.”", "1 hora antes: “Até lá, pense: o que você gostaria que estivesse diferente daqui a um ano?”", "No dia: “É hoje”, “Falta uma hora”, “Estamos ao vivo” e, para quem não entrou, “Cadê você?”.", "Toda mensagem leva o link da sala."]]];
   function show(n) {
     i = Math.max(-1, Math.min(S.length - 1, n));
     const intro = i < 0;
@@ -421,7 +416,7 @@ p { font-size: 32px; line-height: 1.4; }
     const h = intro ? '#antes' : '#' + (i + 1);
     if (location.hash !== h) history.replaceState(null, '', h);
   }
-  function go(n) { if (i < 0 && n >= 0) t0 = Date.now(); show(n); send({ t: 'go', i: Math.max(0, i), from: 'host' }); }
+  function go(n) { show(n); send({ t: 'go', i: Math.max(0, i), from: 'host' }); }
   let vs = { has: false };
   const fmt = x => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
   function hasVid(n) { return n >= 0 && !!S[n].querySelector('.vid[data-yt]'); }
@@ -459,14 +454,12 @@ p { font-size: 32px; line-height: 1.4; }
   btn($('prev'), () => go(i - 1)); btn($('next'), () => go(i + 1));
   btn($('minus'), () => { fz = Math.max(14, fz - 2); $('txt').style.fontSize = fz + 'px'; });
   btn($('plus'), () => { fz = Math.min(40, fz + 2); $('txt').style.fontSize = fz + 'px'; });
-  btn($('clock'), () => { t0 = Date.now(); });
   btn($('vpp'), () => send({ t: 'vcmd', a: (vs.st === 1 || vs.st === 3) ? 'pause' : 'play' }));
   btn($('vback'), () => send({ t: 'vcmd', a: 'back10' }));
   btn($('vre'), () => send({ t: 'vcmd', a: 'restart' }));
   setInterval(renderVid, 1000);
   $('open').addEventListener('click', () => { $('open').href = '/webinar#' + (Math.max(0, i) + 1); });
   $('txt').style.fontSize = fz + 'px';
-  setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('clock').firstChild.nodeValue = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
   addEventListener('resize', () => show(i));
   const n0 = parseInt(location.hash.slice(1), 10); show(isNaN(n0) ? -1 : n0 - 1);
   send({ t: 'ask', from: 'host' });
