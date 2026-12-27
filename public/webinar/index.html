@@ -139,404 +139,135 @@ p { font-size: 32px; line-height: 1.4; }
 #prog { position:fixed; left:0; bottom:0; height:2px; background:rgba(255,255,255,.55); z-index:4; transition:width .25s; }
 body.idle { cursor:none; }
 #unlock { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:6; padding:8px 16px; border-radius:999px; background:rgba(11,42,92,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font:500 13px/1.2 'Geist', Arial, sans-serif; pointer-events:none; }
+
+/* apresentação 2 (X39) */
+.deck .gap { margin-top:28px; }
+.deck section h2 { max-width:1420px; }
+.deck h1 + .lead { margin-top:40px; }
+.deck .big { font:600 96px/1.1 'Jost', Arial, sans-serif; color:var(--blue-ink); }
+.deck .dark .big { color:#9CC4FF; }
+.deck .blue .muted { color:#E3EDFC; }
+.deck .steps:has(.step:nth-child(6)) { gap:14px; }
+.deck .split .cards { margin-top:28px; }
+.deck .ph.reservado { padding:160px 64px; text-align:center; }
+.deck .ph.reservado h2 { margin:0; color:var(--gold-ink); }
+.deck .pacto .ptext + .ptext { margin-top:12px; }
+.deck .split:has(img) { grid-template-columns:minmax(0,1fr) auto; }
+.deck .split:has(.corpos) h2 { margin-bottom:12px; }
+.deck .corpos { display:flex; gap:48px; }
+.deck .corpo div { position:relative; width:263px; height:674px; }
+.deck .corpo img { width:100%; height:100%; display:block; }
+.deck .corpo i { position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:#1766D6; box-shadow:0 0 0 12px rgba(23,102,214,.25); }
+.deck .corpo figcaption { font-size:28px; text-align:center; margin-top:16px; }
+.deck section.qa { padding:80px 128px; }
+.deck section.qa .card { padding:24px 32px; }
+.deck section.qa .card .ct { font-size:30px; margin-bottom:6px; }
 </style>
 </head>
 <body>
 <div id="prism" aria-hidden="true"></div>
 <div id="stage"><div id="deck" class="deck">
-<section id="guia" lang="pt-BR">
-<p class="tag">Versão de teste · como ler</p>
-<h2>A call de vendas, para muitas pessoas ao mesmo tempo</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">A etiqueta azul</p><p class="cb">Em cada slide, o passo do método de call: Pré, Passo 1 a 5, transições e Pós.</p></div>
-<div class="card"><p class="ct">As notas</p><p class="cb">A fala completa de quem apresenta, com o micro pacto e a transição marcados.</p></div>
-<div class="card"><p class="ct">O amarelo</p><p class="cb">Espaço que só vocês preenchem: história, depoimentos autorizados, valores a conferir.</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">A troca que faz o webinar virar call</p><p class="ptext">Pergunta que a pessoa responderia vira hipótese e anotação no papel. Micro pacto vira pergunta dita em voz alta, com pausa. Objeção vira pergunta que o apresentador faz e responde. Silêncio vira pausa real no vídeo.</p></div>
+<section id="t1" class="dark" lang="pt-BR">
+<p class="tag">Versão de teste</p><div class="spacer"></div><h1>A TECNOLOGIA LIFEWAVE X39</h1><p class="lead">Um hábito simples que cabe na rotina que você já tem.</p><p class="lead muted">Apoio para a sua força e a sua resistência, com um adesivo por dia.</p><div class="spacer"></div>
 </section>
-<section id="pre" lang="pt-BR">
-<p class="tag">Pré · antes do webinar</p>
-<h2>O aquecimento começa antes</h2>
-<div class="cards c2">
-<div class="card"><p class="ct">Gatilho do gargalo, na inscrição</p><p class="cb">Uma pergunta só: “O que mais pesa hoje: cuidar de você, a sua rotina ou depender só das suas horas de trabalho?”</p></div>
-<div class="card"><p class="ct">Micro-ondas, o vídeo de 60 s</p><p class="cb">O que a pessoa vai ver, quanto tempo dura e que no fim ela decide. Ela chega com a consciência elevada.</p></div>
-<div class="card"><p class="ct">Confirmação, 24 h e 4 h antes</p><p class="cb">“Seu lugar está reservado amanhã às [hora]. Separe 60 minutos sem distração, com papel e caneta.”</p></div>
-<div class="card"><p class="ct">Priming, 1 h antes</p><p class="cb">“Até lá, pense: o que você gostaria que estivesse diferente daqui a um ano? Começamos por aí.”</p></div>
-</div>
+<section id="t2" class="dark" lang="pt-BR">
+<h2>Antes de tudo, quem está falando com você</h2><p class="lead">Sou Brand Partner independente da LifeWave. Tenho interesse financeiro em apresentar o X39, e quero que você saiba disso desde o primeiro minuto.</p><div class="spacer"></div><p class="small muted">Os produtos LifeWave são de bem-estar geral. Não se destinam a diagnosticar, tratar, curar ou prevenir qualquer doença ou condição médica. O conteúdo desta apresentação não foi avaliado pela FDA. Este conteúdo é educativo e não substitui orientação do seu médico. Material independente, não é uma publicação oficial da LifeWave.</p>
 </section>
-<section id="capa" class="dark" lang="pt-BR">
-<p class="tag">LifeWave Independent Brand Partner</p>
-<div class="split">
-<div>
-<h1>A tecnologia e a oportunidade LifeWave X39</h1>
-<p class="lead muted" style="margin-top:40px">Uma conversa para você decidir com clareza: usar, compartilhar ou não agora.</p>
-</div>
-<div class="vid" data-yt="oKF-ZNFz92M" style="background-image:url(https://i.ytimg.com/vi/oKF-ZNFz92M/hqdefault.jpg)"></div>
-</div>
+<section id="t3" lang="pt-BR">
+<h2>Quem está do outro lado</h2><div class="steps"><div class="step"><p class="sn">1</p><p class="st">Antes, eu trabalhava com ______.</p></div><div class="step"><p class="sn">2</p><p class="st">O que me incomodava era ______.</p></div><div class="step"><p class="sn">3</p><p class="st">O que tentei antes: ______.</p></div><div class="step"><p class="sn">4</p><p class="st">______ me recomendou o X39. Achei interessante porque ______. Decidi testar.</p></div><div class="step"><p class="sn">5</p><p class="st">Hoje, ______.</p></div></div>
 </section>
-<section id="aviso" class="dark" lang="pt-BR">
-<p class="tag">Passo 1 · transparência</p>
-<h2>Antes de tudo, quem está falando com você</h2>
-<p class="lead">Sou Brand Partner independente da LifeWave. Tenho interesse financeiro em apresentar estes produtos, e quero que você saiba disso desde o primeiro minuto.</p>
-<div class="spacer"></div>
-<p class="small muted">Os produtos LifeWave são de bem-estar geral. Não se destinam a diagnosticar, tratar, curar ou prevenir qualquer doença ou condição médica. Este conteúdo é educativo e não substitui orientação do seu médico. Material independente, não é uma publicação oficial da LifeWave.</p>
+<section id="t4" lang="pt-BR">
+<h2>Dois combinados para a nossa conversa</h2><div class="cards c2"><div class="card"><p class="num">1</p><p class="cb">Eu te mostro como funciona, com o que é verdade e o que não é.</p></div><div class="card"><p class="num">2</p><p class="cb">No final, me diga sim ou não. Os dois estão certos.</p></div></div><div class="spacer"></div><div class="pacto"><p class="ptext">Pegue papel e caneta. Você vai anotar duas coisas sobre você nos próximos minutos.</p><p class="ptext">Fique até o fim: é lá que estão o preço, o reembolso e o passo a passo do pedido.</p></div>
 </section>
-<section id="apresentador" lang="pt-BR">
-<p class="tag">Passo 1 · marketing pessoal em 30 s</p>
-<h2>Quem está do outro lado</h2>
-<div class="steps">
-<div class="step"><p class="sn">1</p><p class="st">Antes, eu trabalhava com <b>[atividade]</b>.</p></div>
-<div class="step"><p class="sn">2</p><p class="st">O que me incomodava era <b>[o que incomodava, sem nome de doença]</b>.</p></div>
-<div class="step"><p class="sn">3</p><p class="st">Em <b>[ano]</b> conheci a LifeWave por <b>[quem apresentou]</b>.</p></div>
-<div class="step"><p class="sn">4</p><p class="st">Hoje, <b>[como se sente ou o que mudou na rotina]</b>.</p></div>
-</div>
-<div class="spacer"></div>
-<p class="ph">[ ] Preencher com a história real de quem apresenta. Se ainda está começando no negócio, diga isso. Nada de ganho aqui.</p>
+<section id="t5" lang="pt-BR">
+<h2>Anote: qual destas pesa mais hoje?</h2><div class="cards c3"><div class="card"><p class="num">A</p><p class="ct">Cuidar de mim fica sempre para depois</p><p class="cb">Todo mundo vem antes.</p></div><div class="card"><p class="num">B</p><p class="ct">Sinto o corpo no piloto automático</p><p class="cb">Vou levando, mas não como eu gostaria.</p></div><div class="card"><p class="num">C</p><p class="ct">Começo um hábito e não consigo manter</p><p class="cb">Vou bem uns dias, depois paro.</p></div></div><div class="spacer"></div><p class="lead">Escreva a letra. Pode ser mais de uma.</p>
 </section>
-<section id="apreciacao" class="blue" lang="pt-BR">
-<p class="tag">Passo 1 · apreciação sincera</p>
-<div class="spacer"></div>
-<h1>Se você reservou este tempo para você, já está à frente.</h1>
-<p class="lead" style="margin-top:48px">A maioria das pessoas só olha para a própria rotina quando ela já está pesando.</p>
-<div class="spacer"></div>
+<section id="t6" class="dark" lang="pt-BR">
+<h2>Com o tempo, o que muda?</h2><div class="cards c3"><div class="card"><p class="ct">A energia cai.</p></div><div class="card"><p class="ct">O sono muda.</p></div><div class="card"><p class="ct">A recuperação fica mais lenta.</p></div></div><div class="spacer"></div><p class="lead muted">Mudanças comuns com o passar dos anos. O X39 não se destina a tratar nenhuma delas.</p>
 </section>
-<section id="combinado" lang="pt-BR">
-<p class="tag">Transição 1 · o combinado</p>
-<h2>Três combinados para a nossa conversa</h2>
-<div class="cards c3">
-<div class="card"><p class="num">1</p><p class="ct">Não vim te convencer.</p><p class="cb">Vim te mostrar como funciona, com o que é verdade e o que não é.</p></div>
-<div class="card"><p class="num">2</p><p class="ct">Quero ver se faz sentido para você.</p><p class="cb">Nem tudo é para todo mundo, e tudo bem.</p></div>
-<div class="card"><p class="num">3</p><p class="ct">No final, quem decide é você.</p><p class="cb">Usar, compartilhar ou não agora. Os três estão certos.</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto · o primeiro sim</p><p class="ptext">Combinado? Então pegue papel e caneta. Você vai anotar três coisas sobre você nos próximos minutos.</p></div>
+<section id="t7" class="blue" lang="pt-BR">
+<div class="spacer"></div><h1>NÃO FALTA ESFORÇO. FALTA UM HÁBITO QUE CAIBA NA SUA ROTINA.</h1><p class="lead gap">Você não precisa de mais uma tentativa.</p><div class="spacer"></div>
 </section>
-<section id="situacao" lang="pt-BR">
-<p class="tag">Passo 2 · SPIN · situação</p>
-<h2>Anote 1: quantas destas fazem parte da sua rotina?</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">Come correndo, nem sempre bem</p></div>
-<div class="card"><p class="ct">Quase não se movimenta</p></div>
-<div class="card"><p class="ct">Esquece de beber água</p></div>
-<div class="card"><p class="ct">Descansa menos do que precisa</p></div>
-<div class="card"><p class="ct">Trabalha mais horas do que gostaria</p></div>
-<div class="card"><p class="ct">Sente o tempo passando mais rápido</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead">Escreva só o número: <b>de 0 a 6</b>.</p>
+<section id="t8" lang="pt-BR">
+<h2>Fototerapia: a luz como parte da rotina</h2><p class="lead">Dar o comando certo: a luz como um sinal para o corpo.</p><p class="lead muted gap">O seu corpo emite calor. O adesivo reflete parte dele de volta para a pele, como luz.</p><p class="lead muted gap">A ciência da fototerapia tem cerca de 100 anos.</p><div class="spacer"></div><div class="pacto"><p class="ptext">Se existisse um hábito simples, sem drogas nem estimulantes, que cabe na rotina que você já tem, faria sentido para você?</p></div>
 </section>
-<section id="problema" class="dark" lang="pt-BR">
-<p class="tag">Passo 2 · SPIN · problema</p>
-<h2>Anote 2: qual destas pesa mais hoje?</h2>
-<div class="cards c3">
-<div class="card"><p class="num">A</p><p class="ct">Cuidar de mim fica sempre para depois</p><p class="cb">Todo mundo vem antes.</p></div>
-<div class="card"><p class="num">B</p><p class="ct">Sinto o corpo no piloto automático</p><p class="cb">Vou levando, mas não como eu gostaria.</p></div>
-<div class="card"><p class="num">C</p><p class="ct">Minha renda depende só das minhas horas</p><p class="cb">Se eu paro, tudo para.</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead">Escreva a letra. Pode ser mais de uma.</p>
+<section id="t9" lang="pt-BR">
+<div class="split"><div><h2>O que é o X39</h2><div class="steps"><div class="step"><p class="sn">·</p><p class="st">Adesivo de fototerapia, com tecnologia patenteada de nanocristais</p></div><div class="step"><p class="sn">·</p><p class="st">Não invasivo e não transdérmico: nada entra na pele</p></div><div class="step"><p class="sn">·</p><p class="st">Sem drogas nem estimulantes</p></div><div class="step"><p class="sn">·</p><p class="st">Leve, discreto, cabe embaixo da roupa</p></div></div></div><img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE"></div>
 </section>
-<section id="implicacao" class="blue" lang="pt-BR">
-<p class="tag">Passo 2 · SPIN · implicação</p>
-<div class="spacer"></div>
-<h1>E se nada mudar nos próximos cinco anos?</h1>
-<p class="lead" style="margin-top:48px">Olhe para o número e a letra que você anotou. Como estará a sua rotina em 2031, se ela seguir igual?</p>
-<div class="spacer"></div>
+<section id="t10" class="dark" lang="pt-BR">
+<h2>A luz vem de você</h2><div class="cards c2"><div class="card"><p class="ct">Terapia de luz comum</p><p class="cb">A luz vem de fora, de um aparelho.</p></div><div class="card hi"><p class="ct">X39</p><p class="cb">Usa o infravermelho do seu próprio corpo.</p></div></div>
 </section>
-<section id="importante" lang="pt-BR">
-<p class="tag">Passo 2 · SPIN · necessidade</p>
-<h2>Anote 3: o que é mais importante para você?</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">Tempo em família</p></div>
-<div class="card"><p class="ct">Segurança</p></div>
-<div class="card"><p class="ct">Viagens</p></div>
-<div class="card"><p class="ct">Saúde e bem-estar</p></div>
-<div class="card"><p class="ct">Propósito e missão</p></div>
-<div class="card"><p class="ct">Sair das dívidas</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto de prioridade</p><p class="ptext">Pensando no que você escreveu: mudar isso é uma prioridade para você agora, ou dá para esperar mais um ano?</p></div>
+<section id="t11" lang="pt-BR">
+<h2>Benefícios do X39</h2><div class="cards c2"><div class="card"><p class="ct">Apoia a força e a resistência</p></div><div class="card"><p class="ct">Melhor fluxo de energia</p></div><div class="card"><p class="ct">Apoia um melhor desempenho no exercício</p></div><div class="card"><p class="ct">Apoio ao movimento e à recuperação</p></div><div class="card"><p class="ct">Apoia a saúde e o bem-estar gerais</p></div></div><p class="gap">Energia e vitalidade · Clareza mental · Sono restaurador · Aparência da pele melhorada · Reduz inflamação · Recuperação das condições musculares e esqueléticas</p><div class="spacer"></div><p class="small muted">Estas afirmações não foram avaliadas pela FDA. O X39 não se destina a diagnosticar, tratar, curar ou prevenir doenças.</p>
 </section>
-<section id="decisor" lang="pt-BR">
-<p class="tag">Passo 2 · diagnóstico político</p>
-<h2>Você decide sozinho, ou alguém decide com você?</h2>
-<p class="lead muted">Se essa pessoa existe, chame agora para assistir junto. São as decisões tomadas em dupla que não voltam atrás.</p>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Pede-se uma ação</p><p class="ptext">Pause o vídeo, chame quem decide com você, e volte. Eu espero.</p></div>
+<section id="t12" lang="pt-BR">
+<h2>Quanto esforço isso pede de você?</h2><div class="steps"><div class="step"><p class="sn">·</p><p class="st">Um por dia, de manhã, em segundos.</p></div><div class="step"><p class="sn">·</p><p class="st">Até 12 horas de uso. Depois descarte e descanse 12 horas.</p></div><div class="step"><p class="sn">·</p><p class="st">Na manhã seguinte, um novo. Beba bastante água.</p></div></div>
 </section>
-<section id="reframe" class="dark" lang="pt-BR">
-<p class="tag">Re-frame estratégico · clareza súbita</p>
-<div class="spacer"></div>
-<h1>Não falta esforço. Falta dar o comando certo.</h1>
-<p class="lead muted" style="margin-top:48px">Você não precisa de mais uma tentativa. Precisa de um hábito simples que caiba na rotina que você já tem.</p>
-<div class="spacer"></div>
+<section id="t13" lang="pt-BR">
+<div class="split"><div><h2>Onde colar</h2><p class="lead gap">Costas: na base da nuca.</p><p class="lead gap">Frente: três dedos abaixo do umbigo.</p><p class="lead gap">Escolha um dos dois. Um adesivo por dia.</p><p class="gap muted">Por que aqui? O adesivo reflete a luz para estimular pontos específicos da pele.</p></div><div class="corpos"><figure class="corpo"><div><img src="/webinar/img/corpo-costas.png" alt="Desenho do corpo, costas, com o ponto de colar"><i style="left:50%;top:14.8%"></i></div><figcaption>Costas</figcaption></figure><figure class="corpo"><div><img src="/webinar/img/corpo-frente.png" alt="Desenho do corpo, frente, com o ponto de colar"><i style="left:49.33%;top:47.11%"></i></div><figcaption>Frente</figcaption></figure></div></div>
 </section>
-<section id="pacto" class="blue" lang="pt-BR">
-<p class="tag">Transição 2 · pacto sim ou não</p>
-<div class="spacer"></div>
-<h1>No final, quero um sim ou um não seu.</h1>
-<p class="lead" style="margin-top:48px">Se for para você, ótimo. Se não for, o prazer é o mesmo. Só não quero um “vou pensar” sem saber no que pensar.</p>
-<div class="spacer"></div>
+<section id="t14" lang="pt-BR">
+<h2>Cuidados</h2><div class="steps"><div class="step"><p class="sn">·</p><p class="st">Só uso externo. Não ingerir.</p></div><div class="step"><p class="sn">·</p><p class="st">Pele limpa e seca. Não use em ferida ou pele machucada.</p></div><div class="step"><p class="sn">·</p><p class="st">Não reutilize.</p></div><div class="step"><p class="sn">·</p><p class="st">Sentiu desconforto ou irritou? Retire na hora.</p></div><div class="step"><p class="sn">·</p><p class="st">Não use na gravidez, na amamentação nem em crianças.</p></div><div class="step"><p class="sn">·</p><p class="st">Tem condição de saúde? Fale antes com um profissional.</p></div><div class="step"><p class="sn">·</p><p class="st">Guarde em lugar fresco e escuro, sem sol, longe de crianças.</p></div></div>
 </section>
-<section id="autoridade" lang="pt-BR">
-<p class="tag">Passo 3 · autoridade</p>
-<div class="split">
-<div>
-<h2>David Schmidt, fundador da LifeWave</h2>
-<p class="lead muted">Engenheiro e pesquisador, dedicou mais de 20 anos a tecnologias de bem-estar sem drogas nem químicos.</p>
-<p class="lead muted" style="margin-top:24px">Sede em Draper, Utah (EUA). Fábrica em Galway, Irlanda.</p>
-</div>
-<img src="/webinar/img/83c748a3993bbb0b070ba89abf92a452.webp" alt="Retrato de David Schmidt, fundador da LifeWave, de terno escuro" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
-</div>
+<section id="t15" class="blue" lang="pt-BR">
+<div class="spacer"></div><h1>IMAGINE VOCÊ DAQUI A UM ANO.</h1><p class="lead gap">Um hábito de bem-estar que você não abandona, presente com quem você ama, cuidando de você sem parar a vida.</p><div class="spacer"></div><div class="pacto"><p class="ptext">Você consegue se ver nesse cenário?</p></div>
 </section>
-<section id="premios" lang="pt-BR">
-<p class="tag">Passo 3 · prova de solidez</p>
-<h2>Uma empresa reconhecida fora daqui</h2>
-<div class="cards c4">
-<div class="card"><p class="num">2021</p><p class="ct">Inc. 5000</p><p class="cb">Entre as empresas privadas que mais crescem nos EUA</p></div>
-<div class="card"><p class="num">2024</p><p class="ct">Bravo Growth Award</p><p class="cb">Direct Selling News</p></div>
-<div class="card"><p class="num">2025</p><p class="ct">Biotech Breakthrough</p><p class="cb">Prêmio de inovação em biotecnologia</p></div>
-<div class="card"><p class="num">#1</p><p class="ct">Momentum</p><p class="cb">Ranking Business For Home</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 1 · credibilidade</p><p class="ptext">Para você, a seriedade da empresa conta na hora de decidir? Com o que você viu até aqui, você se sente seguro?</p></div>
+<section id="t16" lang="pt-BR">
+<div class="split"><div><h2>Quem está por trás do X39. Desde 2004.</h2><p class="gap">David Schmidt, fundador da LifeWave</p><p class="gap">Sede em Draper, Utah (EUA). Fábrica em Galway, Irlanda. Mais de 80 países.</p><p class="gap">X39 lançado em 2018, depois de mais de 10 anos de pesquisa.</p><div class="cards c2"><div class="card"><p class="ct">Inc. 5000: 2009, 2010, 2011 e 2021</p><p class="cb">Entre as empresas privadas que mais crescem nos EUA</p></div><div class="card"><p class="ct">Biotech Breakthrough: 2025</p><p class="cb">Prêmio de inovação em biotecnologia</p></div></div></div><img src="/webinar/img/83c748a3993bbb0b070ba89abf92a452.webp" alt="Retrato de David Schmidt, fundador da LifeWave" style="width:440px;height:560px;margin-top:96px;object-fit:cover;border-radius:24px"></div><div class="spacer"></div><div class="pacto"><p class="ptext">Com o que você viu até aqui, isso te dá segurança?</p></div>
 </section>
-<section id="metodo" class="dark" lang="pt-BR">
-<p class="tag">Passo 3 · o método</p>
-<h2>Fototerapia: a luz como parte da rotina</h2>
-<p class="lead muted">Você já sabe que a luz do sol ajuda o corpo a produzir vitamina D. A fototerapia parte da mesma ideia: a luz como sinal para o corpo.</p>
-<p class="lead" style="margin-top:32px">Segundo a LifeWave, o X39 usa fototerapia para elevar o peptídeo GHK-Cu, que o próprio corpo produz.</p>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 2 · lógica</p><p class="ptext">Se existisse um hábito simples, sem remédio e sem químico, que cabe na rotina que você já tem, faria sentido para você?</p></div>
+<section id="t17" class="dark" lang="pt-BR">
+<div class="spacer"></div><h1>QUANDO O CORPO COMEÇA A RESPONDER!</h1><p class="lead gap">Experiências reais compartilhadas por quem decidiu experimentar.</p><div class="spacer"></div><p class="small muted">Relatos individuais e espontâneos. Os resultados variam de pessoa para pessoa e não substituem avaliação ou tratamento médico.</p>
 </section>
-<section id="comofunciona" lang="pt-BR">
-<p class="tag">Passo 3 · o produto</p>
-<div class="split">
-<div>
-<h2>O que é o X39</h2>
-<div class="steps">
-<div class="step"><p class="sn">·</p><p class="st">Adesivo de fototerapia, com tecnologia patenteada de nanocristais</p></div>
-<div class="step"><p class="sn">·</p><p class="st">Não invasivo e não transdérmico: nada entra na pele</p></div>
-<div class="step"><p class="sn">·</p><p class="st">Sem drogas, sem químicos, sem estimulantes</p></div>
-<div class="step"><p class="sn">·</p><p class="st">Leve, discreto, cabe embaixo da roupa</p></div>
-</div>
-</div>
-<img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE">
-</div>
+<section id="t18" lang="pt-BR">
+<div class="spacer"></div><div class="ph reservado"><h2>Relato 1</h2></div><div class="spacer"></div>
 </section>
-<section id="ilha" class="blue" lang="pt-BR">
-<p class="tag">Passo 3 · cenário futuro · a Ilha Sagrada</p>
-<div class="spacer"></div>
-<h1>Imagine você daqui a um ano.</h1>
-<p class="lead" style="margin-top:48px">Um hábito de bem-estar que você não abandona, presente com quem você ama, cuidando de você sem parar a vida.</p>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 3 · desejo</p><p class="ptext">Você consegue se ver nesse cenário? É essa a rotina que você quer construir?</p></div>
+<section id="t19" lang="pt-BR">
+<div class="spacer"></div><div class="ph reservado"><h2>Relato 2</h2></div><div class="spacer"></div>
 </section>
-<section id="comousar" lang="pt-BR">
-<p class="tag">Passo 3 · tempo e esforço</p>
-<div class="split">
-<div>
-<h2>Quanto esforço isso pede de você?</h2>
-<div class="cards c2">
-<div class="card"><p class="num">1</p><p class="cb">adesivo por dia, de manhã</p></div>
-<div class="card"><p class="num">12 h</p><p class="cb">de uso, no máximo, e depois descarta</p></div>
-<div class="card"><p class="num">0</p><p class="cb">mudança na sua rotina</p></div>
-<div class="card"><p class="num">+ água</p><p class="cb">mantenha-se bem hidratado</p></div>
-</div>
-</div>
-<img src="/webinar/img/675b4a27407086465078dcdf96036aa9.webp" alt="Mão segurando um adesivo X39" style="width:600px;height:640px;object-fit:contain;border-radius:24px;background:#FBFCFE">
-</div>
+<section id="t20" lang="pt-BR">
+<div class="spacer"></div><div class="ph reservado"><h2>Relato 3</h2></div><div class="spacer"></div>
 </section>
-<section id="experiencias" lang="pt-BR">
-<p class="tag">Passo 3 · prova social</p>
-<h2>Quem usa conta como é</h2>
-<div class="cards c3">
-<div class="card"><p class="ph">[ ] Vídeo 1: pessoa parecida com quem anotou A</p></div>
-<div class="card"><p class="ph">[ ] Vídeo 2: pessoa parecida com quem anotou B</p></div>
-<div class="card"><p class="ph">[ ] Vídeo 3: Brand Partner que começou do zero (C)</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 4 · isolamento</p><p class="ptext">Independente do valor, isso é algo que você quer na sua rotina?</p></div>
-<p class="small muted" style="margin-top:24px">Depoimentos de Brand Partners ou clientes sobre a própria experiência. Resultados individuais variam.</p>
+<section id="t21" class="blue" lang="pt-BR">
+<div class="spacer"></div><h1>VOCÊ PODE DUVIDAR. MAS UMA PERGUNTA FICA:</h1><h3 class="gap">E se o próximo relato for o seu?</h3><p class="lead gap">A próxima história pode começar com você.</p><div class="spacer"></div><p class="small muted">Resultados individuais variam.</p>
 </section>
-<section id="objproduto" lang="pt-BR">
-<p class="tag">Passo 3 · objeções antecipadas · produto</p>
-<h2>As perguntas que todo mundo me faz</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">“É aprovado pela Anvisa?”</p><p class="cb">É um produto de bem-estar geral, não um remédio. Não promete tratar nada, e por isso não é vendido como remédio.</p></div>
-<div class="card"><p class="ct">“Funciona mesmo?”</p><p class="cb">Cada pessoa é uma pessoa. Por isso a primeira compra tem 90 dias de garantia: você testa e decide.</p></div>
-<div class="card"><p class="ct">“Vi mais barato na internet.”</p><p class="cb">O X39 original só é vendido pela LifeWave e pelas lojas dos Brand Partners. Fora disso, não dá para saber o que é.</p></div>
-</div>
+<section id="t22" lang="pt-BR">
+<h2>Perguntas que você pode estar se fazendo</h2><div class="cards c2"><div class="card"><p class="ct">“Funciona mesmo?”</p><p class="cb">Cada pessoa é uma pessoa. Por isso a primeira compra tem 90 dias de garantia: você testa e decide.</p></div><div class="card"><p class="ct">“Vi mais barato na internet.”</p><p class="cb">O X39 original só é vendido pela LifeWave e pelas lojas dos Brand Partners. Fora disso, não dá para saber o que é. A garantia de 90 dias é da LifeWave, para o primeiro pedido como cliente.</p></div><div class="card"><p class="ct">“É aprovado pela Anvisa?”</p><p class="cb">É um produto de bem-estar geral, não é remédio. Sobre registro no Brasil, não tenho a confirmação, então não afirmo.</p></div><div class="card"><p class="ct">“Eu moro no Brasil.”</p><p class="cb">Um Brand Partner ajuda na compra e confirma total, entrega e garantia antes de qualquer pagamento. Contato: ______</p></div></div>
 </section>
-<section id="objnegocio" class="dark" lang="pt-BR">
-<p class="tag">Passo 3 · objeções antecipadas · negócio</p>
-<h2>E as perguntas sobre o negócio</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">“Isso é pirâmide?”</p><p class="cb">É marketing de rede, e eu digo sem rodeio. Pirâmide é ilegal e eu não entraria em uma. Aqui o ganho vem da venda de produto para quem usa.</p></div>
-<div class="card"><p class="ct">“Eu moro no Brasil.”</p><p class="cb">O cadastro é feito pelo sistema da LifeWave dos EUA. [ ] Como o produto chega hoje, conforme a regra confirmada.</p></div>
-<div class="card"><p class="ct">“Não sei vender.”</p><p class="cb">Quase todo mundo que entrou pensava isso. Por isso ninguém começa sozinho: tem boas-vindas, equipe e acompanhamento.</p></div>
-</div>
+<section id="t23" lang="pt-BR">
+<h2>ESTAMOS DE ACORDO ATÉ AQUI?</h2><div class="steps"><div class="step"><p class="sn">✓</p><p class="st">Não falta esforço, falta um hábito que caiba na rotina.</p></div><div class="step"><p class="sn">✓</p><p class="st">O X39 é simples: um adesivo por dia.</p></div><div class="step"><p class="sn">✓</p><p class="st">Ele apoia a força, a resistência e o bem-estar geral.</p></div><div class="step"><p class="sn">✓</p><p class="st">Você viu quem usa contar como é.</p></div></div><div class="spacer"></div><div class="pacto"><p class="ptext">Posso te mostrar como começar e quanto custa?</p></div>
 </section>
-<section id="ponte" lang="pt-BR">
-<p class="tag">Ponte · de usar para compartilhar</p>
-<div class="split">
-<div>
-<h2>Mas eu pensei em tantas pessoas durante esta apresentação!</h2>
-<p class="lead muted">Se alguém veio à sua cabeça enquanto você assistia, existe um terceiro caminho.</p>
-</div>
-<img src="/webinar/img/021222c6887dad13916f21283904c536.webp" alt="Mulher sentada à mesa com caneta no queixo, pensativa e sorrindo" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
-</div>
+<section id="t24" lang="pt-BR">
+<h2>O jeito difícil e o jeito simples</h2><div class="cards c2"><div class="card"><p class="ct">Cuidar de si do jeito de sempre</p><p class="cb">Some o que você gasta por mês e não consegue manter: academia, suplementos, outras tentativas.</p><p class="cb">Total: ______</p></div><div class="card hi"><p class="ct">Um hábito de um adesivo por dia</p><p class="cb">Simples, e cabe na rotina que você já tem.</p></div></div><div class="spacer"></div><div class="pacto"><p class="ptext">Se um só cuidado ficasse de pé todo dia, já valeria?</p></div>
 </section>
-<section id="bp" class="dark withfoot" lang="pt-BR">
-<p class="tag">Trilho Brand Partner · usar e compartilhar</p>
-<h2>O que muda quando você é Brand Partner</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">Kits familiares</p><p class="cb">Desconto de 30% a 50% sobre o varejo, para usar em casa.</p></div>
-<div class="card"><p class="ct">Sua própria loja online</p><p class="cb">Um link seu, para quem você indicar comprar direto da LifeWave.</p></div>
-<div class="card"><p class="ct">Plano de compensação</p><p class="cb">A LifeWave paga sobre a venda de produto, conforme o plano oficial.</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Responda no papel</p><p class="ptext">Quanto você precisaria ganhar por mês para valer o seu tempo? Quantas horas por semana você teria? Por quantos meses?</p></div>
-<p class="foot">A LifeWave não promete ganhos. O resultado de cada Brand Partner depende do próprio esforço. Consulte o informe oficial de ganhos da LifeWave.</p>
+<section id="t25" lang="pt-BR">
+<div class="split"><div><h2>O que você recebe</h2><div class="steps"><div class="step"><p class="sn">·</p><p class="st">30 adesivos: um por dia, um mês de uso</p></div><div class="step"><p class="sn">·</p><p class="st">90 dias de garantia no primeiro pedido</p></div><div class="step"><p class="sn"></p><p class="st">Na assinatura:</p></div><div class="step"><p class="sn">·</p><p class="st">Preço de atacado</p></div><div class="step"><p class="sn">·</p><p class="st">Uma caixa nova todo mês, sem precisar lembrar</p></div><div class="step"><p class="sn">·</p><p class="st">Amostras grátis a cada três meses, depois de três meses de assinatura</p></div><div class="step"><p class="sn">·</p><p class="st">Liberdade para cancelar quando quiser</p></div></div></div><img src="/webinar/img/07914ac608e2b0aed59346586f72e136.webp" alt="Caixa do LifeWave X39 com 30 adesivos" style="width:600px;height:420px;object-fit:contain;border-radius:24px;background:#FBFCFE"></div>
 </section>
-<section id="apoio" lang="pt-BR">
-<p class="tag">Trilho Brand Partner · apoio</p>
-<div class="split">
-<div>
-<h2>Aqui ninguém começa sozinho</h2>
-<div class="steps">
-<div class="step"><p class="sn">1</p><p class="st">Reunião de boas-vindas com quem te convidou</p></div>
-<div class="step"><p class="sn">2</p><p class="st">Plano da primeira semana, com os seus números</p></div>
-<div class="step"><p class="sn">3</p><p class="st">Equipe, treinos e encontros como a Brazilian Conference</p></div>
-</div>
-</div>
-<img src="/webinar/img/789e7e39a13c28f8edc3478a066cfa60.webp" alt="Grupo de Brand Partners com a bandeira do Brasil no palco da Brazilian Conference" style="width:600px;height:640px;object-fit:cover;border-radius:24px">
-</div>
+<section id="t26" lang="pt-BR">
+<h2>Quanto custa</h2><p class="lead">Uma caixa: 30 adesivos, um mês de uso.</p><p class="big gap">US$ 149,95</p><p class="lead muted">na compra avulsa</p><p class="lead gap">Cerca de US$ 5 por dia.</p><p class="muted">Frete e imposto à parte.</p><div class="spacer"></div><div class="pacto"><p class="ptext">Doze caixas avulsas, uma por mês: US$ 1.799,40.</p></div>
 </section>
-<section id="confirmacao" class="blue" lang="pt-BR">
-<p class="tag">Transição 3 · pacto de confirmação</p>
-<div class="spacer"></div>
-<h1>Estamos de acordo até aqui?</h1>
-<div class="steps" style="margin-top:56px">
-<div class="step"><p class="sn">✓</p><p class="st">A empresa é séria e reconhecida.</p></div>
-<div class="step"><p class="sn">✓</p><p class="st">O X39 é simples e cabe na sua rotina.</p></div>
-<div class="step"><p class="sn">✓</p><p class="st">Faz sentido para o que você anotou.</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead">Então posso te mostrar como começar?</p>
+<section id="t27" class="dark" lang="pt-BR">
+<h2>Assinatura, recomendada</h2><p class="big">US$ 99,95 por mês</p><p class="gap">A mesma caixa, US$ 50 a menos, porque é preço de atacado.</p><p class="gap">Cerca de US$ 3,33 por dia. Cancele quando quiser.</p><p class="gap">Em doze meses: US$ 1.199,40. São US$ 600 a menos.</p><p class="muted gap">A cobrança e a caixa se repetem todo mês, até você cancelar.</p><p class="muted gap">Depois de três meses de assinatura, amostras grátis a cada três meses.</p><div class="spacer"></div><p class="small muted">Avulsa: US$ 149,95, se você quer só uma caixa.</p><p class="small muted">Frete e imposto à parte.</p>
 </section>
-<section id="contraste" lang="pt-BR">
-<p class="tag">Passo 4 · contraste e custo de oportunidade</p>
-<h2>O jeito difícil e o jeito simples</h2>
-<div class="cards c2">
-<div class="card"><p class="ct">Abrir um negócio convencional</p><p class="cb">Ponto, estoque, funcionários, aluguel, meses de tentativa e erro antes do primeiro cliente.</p></div>
-<div class="card hi"><p class="ct">Começar como Brand Partner</p><p class="cb">Um kit para usar em casa, loja online da LifeWave, entrega feita pela empresa, equipe e mentoria.</p></div>
-<div class="card"><p class="ct">Cuidar de si do jeito de sempre</p><p class="cb">Anote quanto você já gasta por mês tentando: academia, suplementos, a promessa de segunda-feira. <b>[ ]</b></p></div>
-<div class="card hi"><p class="ct">Um hábito de um adesivo por dia</p><p class="cb">Simples, sem mudar a rotina, com garantia na primeira compra.</p></div>
-</div>
+<section id="t28" lang="pt-BR">
+<h2>90 DIAS PARA TESTAR, CONTADOS DO ENVIO.</h2><p class="lead gap">Só no primeiro pedido como cliente, avulso ou assinatura.</p><p class="lead gap">Se não for para você, a LifeWave devolve o valor, menos o frete.</p><p class="lead gap">Não precisa devolver o produto.</p><div class="spacer"></div><div class="pacto"><p class="ptext">Os 90 dias valem para a primeira caixa. A segunda é cobrada em um mês e tem outra regra.</p></div>
 </section>
-<section id="pordia" class="dark" lang="pt-BR">
-<p class="tag">Passo 4 · lógica do valor</p>
-<h2>Quanto custa por dia</h2>
-<div class="cards c2">
-<div class="card"><p class="num">US$ 99,95</p><p class="cb">por mês, na assinatura (30 adesivos)</p></div>
-<div class="card hi"><p class="num">≈ US$ 3,33</p><p class="cb">por dia, menos que um café na rua</p></div>
-</div>
-<p class="lead muted" style="margin-top:40px">Compra avulsa: US$ 149,95 a caixa.</p>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 2 · lógica</p><p class="ptext">Faz sentido para você que um hábito de US$ 3 por dia custa menos do que o que você já gasta tentando?</p></div>
+<section id="t29" lang="pt-BR">
+<h2>Como funciona o reembolso</h2><div class="cards c2"><div class="card"><p class="ct">No primeiro pedido como cliente:</p><p class="cb">Fale com o atendimento da LifeWave em até 90 dias do envio. Você recebe o valor de volta, menos o frete. Não precisa devolver o produto.</p></div><div class="card"><p class="ct">Nos pedidos seguintes:</p><p class="cb">Fale com o atendimento em até 30 dias do envio e peça o número de autorização. Devolva o produto fechado, em condição de revenda. Você recebe o valor de volta, menos o frete.</p></div></div><div class="spacer"></div><div class="pacto"><p class="ptext">Atendimento LifeWave (EUA)</p><p class="ptext">+1 (866) 202-0065 · customerservice@lifewave.com</p><p class="ptext">Segunda a sexta, das 7h às 18h no horário das Montanhas (EUA).</p></div>
 </section>
-<section id="caminhos" lang="pt-BR">
-<p class="tag">Passo 4 · a oferta</p>
-<h2>Três formas de começar, uma recomendação</h2>
-<div class="cards c3">
-<div class="card"><p class="ct">Compra avulsa</p><p class="price">US$ 149,95</p><p class="cb">Uma caixa para conhecer, sem compromisso mensal.</p></div>
-<div class="card hi"><p class="ct">Assinatura · recomendada para A e B</p><p class="price">US$ 99,95</p><p class="cb">Por mês, preço de atacado, chega todo mês sem você lembrar.</p></div>
-<div class="card"><p class="ct">Brand Partner · recomendada para C</p><p class="price">a partir de US$ 295</p><p class="cb">Kit familiar com desconto, loja própria e plano de compensação.</p></div>
-</div>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 3 · suficiência</p><p class="ptext">Com isso e com quem te convidou do seu lado, você sente que tem o que precisa para começar?</p></div>
+<section id="t30" lang="pt-BR">
+<h2>AGORA VOCÊ TEM DOIS CAMINHOS.</h2><div class="cards c2"><div class="card"><p class="ct">Continuar como está</p><p class="cb">Do jeito que você descreveu no papel.</p></div><div class="card hi"><p class="ct">Começar um hábito simples</p><p class="cb">Toque no botão e peça o seu X39.</p></div></div>
 </section>
-<section id="kits" class="dark withfoot" lang="pt-BR">
-<p class="tag">Passo 4 · kits de Brand Partner</p>
-<h2>Os kits familiares, nos EUA</h2>
-<div class="cards c4">
-<div class="card hi"><p class="ct">Core</p><p class="price">US$ 295</p><p class="cb">3 caixas de X39</p></div>
-<div class="card"><p class="ct">Advanced</p><p class="price">US$ 535</p><p class="cb">6 caixas de X39</p></div>
-<div class="card"><p class="ct">Advanced Plus</p><p class="price">US$ 975</p><p class="cb">11 caixas de X39</p></div>
-<div class="card"><p class="ct">Premium</p><p class="price">US$ 1.750</p><p class="cb">20 caixas de X39</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead muted">Quanto maior o kit, menor o preço por caixa. Quem te convidou te ajuda a escolher pelo seu plano.</p>
-<p class="foot">Valores da tabela de kits dos EUA. Confirme o valor atual na loja oficial da LifeWave antes de comprar.</p>
+<section id="t31" lang="pt-BR">
+<h2>Como pedir agora</h2><div class="steps"><div class="step"><p class="sn">1</p><p class="st">Toque no botão abaixo do vídeo. Na loja, toque em Add to Cart.</p></div><div class="step"><p class="sn">2</p><p class="st">No carrinho, toque em Become a Preferred Customer. Na opção sem o Plus, toque em Save Now. O preço cai para US$ 99,95.</p></div><div class="step"><p class="sn">3</p><p class="st">Toque em Checkout, preencha seus dados, confira o total e conclua.</p></div></div>
 </section>
-<section id="garantia" class="blue" lang="pt-BR">
-<p class="tag">Passo 4 · segurança · a garantia</p>
-<h1>90 dias para testar.</h1>
-<p class="lead" style="margin-top:40px">Na primeira compra como cliente, se não for para você, a LifeWave devolve o valor (menos o frete). Você nem precisa devolver o produto.</p>
-<p class="lead muted" style="margin-top:24px">Brand Partner: 30 dias, também na primeira compra.</p>
-<div class="spacer"></div>
-<div class="pacto"><p class="plabel">Micro pacto 4 · risco</p><p class="ptext">Sabendo que o risco da primeira compra é da empresa, você se sente mais confortável para dar o próximo passo?</p></div>
+<section id="t32" class="qa" lang="pt-BR">
+<h2>Perguntas que costumam ficar</h2><div class="cards c2"><div class="card"><p class="ct">Posso cancelar a assinatura?</p><p class="cb">Quando quiser, na sua conta: Monthly Subscription Orders, depois Stop Monthly Subscription Order.</p></div><div class="card"><p class="ct">Quanto fica o frete?</p><p class="cb">Aparece antes de pagar, conforme o endereço.</p></div><div class="card"><p class="ct">Preciso vender alguma coisa?</p><p class="cb">Não. Você compra para usar.</p></div><div class="card"><p class="ct">Em quanto tempo eu percebo algo?</p><p class="cb">Cada pessoa é uma pessoa. Não existe prazo prometido, e por isso existe a garantia.</p></div><div class="card"><p class="ct">Quem me ajuda depois?</p><p class="cb">Um Brand Partner fala com você na primeira semana de uso. Contato: ______</p></div><div class="card"><p class="ct">E se eu não gostar?</p><p class="cb">No primeiro pedido, fale com a LifeWave em até 90 dias do envio.</p></div></div>
 </section>
-<section id="pedido" class="dark" lang="pt-BR">
-<p class="tag">Transição 4 e Passo 5 · o pedido</p>
-<div class="spacer"></div>
-<h1>Agora você tem dois caminhos.</h1>
-<div class="cards c2" style="margin-top:56px">
-<div class="card"><p class="ct">Continuar como está</p><p class="cb">Do jeito que você descreveu no papel.</p></div>
-<div class="card hi"><p class="ct">Dar o comando certo</p><p class="cb">Clique no botão abaixo do vídeo e escolha como começar.</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead muted">O botão leva você à loja de quem te convidou.</p>
+<section id="t33" lang="pt-BR">
+<h2>Se você ainda está em dúvida, olhe o que você anotou</h2><p class="big">A letra que mais pesa</p><p class="lead gap">Ela continua pesando depois deste vídeo?</p><div class="spacer"></div><div class="pacto"><p class="ptext">O X39 apoia a força, a resistência e o bem-estar geral.</p></div>
 </section>
-<section id="anotou" lang="pt-BR">
-<p class="tag">Passo 5 · tabela de confronto, com o seu papel</p>
-<h2>Se você ainda está em dúvida, olhe o que você anotou</h2>
-<div class="cards c3">
-<div class="card"><p class="num">1</p><p class="ct">O número da sua rotina</p><p class="cb">Você escreveu quantas coisas pesam hoje. O que mudou de lá para cá?</p></div>
-<div class="card"><p class="num">2</p><p class="ct">A letra que mais pesa</p><p class="cb">Ela continua pesando depois deste vídeo?</p></div>
-<div class="card"><p class="num">3</p><p class="ct">O que é importante</p><p class="cb">Você disse que era prioridade. Ainda é?</p></div>
-</div>
-<div class="spacer"></div>
-<p class="lead">“Não é o momento”, “vou falar com alguém”, “não sei se é prioridade”: a resposta está no seu papel.</p>
-</section>
-<section id="saidas" class="dark" lang="pt-BR">
-<p class="tag">Passo 5 · as três decisões legítimas</p>
-<h2>Qualquer uma destas é uma boa decisão</h2>
-<div class="cards c3">
-<div class="card hi"><p class="ct">VOU</p><p class="cb">Clique no botão agora, escolha o seu caminho e conclua na loja de quem te convidou.</p></div>
-<div class="card"><p class="ct">AINDA NÃO</p><p class="cb">Ficou uma dúvida? Clique no botão e marque uma conversa de 15 minutos com quem te convidou.</p></div>
-<div class="card"><p class="ct">NÃO É PARA MIM</p><p class="cb">Tudo bem, de verdade. Obrigado pelo seu tempo. Se pensou em alguém, mande este vídeo.</p></div>
-</div>
-</section>
-<section id="faq" lang="pt-BR">
-<p class="tag">Retomada com a razão · para quem ficou</p>
-<h2>Perguntas que costumam ficar</h2>
-<div class="cards c2">
-<div class="card"><p class="ct">Preciso vender para ser Brand Partner?</p><p class="cb">Não. Muita gente entra pelo desconto dos kits e usa em família. Compartilhar é escolha.</p></div>
-<div class="card"><p class="ct">Posso cancelar a assinatura?</p><p class="cb">[ ] Regra oficial de cancelamento, a conferir na LifeWave.</p></div>
-<div class="card"><p class="ct">Quanto você ganha com isso?</p><p class="cb">[ ] Resposta verdadeira de quem apresenta, sem promessa.</p></div>
-<div class="card"><p class="ct">Em quanto tempo eu percebo algo?</p><p class="cb">Cada pessoa é uma pessoa. Não existe prazo prometido, e por isso existe a garantia.</p></div>
-</div>
-</section>
-<section id="encerramento" class="blue withfoot" lang="pt-BR">
-<p class="tag">Encerramento</p>
-<div class="spacer"></div>
-<h1>Você não precisa decidir hoje que vai começar.</h1>
-<p class="lead" style="margin-top:48px">Mas pode decidir que a sua rotina não vai mais ficar no piloto automático.</p>
-<div class="spacer"></div>
-<p class="foot" style="color:#E3EDFC">Material independente de Brand Partner, não é publicação oficial da LifeWave. Os produtos LifeWave são de bem-estar geral e não se destinam a diagnosticar, tratar, curar ou prevenir doenças. A LifeWave não promete ganhos.</p>
-</section>
-<section id="pos" lang="pt-BR">
-<p class="tag">Pós · as 48 horas seguintes</p>
-<h2>A call continua depois do vídeo</h2>
-<div class="cards c2">
-<div class="card"><p class="ct" style="transform:translate(3px, 0)">Contato de recência, até 2 h</p><p class="cb">Áudio humano de quem convidou: resumo do que a pessoa viu e da letra que ela escolheu.</p></div>
-<div class="card"><p class="ct">Três perguntas</p><p class="cb">“Do que você mais gostou?” “De 1 a 10, quanto te interessa?” “O que faria essa nota subir?”</p></div>
-<div class="card"><p class="ct">Separado pelo comportamento</p><p class="cb">Saiu antes da oferta, viu a oferta, clicou e não concluiu: uma mensagem para cada caso.</p></div>
-<div class="card"><p class="ct">Próximo passo com data</p><p class="cb">Prazo só se for real. Se não for agora, combinar dia e hora da próxima conversa.</p></div>
-</div>
+<section id="t34" class="dark" lang="pt-BR">
+<h2>A sua rotina não precisa continuar no piloto automático.</h2><p class="big gap">Você já se adesivou?</p><p class="lead gap">O X39 apoia a força, a resistência e o bem-estar geral.</p><p class="lead gap">Toque no botão e peça o seu.</p><div class="spacer"></div><p class="small muted">Material independente de Brand Partner, não é publicação oficial da LifeWave. Os produtos LifeWave são de bem-estar geral e não se destinam a diagnosticar, tratar, curar ou prevenir doenças. O conteúdo desta apresentação não foi avaliado pela FDA.</p>
 </section>
 </div></div>
 <div id="prog"></div>
